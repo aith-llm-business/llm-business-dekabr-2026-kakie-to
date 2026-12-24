@@ -1,0 +1,621 @@
+[
+  {
+    "id": "t1",
+    "group": "typical",
+    "text": "Соберите игровой ПК до 120 000 рублей для игр в 1440p, желательно на процессоре AMD.",
+    "expected_profile": {
+      "scenario": "gaming",
+      "graphics_mode": null,
+      "budget_system_rub": 120000,
+      "budget_bundle_rub": null,
+      "cpu_brand_required": null,
+      "cpu_brand_preferred": "AMD",
+      "gpu_brand_required": null,
+      "gpu_brand_preferred": null,
+      "min_vram_gb": null,
+      "warnings": [
+        "resolution_not_checked"
+      ]
+    },
+    "expected_status": "ok",
+    "expected_reasons": [],
+    "expected_pairs": [
+      [
+        "cpu_amd_ryzen_5_7500f",
+        "gpu_amd_rx_6750_xt"
+      ],
+      [
+        "cpu_amd_ryzen_5_7500f",
+        "gpu_amd_rx_7600_xt"
+      ],
+      [
+        "cpu_amd_ryzen_5_7500f",
+        "gpu_amd_rx_9060_xt"
+      ]
+    ],
+    "justification": "Типичный игровой запрос: бюджет системника 120000 минус резерв 25000 = 95000. Мягкое предпочтение CPU AMD даёт +1 всем AMD-процессорам. Лучший min(cpu_class,gpu_class)=2 в лимите даёт связки class2 CPU + class2 GPU по 63000; при равенстве цены порядок по id CPU и GPU, поэтому первые три пары — Ryzen 5 7500F с тремя AMD GPU класса 2."
+  },
+  {
+    "id": "t2",
+    "group": "typical",
+    "text": "Нужен офисный ПК до 50 000 ₽ для учёбы, браузера и документов.",
+    "expected_profile": {
+      "scenario": "office",
+      "graphics_mode": null,
+      "budget_system_rub": 50000,
+      "budget_bundle_rub": null,
+      "cpu_brand_required": null,
+      "cpu_brand_preferred": null,
+      "gpu_brand_required": null,
+      "gpu_brand_preferred": null,
+      "min_vram_gb": null,
+      "warnings": []
+    },
+    "expected_status": "ok",
+    "expected_reasons": [],
+    "expected_pairs": [
+      [
+        "cpu_amd_ryzen_5_5600g",
+        null
+      ],
+      [
+        "cpu_intel_core_i3_12100",
+        null
+      ],
+      [
+        "cpu_amd_ryzen_5_7600",
+        null
+      ]
+    ],
+    "justification": "Офис по умолчанию использует встроенную графику. Лимит 50000-25000=25000, подходят CPU с известной iGPU классов 1 и 2. Для офиса игровые ключи пропускаются, порядок по цене и id: два CPU класса 1 (5600G, i3-12100), затем первый по id CPU класса 2 (Ryzen 5 7600)."
+  },
+  {
+    "id": "t3",
+    "group": "typical",
+    "text": "Игровая сборка, на процессор и видеокарту не дороже 50 тыс. рублей.",
+    "expected_profile": {
+      "scenario": "gaming",
+      "graphics_mode": null,
+      "budget_system_rub": null,
+      "budget_bundle_rub": 50000,
+      "cpu_brand_required": null,
+      "cpu_brand_preferred": null,
+      "gpu_brand_required": null,
+      "gpu_brand_preferred": null,
+      "min_vram_gb": null,
+      "warnings": []
+    },
+    "expected_status": "ok",
+    "expected_reasons": [],
+    "expected_pairs": [
+      [
+        "cpu_amd_ryzen_3_4100",
+        "gpu_amd_rx_6500_xt"
+      ],
+      [
+        "cpu_amd_ryzen_3_4100",
+        "gpu_amd_rx_6600"
+      ],
+      [
+        "cpu_amd_ryzen_3_4100",
+        "gpu_amd_rx_7600"
+      ]
+    ],
+    "justification": "Явно выделен бюджет связки 50000, резерв не вычитается; сумма нормализована из «50 тыс.». Лучшие по min(class)=1 и gpu_class=1 — связки CPU class1 (8000) + GPU class1 (25000) по 33000; порядок по id даёт Ryzen 3 4100 с первыми тремя GPU класса 1."
+  },
+  {
+    "id": "t4",
+    "group": "typical",
+    "text": "Игровой компьютер с дискретной видеокартой NVIDIA до 90 000 рублей, процессор Intel.",
+    "expected_profile": {
+      "scenario": "gaming",
+      "graphics_mode": "discrete",
+      "budget_system_rub": 90000,
+      "budget_bundle_rub": null,
+      "cpu_brand_required": "Intel",
+      "cpu_brand_preferred": null,
+      "gpu_brand_required": "NVIDIA",
+      "gpu_brand_preferred": null,
+      "min_vram_gb": null,
+      "warnings": []
+    },
+    "expected_status": "ok",
+    "expected_reasons": [],
+    "expected_pairs": [
+      [
+        "cpu_intel_core_i5_12400",
+        "gpu_nvidia_rtx_3060_12gb"
+      ],
+      [
+        "cpu_intel_core_i5_12400",
+        "gpu_nvidia_rtx_4060"
+      ],
+      [
+        "cpu_intel_core_i5_12400",
+        "gpu_nvidia_rtx_5060"
+      ]
+    ],
+    "justification": "Жёсткие бренды: CPU Intel и GPU NVIDIA. Лимит 90000-25000=65000. Лучший min(class)=2 достижим только парой class2 CPU (18000) + class2 GPU (45000) = 63000; первые три пары по id — Core i5-12400 с тремя NVIDIA GPU класса 2."
+  },
+  {
+    "id": "t5",
+    "group": "typical",
+    "text": "Офисный компьютер без отдельной видеокарты до 60 000 рублей, желательно на Intel.",
+    "expected_profile": {
+      "scenario": "office",
+      "graphics_mode": "igpu",
+      "budget_system_rub": 60000,
+      "budget_bundle_rub": null,
+      "cpu_brand_required": null,
+      "cpu_brand_preferred": "Intel",
+      "gpu_brand_required": null,
+      "gpu_brand_preferred": null,
+      "min_vram_gb": null,
+      "warnings": []
+    },
+    "expected_status": "ok",
+    "expected_reasons": [],
+    "expected_pairs": [
+      [
+        "cpu_intel_core_i3_12100",
+        null
+      ],
+      [
+        "cpu_intel_core_i5_12400",
+        null
+      ],
+      [
+        "cpu_intel_core_i5_13600k",
+        null
+      ]
+    ],
+    "justification": "Явный режим «без отдельной видеокарты» = igpu. Лимит 35000 покрывает все iGPU CPU. Мягкое предпочтение Intel даёт +1 Intel CPU, поэтому в выдаче только они; порядок по цене и id: i3-12100 (8000), затем i5-12400 и i5-13600k (18000)."
+  },
+  {
+    "id": "c1",
+    "group": "complex",
+    "text": "Хочу игровой ПК до 100 000 ₽, но только на встроенной графике, без отдельной видеокарты.",
+    "expected_profile": {
+      "scenario": "gaming",
+      "graphics_mode": "igpu",
+      "budget_system_rub": 100000,
+      "budget_bundle_rub": null,
+      "cpu_brand_required": null,
+      "cpu_brand_preferred": null,
+      "gpu_brand_required": null,
+      "gpu_brand_preferred": null,
+      "min_vram_gb": null,
+      "warnings": []
+    },
+    "expected_status": "ok",
+    "expected_reasons": [],
+    "expected_pairs": [
+      [
+        "cpu_amd_ryzen_5_5600g",
+        null
+      ],
+      [
+        "cpu_intel_core_i3_12100",
+        null
+      ],
+      [
+        "cpu_amd_ryzen_5_7600",
+        null
+      ]
+    ],
+    "justification": "Игровой сценарий, но явный режим igpu приоритетен над режимом по умолчанию. Дискретная карта не добавляется, добавляется предупреждение igpu_gaming_not_estimated. Лимит 100000-25000=75000 покрывает все iGPU CPU; для встроенного режима игровые ключи пропущены, порядок по цене и id даёт 5600G, i3-12100, Ryzen 5 7600."
+  },
+  {
+    "id": "c2",
+    "group": "complex",
+    "text": "Игровой ПК на процессоре AMD и видеокарте NVIDIA до 130 000 рублей, видеопамять минимум 12 ГБ.",
+    "expected_profile": {
+      "scenario": "gaming",
+      "graphics_mode": null,
+      "budget_system_rub": 130000,
+      "budget_bundle_rub": null,
+      "cpu_brand_required": "AMD",
+      "cpu_brand_preferred": null,
+      "gpu_brand_required": "NVIDIA",
+      "gpu_brand_preferred": null,
+      "min_vram_gb": 12,
+      "warnings": []
+    },
+    "expected_status": "ok",
+    "expected_reasons": [],
+    "expected_pairs": [
+      [
+        "cpu_amd_ryzen_5_7500f",
+        "gpu_nvidia_rtx_4070_super"
+      ],
+      [
+        "cpu_amd_ryzen_5_7500f",
+        "gpu_nvidia_rtx_5070"
+      ],
+      [
+        "cpu_amd_ryzen_5_7500f",
+        "gpu_nvidia_rtx_5080"
+      ]
+    ],
+    "justification": "Лимит 130000-25000=105000. Жёстко CPU AMD, GPU NVIDIA и VRAM >=12 ГБ (равенство допустимо: подходят RTX 3060 12GB, RTX 4070 SUPER, RTX 5070, RTX 5080). Класс CPU AMD class2 (18000) + NVIDIA GPU class3 (80000) = 98000 даёт min(class)=2 и gpu_class=3, что выше gpu_class=2; порядок по id — Ryzen 5 7500F с тремя NVIDIA GPU класса 3."
+  },
+  {
+    "id": "c3",
+    "group": "complex",
+    "text": "Системный блок до 70 000 рублей, из них на процессор и видеокарту до 55 000 рублей; игры, процессор Intel.",
+    "expected_profile": {
+      "scenario": "gaming",
+      "graphics_mode": null,
+      "budget_system_rub": 70000,
+      "budget_bundle_rub": 55000,
+      "cpu_brand_required": "Intel",
+      "cpu_brand_preferred": null,
+      "gpu_brand_required": null,
+      "gpu_brand_preferred": null,
+      "min_vram_gb": null,
+      "warnings": []
+    },
+    "expected_status": "ok",
+    "expected_reasons": [],
+    "expected_pairs": [
+      [
+        "cpu_intel_core_i3_12100",
+        "gpu_amd_rx_6500_xt"
+      ],
+      [
+        "cpu_intel_core_i3_12100",
+        "gpu_amd_rx_6600"
+      ],
+      [
+        "cpu_intel_core_i3_12100",
+        "gpu_amd_rx_7600"
+      ]
+    ],
+    "justification": "Заданы оба бюджета: системник 70000 даёт лимит связки 45000, явный бюджет связки 55000; применяется более строгий 45000. С жёстким CPU Intel в лимит проходят только связки class1 CPU (8000) + class1 GPU (25000) = 33000 и Intel class2 CPU (18000) + class1 GPU = 43000. Первые по цене и id — Core i3-12100 с первыми тремя GPU класса 1."
+  },
+  {
+    "id": "c4",
+    "group": "complex",
+    "text": "Игровой ПК до 100 000 ₽, видеокарта желательно AMD, процессор Intel.",
+    "expected_profile": {
+      "scenario": "gaming",
+      "graphics_mode": null,
+      "budget_system_rub": 100000,
+      "budget_bundle_rub": null,
+      "cpu_brand_required": "Intel",
+      "cpu_brand_preferred": null,
+      "gpu_brand_required": null,
+      "gpu_brand_preferred": "AMD",
+      "min_vram_gb": null,
+      "warnings": []
+    },
+    "expected_status": "ok",
+    "expected_reasons": [],
+    "expected_pairs": [
+      [
+        "cpu_intel_core_i5_12400",
+        "gpu_amd_rx_6750_xt"
+      ],
+      [
+        "cpu_intel_core_i5_12400",
+        "gpu_amd_rx_7600_xt"
+      ],
+      [
+        "cpu_intel_core_i5_12400",
+        "gpu_amd_rx_9060_xt"
+      ]
+    ],
+    "justification": "Лимит 100000-25000=75000. Жёсткий CPU Intel; предпочтение GPU AMD мягкое (+1), поэтому NVIDIA не запрещена, но уступает по числу выполненных предпочтений. Лучший min(class)=2 — Intel class2 (18000) + GPU class2 (45000) = 63000; среди них AMD GPU получают +1, порядок по id даёт i5-12400 с тремя AMD GPU класса 2."
+  },
+  {
+    "id": "c5",
+    "group": "complex",
+    "text": "Игровой компьютер до 140 000 рублей, видеокарта NVIDIA, видеопамять минимум 16 ГБ, процессор желательно AMD.",
+    "expected_profile": {
+      "scenario": "gaming",
+      "graphics_mode": null,
+      "budget_system_rub": 140000,
+      "budget_bundle_rub": null,
+      "cpu_brand_required": null,
+      "cpu_brand_preferred": "AMD",
+      "gpu_brand_required": "NVIDIA",
+      "gpu_brand_preferred": null,
+      "min_vram_gb": 16,
+      "warnings": []
+    },
+    "expected_status": "ok",
+    "expected_reasons": [],
+    "expected_pairs": [
+      [
+        "cpu_amd_ryzen_7_7700",
+        "gpu_nvidia_rtx_5080"
+      ],
+      [
+        "cpu_amd_ryzen_7_7800x3d",
+        "gpu_nvidia_rtx_5080"
+      ],
+      [
+        "cpu_amd_ryzen_9_7900x",
+        "gpu_nvidia_rtx_5080"
+      ]
+    ],
+    "justification": "Лимит 140000-25000=115000. Среди NVIDIA GPU с VRAM >=16 ГБ в каталоге только RTX 5080 (16 ГБ, 80000). Мягкое предпочтение CPU AMD (+1) отсекает Intel по числу предпочтений; в лимите все AMD CPU, включая class3 (32000+80000=112000 <= 115000). После предпочтений игровой ключ min(cpu_class,gpu_class) важнее цены, поэтому первыми идут три AMD CPU класса 3 по id: Ryzen 7 7700, Ryzen 7 7800X3D, Ryzen 9 7900X."
+  },
+  {
+    "id": "b1",
+    "group": "boundary",
+    "text": "Связка процессор и видеокарта для игр ровно до 63 000 рублей.",
+    "expected_profile": {
+      "scenario": "gaming",
+      "graphics_mode": null,
+      "budget_system_rub": null,
+      "budget_bundle_rub": 63000,
+      "cpu_brand_required": null,
+      "cpu_brand_preferred": null,
+      "gpu_brand_required": null,
+      "gpu_brand_preferred": null,
+      "min_vram_gb": null,
+      "warnings": []
+    },
+    "expected_status": "ok",
+    "expected_reasons": [],
+    "expected_pairs": [
+      [
+        "cpu_amd_ryzen_5_7500f",
+        "gpu_amd_rx_6750_xt"
+      ],
+      [
+        "cpu_amd_ryzen_5_7500f",
+        "gpu_amd_rx_7600_xt"
+      ],
+      [
+        "cpu_amd_ryzen_5_7500f",
+        "gpu_amd_rx_9060_xt"
+      ]
+    ],
+    "justification": "Граница бюджета связки 63000 совпадает ровно с class2 CPU (18000) + class2 GPU (45000); равенство допустимо. Это лучший min(class)=2 в лимите; порядок по id CPU и GPU даёт Ryzen 5 7500F с тремя AMD GPU класса 2."
+  },
+  {
+    "id": "b2",
+    "group": "boundary",
+    "text": "Связка процессор и видеокарта для игр до 62 999 рублей.",
+    "expected_profile": {
+      "scenario": "gaming",
+      "graphics_mode": null,
+      "budget_system_rub": null,
+      "budget_bundle_rub": 62999,
+      "cpu_brand_required": null,
+      "cpu_brand_preferred": null,
+      "gpu_brand_required": null,
+      "gpu_brand_preferred": null,
+      "min_vram_gb": null,
+      "warnings": []
+    },
+    "expected_status": "ok",
+    "expected_reasons": [],
+    "expected_pairs": [
+      [
+        "cpu_amd_ryzen_3_4100",
+        "gpu_amd_rx_6750_xt"
+      ],
+      [
+        "cpu_amd_ryzen_3_4100",
+        "gpu_amd_rx_7600_xt"
+      ],
+      [
+        "cpu_amd_ryzen_3_4100",
+        "gpu_amd_rx_9060_xt"
+      ]
+    ],
+    "justification": "На рубль ниже границы 63000: пара class2 CPU + class2 GPU (63000) уже не проходит. Максимум min(class)=1, затем gpu_class=2 даёт связки class1 CPU (8000) + class2 GPU (45000) = 53000. Порядок по id CPU и GPU даёт Ryzen 3 4100 с тремя AMD GPU класса 2."
+  },
+  {
+    "id": "b3",
+    "group": "boundary",
+    "text": "Игровой ПК до 100 000 рублей, видеопамять минимум 12 ГБ.",
+    "expected_profile": {
+      "scenario": "gaming",
+      "graphics_mode": null,
+      "budget_system_rub": 100000,
+      "budget_bundle_rub": null,
+      "cpu_brand_required": null,
+      "cpu_brand_preferred": null,
+      "gpu_brand_required": null,
+      "gpu_brand_preferred": null,
+      "min_vram_gb": 12,
+      "warnings": []
+    },
+    "expected_status": "ok",
+    "expected_reasons": [],
+    "expected_pairs": [
+      [
+        "cpu_amd_ryzen_5_7500f",
+        "gpu_amd_rx_6750_xt"
+      ],
+      [
+        "cpu_amd_ryzen_5_7500f",
+        "gpu_amd_rx_7600_xt"
+      ],
+      [
+        "cpu_amd_ryzen_5_7500f",
+        "gpu_amd_rx_9060_xt"
+      ]
+    ],
+    "justification": "Лимит 75000, VRAM >=12 ГБ (равенство 12 ГБ допустимо, RX 6750 XT и RTX 3060 12GB проходят). Лучший min(class)=2 — class2 CPU (18000) + class2 GPU (45000) = 63000; первые три пары по id — Ryzen 5 7500F с AMD RX 6750 XT, RX 7600 XT, RX 9060 XT."
+  },
+  {
+    "id": "b4",
+    "group": "boundary",
+    "text": "Игровой ПК до 120к, процессор Intel, видеокарта AMD, минимум 16 ГБ видеопамяти.",
+    "expected_profile": {
+      "scenario": "gaming",
+      "graphics_mode": null,
+      "budget_system_rub": 120000,
+      "budget_bundle_rub": null,
+      "cpu_brand_required": "Intel",
+      "cpu_brand_preferred": null,
+      "gpu_brand_required": "AMD",
+      "gpu_brand_preferred": null,
+      "min_vram_gb": 16,
+      "warnings": []
+    },
+    "expected_status": "ok",
+    "expected_reasons": [],
+    "expected_pairs": [
+      [
+        "cpu_intel_core_i5_12400",
+        "gpu_amd_rx_7600_xt"
+      ],
+      [
+        "cpu_intel_core_i5_12400",
+        "gpu_amd_rx_9060_xt"
+      ],
+      [
+        "cpu_intel_core_i5_12400f",
+        "gpu_amd_rx_7600_xt"
+      ]
+    ],
+    "justification": "Сумма «120к» нормализуется в 120000, лимит 95000. Жёстко CPU Intel, GPU AMD, VRAM >=16 ГБ: у AMD это RX 7600 XT, RX 9060 XT (class2) и три GPU class3. В лимит с лучшим min(class)=2 проходят Intel class2 + AMD class2 (63000) и Intel class3 + AMD class2 (77000); первее по цене class2 CPU. Порядок id даёт две пары с i5-12400 и третью с i5-12400F."
+  },
+  {
+    "id": "b5",
+    "group": "boundary",
+    "text": "Офисный ПК на процессоре Intel до 33 000 рублей.",
+    "expected_profile": {
+      "scenario": "office",
+      "graphics_mode": null,
+      "budget_system_rub": 33000,
+      "budget_bundle_rub": null,
+      "cpu_brand_required": "Intel",
+      "cpu_brand_preferred": null,
+      "gpu_brand_required": null,
+      "gpu_brand_preferred": null,
+      "min_vram_gb": null,
+      "warnings": []
+    },
+    "expected_status": "ok",
+    "expected_reasons": [],
+    "expected_pairs": [
+      [
+        "cpu_intel_core_i3_12100",
+        null
+      ]
+    ],
+    "justification": "Офис = igpu. Лимит 33000-25000=8000, ровно равен цене CPU класса 1. Жёсткий бренд Intel и наличие известной iGPU оставляют единственный вариант: Core i3-12100 (i3-12100F без iGPU)."
+  },
+  {
+    "id": "a1",
+    "group": "ambiguous",
+    "text": "Игровой ПК до 30 000 рублей.",
+    "expected_profile": {
+      "scenario": "gaming",
+      "graphics_mode": null,
+      "budget_system_rub": 30000,
+      "budget_bundle_rub": null,
+      "cpu_brand_required": null,
+      "cpu_brand_preferred": null,
+      "gpu_brand_required": null,
+      "gpu_brand_preferred": null,
+      "min_vram_gb": null,
+      "warnings": []
+    },
+    "expected_status": "no_match",
+    "expected_reasons": [
+      "no_candidates"
+    ],
+    "expected_pairs": [],
+    "justification": "Игровой режим = дискретная карта. Лимит 30000-25000=5000 положителен, но минимальная связка стоит 8000+25000=33000, после фильтров кандидатов нет: no_match/no_candidates."
+  },
+  {
+    "id": "a2",
+    "group": "ambiguous",
+    "text": "Игровой ПК на AMD до 100 000 рублей.",
+    "expected_profile": {
+      "scenario": "gaming",
+      "graphics_mode": null,
+      "budget_system_rub": 100000,
+      "budget_bundle_rub": null,
+      "cpu_brand_required": null,
+      "cpu_brand_preferred": null,
+      "gpu_brand_required": null,
+      "gpu_brand_preferred": null,
+      "min_vram_gb": null,
+      "warnings": []
+    },
+    "expected_status": "needs_clarification",
+    "expected_reasons": [
+      "ambiguous_brand"
+    ],
+    "expected_pairs": [],
+    "justification": "«На AMD» без указания компонента при дискретной связке неоднозначно: AMD может относиться к CPU или к GPU (у NVIDIA нет такого бренда для CPU). Требуется уточнение ambiguous_brand, выдача пустая."
+  },
+  {
+    "id": "a3",
+    "group": "ambiguous",
+    "text": "Офисный ПК без дискретной видеокарты до 50 000 рублей, видеопамять минимум 12 ГБ.",
+    "expected_profile": {
+      "scenario": "office",
+      "graphics_mode": "igpu",
+      "budget_system_rub": 50000,
+      "budget_bundle_rub": null,
+      "cpu_brand_required": null,
+      "cpu_brand_preferred": null,
+      "gpu_brand_required": null,
+      "gpu_brand_preferred": null,
+      "min_vram_gb": 12,
+      "warnings": []
+    },
+    "expected_status": "needs_clarification",
+    "expected_reasons": [
+      "min_vram_without_discrete"
+    ],
+    "expected_pairs": [],
+    "justification": "Явно запрещена дискретная карта (режим igpu), но требуется минимум 12 ГБ видеопамяти, что проверяется только у дискретной карты. Противоречие даёт needs_clarification/min_vram_without_discrete."
+  },
+  {
+    "id": "a4",
+    "group": "ambiguous",
+    "text": "Игровой ПК до 80 000 рублей или до 100 000 рублей.",
+    "expected_profile": {
+      "scenario": "gaming",
+      "graphics_mode": null,
+      "budget_system_rub": null,
+      "budget_bundle_rub": null,
+      "cpu_brand_required": null,
+      "cpu_brand_preferred": null,
+      "gpu_brand_required": null,
+      "gpu_brand_preferred": null,
+      "min_vram_gb": null,
+      "warnings": []
+    },
+    "expected_status": "needs_clarification",
+    "expected_reasons": [
+      "conflicting_budget"
+    ],
+    "expected_pairs": [],
+    "justification": "Два разных бюджета без понятной области применения противоречат друг другу; модель фиксирует conflicting_budget, бюджеты не угадываются, выдача пустая."
+  },
+  {
+    "id": "a5",
+    "group": "ambiguous",
+    "text": "Игровой ПК до 120 000 рублей, видеокарта NVIDIA, видеопамять минимум 32 ГБ.",
+    "expected_profile": {
+      "scenario": "gaming",
+      "graphics_mode": null,
+      "budget_system_rub": 120000,
+      "budget_bundle_rub": null,
+      "cpu_brand_required": null,
+      "cpu_brand_preferred": null,
+      "gpu_brand_required": "NVIDIA",
+      "gpu_brand_preferred": null,
+      "min_vram_gb": 32,
+      "warnings": []
+    },
+    "expected_status": "no_match",
+    "expected_reasons": [
+      "no_candidates"
+    ],
+    "expected_pairs": [],
+    "justification": "Лимит 95000, но в тестовом каталоге нет NVIDIA GPU с VRAM >=32 ГБ (максимум 16 ГБ у RTX 5080). Жёсткий фильтр VRAM не ослабляется: no_match/no_candidates."
+  }
+]

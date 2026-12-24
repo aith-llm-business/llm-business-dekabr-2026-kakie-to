@@ -1,0 +1,291 @@
+{
+  "meta": {
+    "model_requested": "gpt-6-luna",
+    "prompt_version": "v1",
+    "prompt_sha256": "c55173d58a5c14152f75c4362d5998317de87ea7275717bdfd7dac90a15ba42f",
+    "scenarios_sha256": "a0b1d150652e1ac8c161b01d39cfabf75527aaef597cdcdff047eac95e601de0",
+    "complete": true
+  },
+  "cases": {
+    "t1": {
+      "id": "t1",
+      "input_sha256": "8335865d54e3100e5c0d6a0711b89bb573cafa83334145c660e2bc967120ab0a",
+      "response_text": "{\"scenario\":\"gaming\",\"graphics_mode\":null,\"budget_system_rub\":120000,\"budget_bundle_rub\":null,\"cpu_brand_required\":null,\"cpu_brand_preferred\":\"AMD\",\"gpu_brand_required\":null,\"gpu_brand_preferred\":null,\"min_vram_gb\":null,\"ambiguities\":[],\"warnings\":[\"resolution_not_checked\"]}",
+      "model_requested": "gpt-6-luna",
+      "model_returned": "gpt-6-luna",
+      "prompt_version": "v1",
+      "prompt_sha256": "c55173d58a5c14152f75c4362d5998317de87ea7275717bdfd7dac90a15ba42f",
+      "usage": {
+        "completion_tokens": 108,
+        "prompt_tokens": 1192,
+        "total_tokens": 1300
+      }
+    },
+    "t2": {
+      "id": "t2",
+      "input_sha256": "63d0f25903f701f1141f7437d4a90bdde859c8a614986deea363af10a26d6ee5",
+      "response_text": "{\"scenario\":\"office\",\"graphics_mode\":null,\"budget_system_rub\":50000,\"budget_bundle_rub\":null,\"cpu_brand_required\":null,\"cpu_brand_preferred\":null,\"gpu_brand_required\":null,\"gpu_brand_preferred\":null,\"min_vram_gb\":null,\"ambiguities\":[],\"warnings\":[]}",
+      "model_requested": "gpt-6-luna",
+      "model_returned": "gpt-6-luna",
+      "prompt_version": "v1",
+      "prompt_sha256": "c55173d58a5c14152f75c4362d5998317de87ea7275717bdfd7dac90a15ba42f",
+      "usage": {
+        "completion_tokens": 101,
+        "prompt_tokens": 1189,
+        "total_tokens": 1290
+      }
+    },
+    "t3": {
+      "id": "t3",
+      "input_sha256": "250281f62f18da572a17709c890594755abb01729b59c663697fae46081460fe",
+      "response_text": "{\"scenario\":\"gaming\",\"graphics_mode\":null,\"budget_system_rub\":null,\"budget_bundle_rub\":50000,\"cpu_brand_required\":null,\"cpu_brand_preferred\":null,\"gpu_brand_required\":null,\"gpu_brand_preferred\":null,\"min_vram_gb\":null,\"ambiguities\":[],\"warnings\":[]}",
+      "model_requested": "gpt-6-luna",
+      "model_returned": "gpt-6-luna",
+      "prompt_version": "v1",
+      "prompt_sha256": "c55173d58a5c14152f75c4362d5998317de87ea7275717bdfd7dac90a15ba42f",
+      "usage": {
+        "completion_tokens": 137,
+        "prompt_tokens": 1189,
+        "total_tokens": 1326
+      }
+    },
+    "t4": {
+      "id": "t4",
+      "input_sha256": "6affff056ca0bf2da7a2732b9a276fcf88af017607085ef97d821a556e9b534d",
+      "response_text": "{\"scenario\":\"gaming\",\"graphics_mode\":\"discrete\",\"budget_system_rub\":90000,\"budget_bundle_rub\":null,\"cpu_brand_required\":\"Intel\",\"cpu_brand_preferred\":null,\"gpu_brand_required\":\"NVIDIA\",\"gpu_brand_preferred\":null,\"min_vram_gb\":null,\"ambiguities\":[],\"warnings\":[]}",
+      "model_requested": "gpt-6-luna",
+      "model_returned": "gpt-6-luna",
+      "prompt_version": "v1",
+      "prompt_sha256": "c55173d58a5c14152f75c4362d5998317de87ea7275717bdfd7dac90a15ba42f",
+      "usage": {
+        "completion_tokens": 313,
+        "prompt_tokens": 1191,
+        "total_tokens": 1504
+      }
+    },
+    "t5": {
+      "id": "t5",
+      "input_sha256": "a78dddbbc6b15ebe95756df7b64ecc2070866e034c362274117ad6c92014842f",
+      "response_text": "{\"scenario\":\"office\",\"graphics_mode\":\"igpu\",\"budget_system_rub\":60000,\"budget_bundle_rub\":null,\"cpu_brand_required\":null,\"cpu_brand_preferred\":\"Intel\",\"gpu_brand_required\":null,\"gpu_brand_preferred\":null,\"min_vram_gb\":null,\"ambiguities\":[],\"warnings\":[]}",
+      "model_requested": "gpt-6-luna",
+      "model_returned": "gpt-6-luna",
+      "prompt_version": "v1",
+      "prompt_sha256": "c55173d58a5c14152f75c4362d5998317de87ea7275717bdfd7dac90a15ba42f",
+      "usage": {
+        "completion_tokens": 105,
+        "prompt_tokens": 1190,
+        "total_tokens": 1295
+      }
+    },
+    "c1": {
+      "id": "c1",
+      "input_sha256": "454bafa9e3aae0a4b9794f92de395764cc7efcdbff7a5b9e559332b42e1c88f5",
+      "response_text": "{\"scenario\":\"gaming\",\"graphics_mode\":\"igpu\",\"budget_system_rub\":100000,\"budget_bundle_rub\":null,\"cpu_brand_required\":null,\"cpu_brand_preferred\":null,\"gpu_brand_required\":null,\"gpu_brand_preferred\":null,\"min_vram_gb\":null,\"ambiguities\":[],\"warnings\":[]}",
+      "model_requested": "gpt-6-luna",
+      "model_returned": "gpt-6-luna",
+      "prompt_version": "v1",
+      "prompt_sha256": "c55173d58a5c14152f75c4362d5998317de87ea7275717bdfd7dac90a15ba42f",
+      "usage": {
+        "completion_tokens": 99,
+        "prompt_tokens": 1194,
+        "total_tokens": 1293
+      }
+    },
+    "c2": {
+      "id": "c2",
+      "input_sha256": "3f6e2688b9c92c9a9ba7575c5d0abfc8cfc8293fcfb32b9feef77073f725caa1",
+      "response_text": "{\"scenario\":\"gaming\",\"graphics_mode\":null,\"budget_system_rub\":130000,\"budget_bundle_rub\":null,\"cpu_brand_required\":\"AMD\",\"cpu_brand_preferred\":null,\"gpu_brand_required\":\"NVIDIA\",\"gpu_brand_preferred\":null,\"min_vram_gb\":12,\"ambiguities\":[],\"warnings\":[]}",
+      "model_requested": "gpt-6-luna",
+      "model_returned": "gpt-6-luna",
+      "prompt_version": "v1",
+      "prompt_sha256": "c55173d58a5c14152f75c4362d5998317de87ea7275717bdfd7dac90a15ba42f",
+      "usage": {
+        "completion_tokens": 177,
+        "prompt_tokens": 1198,
+        "total_tokens": 1375
+      }
+    },
+    "c3": {
+      "id": "c3",
+      "input_sha256": "5cbe03f126538fdd703f2a0be7a8780f0ba0c323c1c50f0a37b2235379b12ec8",
+      "response_text": "{\"scenario\":\"gaming\",\"graphics_mode\":null,\"budget_system_rub\":70000,\"budget_bundle_rub\":55000,\"cpu_brand_required\":\"Intel\",\"cpu_brand_preferred\":null,\"gpu_brand_required\":null,\"gpu_brand_preferred\":null,\"min_vram_gb\":null,\"ambiguities\":[],\"warnings\":[]}",
+      "model_requested": "gpt-6-luna",
+      "model_returned": "gpt-6-luna",
+      "prompt_version": "v1",
+      "prompt_sha256": "c55173d58a5c14152f75c4362d5998317de87ea7275717bdfd7dac90a15ba42f",
+      "usage": {
+        "completion_tokens": 111,
+        "prompt_tokens": 1200,
+        "total_tokens": 1311
+      }
+    },
+    "c4": {
+      "id": "c4",
+      "input_sha256": "6ef8c8c1ba544280062548d4a1ed197c52d248230d0b353f21a49b1ed2bb6d5b",
+      "response_text": "{\"scenario\":\"gaming\",\"graphics_mode\":null,\"budget_system_rub\":100000,\"budget_bundle_rub\":null,\"cpu_brand_required\":\"Intel\",\"cpu_brand_preferred\":null,\"gpu_brand_required\":null,\"gpu_brand_preferred\":\"AMD\",\"min_vram_gb\":null,\"ambiguities\":[],\"warnings\":[]}",
+      "model_requested": "gpt-6-luna",
+      "model_returned": "gpt-6-luna",
+      "prompt_version": "v1",
+      "prompt_sha256": "c55173d58a5c14152f75c4362d5998317de87ea7275717bdfd7dac90a15ba42f",
+      "usage": {
+        "completion_tokens": 112,
+        "prompt_tokens": 1188,
+        "total_tokens": 1300
+      }
+    },
+    "c5": {
+      "id": "c5",
+      "input_sha256": "67e140d8852e0117bb5bc60e0cd47a33683acadb26ef99bfb8e13bd204c261c8",
+      "response_text": "{\"scenario\":\"gaming\",\"graphics_mode\":null,\"budget_system_rub\":140000,\"budget_bundle_rub\":null,\"cpu_brand_required\":null,\"cpu_brand_preferred\":\"AMD\",\"gpu_brand_required\":\"NVIDIA\",\"gpu_brand_preferred\":null,\"min_vram_gb\":16,\"ambiguities\":[],\"warnings\":[]}",
+      "model_requested": "gpt-6-luna",
+      "model_returned": "gpt-6-luna",
+      "prompt_version": "v1",
+      "prompt_sha256": "c55173d58a5c14152f75c4362d5998317de87ea7275717bdfd7dac90a15ba42f",
+      "usage": {
+        "completion_tokens": 182,
+        "prompt_tokens": 1198,
+        "total_tokens": 1380
+      }
+    },
+    "b1": {
+      "id": "b1",
+      "input_sha256": "8245f0ce1a95aaa5aa765e347c12fad23da09411a027f587838d11a569222efd",
+      "response_text": "{\"scenario\":\"gaming\",\"graphics_mode\":null,\"budget_system_rub\":null,\"budget_bundle_rub\":63000,\"cpu_brand_required\":null,\"cpu_brand_preferred\":null,\"gpu_brand_required\":null,\"gpu_brand_preferred\":null,\"min_vram_gb\":null,\"ambiguities\":[],\"warnings\":[]}",
+      "model_requested": "gpt-6-luna",
+      "model_returned": "gpt-6-luna",
+      "prompt_version": "v1",
+      "prompt_sha256": "c55173d58a5c14152f75c4362d5998317de87ea7275717bdfd7dac90a15ba42f",
+      "usage": {
+        "completion_tokens": 207,
+        "prompt_tokens": 1187,
+        "total_tokens": 1394
+      }
+    },
+    "b2": {
+      "id": "b2",
+      "input_sha256": "fa1e944a88ad929c3fa82b130a4127d29f373b104b1c55cb03580db8e9ec37ad",
+      "response_text": "{\"scenario\":\"gaming\",\"graphics_mode\":null,\"budget_system_rub\":null,\"budget_bundle_rub\":62999,\"cpu_brand_required\":null,\"cpu_brand_preferred\":null,\"gpu_brand_required\":null,\"gpu_brand_preferred\":null,\"min_vram_gb\":null,\"ambiguities\":[],\"warnings\":[]}",
+      "model_requested": "gpt-6-luna",
+      "model_returned": "gpt-6-luna",
+      "prompt_version": "v1",
+      "prompt_sha256": "c55173d58a5c14152f75c4362d5998317de87ea7275717bdfd7dac90a15ba42f",
+      "usage": {
+        "completion_tokens": 227,
+        "prompt_tokens": 1185,
+        "total_tokens": 1412
+      }
+    },
+    "b3": {
+      "id": "b3",
+      "input_sha256": "2498ecf3ee17d7ba214b8f242c3c6a51adef47b0ddb1e77ae6c463f35ee599b6",
+      "response_text": "{\"scenario\":\"gaming\",\"graphics_mode\":null,\"budget_system_rub\":100000,\"budget_bundle_rub\":null,\"cpu_brand_required\":null,\"cpu_brand_preferred\":null,\"gpu_brand_required\":null,\"gpu_brand_preferred\":null,\"min_vram_gb\":12,\"ambiguities\":[],\"warnings\":[]}",
+      "model_requested": "gpt-6-luna",
+      "model_returned": "gpt-6-luna",
+      "prompt_version": "v1",
+      "prompt_sha256": "c55173d58a5c14152f75c4362d5998317de87ea7275717bdfd7dac90a15ba42f",
+      "usage": {
+        "completion_tokens": 137,
+        "prompt_tokens": 1188,
+        "total_tokens": 1325
+      }
+    },
+    "b4": {
+      "id": "b4",
+      "input_sha256": "1efd631e4916762b818fea64b32159283d8f49293e0603d7caabd6cbd3767ca7",
+      "response_text": "{\"scenario\":\"gaming\",\"graphics_mode\":null,\"budget_system_rub\":120000,\"budget_bundle_rub\":null,\"cpu_brand_required\":\"Intel\",\"cpu_brand_preferred\":null,\"gpu_brand_required\":\"AMD\",\"gpu_brand_preferred\":null,\"min_vram_gb\":16,\"ambiguities\":[],\"warnings\":[]}",
+      "model_requested": "gpt-6-luna",
+      "model_returned": "gpt-6-luna",
+      "prompt_version": "v1",
+      "prompt_sha256": "c55173d58a5c14152f75c4362d5998317de87ea7275717bdfd7dac90a15ba42f",
+      "usage": {
+        "completion_tokens": 165,
+        "prompt_tokens": 1195,
+        "total_tokens": 1360
+      }
+    },
+    "b5": {
+      "id": "b5",
+      "input_sha256": "835608ecca55b1c507f1367ace6f18a504e121ed5b9c6a582d83a1252cd0a49b",
+      "response_text": "{\"scenario\":\"office\",\"graphics_mode\":null,\"budget_system_rub\":33000,\"budget_bundle_rub\":null,\"cpu_brand_required\":\"Intel\",\"cpu_brand_preferred\":null,\"gpu_brand_required\":null,\"gpu_brand_preferred\":null,\"min_vram_gb\":null,\"ambiguities\":[],\"warnings\":[]}",
+      "model_requested": "gpt-6-luna",
+      "model_returned": "gpt-6-luna",
+      "prompt_version": "v1",
+      "prompt_sha256": "c55173d58a5c14152f75c4362d5998317de87ea7275717bdfd7dac90a15ba42f",
+      "usage": {
+        "completion_tokens": 113,
+        "prompt_tokens": 1183,
+        "total_tokens": 1296
+      }
+    },
+    "a1": {
+      "id": "a1",
+      "input_sha256": "03d1043fc8eb7c8f33a591c1fb33635a45dd08fadf7439c0bba584763d218bbb",
+      "response_text": "{\"scenario\":\"gaming\",\"graphics_mode\":null,\"budget_system_rub\":30000,\"budget_bundle_rub\":null,\"cpu_brand_required\":null,\"cpu_brand_preferred\":null,\"gpu_brand_required\":null,\"gpu_brand_preferred\":null,\"min_vram_gb\":null,\"ambiguities\":[],\"warnings\":[]}",
+      "model_requested": "gpt-6-luna",
+      "model_returned": "gpt-6-luna",
+      "prompt_version": "v1",
+      "prompt_sha256": "c55173d58a5c14152f75c4362d5998317de87ea7275717bdfd7dac90a15ba42f",
+      "usage": {
+        "completion_tokens": 116,
+        "prompt_tokens": 1178,
+        "total_tokens": 1294
+      }
+    },
+    "a2": {
+      "id": "a2",
+      "input_sha256": "3231318d3cf098c9fe7e83791478c27ec216934fb0d381556751c1cfcf3f1336",
+      "response_text": "{\"scenario\":\"gaming\",\"graphics_mode\":null,\"budget_system_rub\":100000,\"budget_bundle_rub\":null,\"cpu_brand_required\":null,\"cpu_brand_preferred\":null,\"gpu_brand_required\":null,\"gpu_brand_preferred\":null,\"min_vram_gb\":null,\"ambiguities\":[\"ambiguous_brand\"],\"warnings\":[]}",
+      "model_requested": "gpt-6-luna",
+      "model_returned": "gpt-6-luna",
+      "prompt_version": "v1",
+      "prompt_sha256": "c55173d58a5c14152f75c4362d5998317de87ea7275717bdfd7dac90a15ba42f",
+      "usage": {
+        "completion_tokens": 543,
+        "prompt_tokens": 1180,
+        "total_tokens": 1723
+      }
+    },
+    "a3": {
+      "id": "a3",
+      "input_sha256": "d41422fe144408c6a2e3f2463a4574b019aaea080d6848b8ea86f05e36ea6b26",
+      "response_text": "{\"scenario\":\"office\",\"graphics_mode\":\"igpu\",\"budget_system_rub\":50000,\"budget_bundle_rub\":null,\"cpu_brand_required\":null,\"cpu_brand_preferred\":null,\"gpu_brand_required\":null,\"gpu_brand_preferred\":null,\"min_vram_gb\":null,\"ambiguities\":[],\"warnings\":[]}",
+      "model_requested": "gpt-6-luna",
+      "model_returned": "gpt-6-luna",
+      "prompt_version": "v1",
+      "prompt_sha256": "c55173d58a5c14152f75c4362d5998317de87ea7275717bdfd7dac90a15ba42f",
+      "usage": {
+        "completion_tokens": 184,
+        "prompt_tokens": 1197,
+        "total_tokens": 1381
+      }
+    },
+    "a4": {
+      "id": "a4",
+      "input_sha256": "199db16bea1dbc82b28c4dd7b6cccf41d96d30c1aa9fff0c7d42a2b392dd996b",
+      "response_text": "{\"scenario\":\"gaming\",\"graphics_mode\":null,\"budget_system_rub\":null,\"budget_bundle_rub\":null,\"cpu_brand_required\":null,\"cpu_brand_preferred\":null,\"gpu_brand_required\":null,\"gpu_brand_preferred\":null,\"min_vram_gb\":null,\"ambiguities\":[\"conflicting_budget\"],\"warnings\":[]}",
+      "model_requested": "gpt-6-luna",
+      "model_returned": "gpt-6-luna",
+      "prompt_version": "v1",
+      "prompt_sha256": "c55173d58a5c14152f75c4362d5998317de87ea7275717bdfd7dac90a15ba42f",
+      "usage": {
+        "completion_tokens": 101,
+        "prompt_tokens": 1185,
+        "total_tokens": 1286
+      }
+    },
+    "a5": {
+      "id": "a5",
+      "input_sha256": "6c3be3be8be2d2209a149dc0d3e37b27f0f2b560d600655c5bd1077d0df76ba8",
+      "response_text": "{\"scenario\":\"gaming\",\"graphics_mode\":null,\"budget_system_rub\":120000,\"budget_bundle_rub\":null,\"cpu_brand_required\":null,\"cpu_brand_preferred\":null,\"gpu_brand_required\":\"NVIDIA\",\"gpu_brand_preferred\":null,\"min_vram_gb\":32,\"ambiguities\":[],\"warnings\":[]}",
+      "model_requested": "gpt-6-luna",
+      "model_returned": "gpt-6-luna",
+      "prompt_version": "v1",
+      "prompt_sha256": "c55173d58a5c14152f75c4362d5998317de87ea7275717bdfd7dac90a15ba42f",
+      "usage": {
+        "completion_tokens": 203,
+        "prompt_tokens": 1193,
+        "total_tokens": 1396
+      }
+    }
+  }
+}

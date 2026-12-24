@@ -1,0 +1,380 @@
+[
+  {
+    "id": "cpu_amd_ryzen_3_4100",
+    "category": "cpu",
+    "name": "AMD Ryzen 3 4100",
+    "vendor": "AMD",
+    "price_rub": 8000,
+    "core_count": 4,
+    "graphics": null,
+    "cpu_class": 1
+  },
+  {
+    "id": "cpu_amd_ryzen_5_5500",
+    "category": "cpu",
+    "name": "AMD Ryzen 5 5500",
+    "vendor": "AMD",
+    "price_rub": 8000,
+    "core_count": 6,
+    "graphics": null,
+    "cpu_class": 1
+  },
+  {
+    "id": "cpu_amd_ryzen_5_5600",
+    "category": "cpu",
+    "name": "AMD Ryzen 5 5600",
+    "vendor": "AMD",
+    "price_rub": 8000,
+    "core_count": 6,
+    "graphics": null,
+    "cpu_class": 1
+  },
+  {
+    "id": "cpu_amd_ryzen_5_5600g",
+    "category": "cpu",
+    "name": "AMD Ryzen 5 5600G",
+    "vendor": "AMD",
+    "price_rub": 8000,
+    "core_count": 6,
+    "graphics": "Radeon Vega 7",
+    "cpu_class": 1
+  },
+  {
+    "id": "cpu_amd_ryzen_5_7500f",
+    "category": "cpu",
+    "name": "AMD Ryzen 5 7500F",
+    "vendor": "AMD",
+    "price_rub": 18000,
+    "core_count": 6,
+    "graphics": null,
+    "cpu_class": 2
+  },
+  {
+    "id": "cpu_amd_ryzen_5_7600",
+    "category": "cpu",
+    "name": "AMD Ryzen 5 7600",
+    "vendor": "AMD",
+    "price_rub": 18000,
+    "core_count": 6,
+    "graphics": "AMD Radeon Graphics (2 CU)",
+    "cpu_class": 2
+  },
+  {
+    "id": "cpu_amd_ryzen_5_8600g",
+    "category": "cpu",
+    "name": "AMD Ryzen 5 8600G",
+    "vendor": "AMD",
+    "price_rub": 18000,
+    "core_count": 6,
+    "graphics": "Radeon 760M",
+    "cpu_class": 2
+  },
+  {
+    "id": "cpu_amd_ryzen_7_5700x",
+    "category": "cpu",
+    "name": "AMD Ryzen 7 5700X",
+    "vendor": "AMD",
+    "price_rub": 18000,
+    "core_count": 8,
+    "graphics": null,
+    "cpu_class": 2
+  },
+  {
+    "id": "cpu_amd_ryzen_7_7700",
+    "category": "cpu",
+    "name": "AMD Ryzen 7 7700",
+    "vendor": "AMD",
+    "price_rub": 32000,
+    "core_count": 8,
+    "graphics": "AMD Radeon Graphics (2 CU)",
+    "cpu_class": 3
+  },
+  {
+    "id": "cpu_amd_ryzen_7_7800x3d",
+    "category": "cpu",
+    "name": "AMD Ryzen 7 7800X3D",
+    "vendor": "AMD",
+    "price_rub": 32000,
+    "core_count": 8,
+    "graphics": "AMD Radeon Graphics (2 CU)",
+    "cpu_class": 3
+  },
+  {
+    "id": "cpu_amd_ryzen_9_7900x",
+    "category": "cpu",
+    "name": "AMD Ryzen 9 7900X",
+    "vendor": "AMD",
+    "price_rub": 32000,
+    "core_count": 12,
+    "graphics": "AMD Radeon Graphics (2 CU)",
+    "cpu_class": 3
+  },
+  {
+    "id": "cpu_intel_core_i3_12100",
+    "category": "cpu",
+    "name": "Intel Core i3-12100",
+    "vendor": "Intel",
+    "price_rub": 8000,
+    "core_count": 4,
+    "graphics": "Intel UHD Graphics 730",
+    "cpu_class": 1
+  },
+  {
+    "id": "cpu_intel_core_i3_12100f",
+    "category": "cpu",
+    "name": "Intel Core i3-12100F",
+    "vendor": "Intel",
+    "price_rub": 8000,
+    "core_count": 4,
+    "graphics": null,
+    "cpu_class": 1
+  },
+  {
+    "id": "cpu_intel_core_i5_12400",
+    "category": "cpu",
+    "name": "Intel Core i5-12400",
+    "vendor": "Intel",
+    "price_rub": 18000,
+    "core_count": 6,
+    "graphics": "Intel UHD Graphics 730",
+    "cpu_class": 2
+  },
+  {
+    "id": "cpu_intel_core_i5_12400f",
+    "category": "cpu",
+    "name": "Intel Core i5-12400F",
+    "vendor": "Intel",
+    "price_rub": 18000,
+    "core_count": 6,
+    "graphics": null,
+    "cpu_class": 2
+  },
+  {
+    "id": "cpu_intel_core_i5_13600k",
+    "category": "cpu",
+    "name": "Intel Core i5-13600K",
+    "vendor": "Intel",
+    "price_rub": 18000,
+    "core_count": 14,
+    "graphics": "Intel UHD Graphics 770",
+    "cpu_class": 2
+  },
+  {
+    "id": "cpu_intel_core_i7_14700k",
+    "category": "cpu",
+    "name": "Intel Core i7-14700K",
+    "vendor": "Intel",
+    "price_rub": 32000,
+    "core_count": 20,
+    "graphics": "Intel UHD Graphics 770",
+    "cpu_class": 3
+  },
+  {
+    "id": "cpu_intel_core_i9_12900k",
+    "category": "cpu",
+    "name": "Intel Core i9-12900K",
+    "vendor": "Intel",
+    "price_rub": 32000,
+    "core_count": 16,
+    "graphics": "Intel UHD Graphics 770",
+    "cpu_class": 3
+  },
+  {
+    "id": "gpu_nvidia_gtx_1650",
+    "category": "gpu",
+    "name": "MSI Ventus XS OCV1 GeForce GTX 1650 G6",
+    "vendor": "NVIDIA",
+    "board_partner": "MSI",
+    "price_rub": 25000,
+    "chipset": "GeForce GTX 1650 G6",
+    "memory_gb": 4,
+    "gpu_class": 1
+  },
+  {
+    "id": "gpu_nvidia_rtx_3050_8gb",
+    "category": "gpu",
+    "name": "MSI VENTUS 2X XS OC GeForce RTX 3050 8GB",
+    "vendor": "NVIDIA",
+    "board_partner": "MSI",
+    "price_rub": 25000,
+    "chipset": "GeForce RTX 3050 8GB",
+    "memory_gb": 8,
+    "gpu_class": 1
+  },
+  {
+    "id": "gpu_nvidia_gtx_1660_super",
+    "category": "gpu",
+    "name": "Asus TUF GAMING OC GeForce GTX 1660 SUPER",
+    "vendor": "NVIDIA",
+    "board_partner": "Asus",
+    "price_rub": 25000,
+    "chipset": "GeForce GTX 1660 SUPER",
+    "memory_gb": 6,
+    "gpu_class": 1
+  },
+  {
+    "id": "gpu_nvidia_rtx_3060_12gb",
+    "category": "gpu",
+    "name": "MSI GeForce RTX 3060 Ventus 2X 12G",
+    "vendor": "NVIDIA",
+    "board_partner": "MSI",
+    "price_rub": 45000,
+    "chipset": "GeForce RTX 3060 12GB",
+    "memory_gb": 12,
+    "gpu_class": 2
+  },
+  {
+    "id": "gpu_nvidia_rtx_4060",
+    "category": "gpu",
+    "name": "Asus DUAL OC V2 GeForce RTX 4060",
+    "vendor": "NVIDIA",
+    "board_partner": "Asus",
+    "price_rub": 45000,
+    "chipset": "GeForce RTX 4060",
+    "memory_gb": 8,
+    "gpu_class": 2
+  },
+  {
+    "id": "gpu_nvidia_rtx_5060",
+    "category": "gpu",
+    "name": "Gigabyte WINDFORCE OC GeForce RTX 5060",
+    "vendor": "NVIDIA",
+    "board_partner": "Gigabyte",
+    "price_rub": 45000,
+    "chipset": "GeForce RTX 5060",
+    "memory_gb": 8,
+    "gpu_class": 2
+  },
+  {
+    "id": "gpu_nvidia_rtx_4070_super",
+    "category": "gpu",
+    "name": "PNY VERTO OC GeForce RTX 4070 SUPER",
+    "vendor": "NVIDIA",
+    "board_partner": "PNY",
+    "price_rub": 80000,
+    "chipset": "GeForce RTX 4070 SUPER",
+    "memory_gb": 12,
+    "gpu_class": 3
+  },
+  {
+    "id": "gpu_nvidia_rtx_5070",
+    "category": "gpu",
+    "name": "PNY OC GeForce RTX 5070",
+    "vendor": "NVIDIA",
+    "board_partner": "PNY",
+    "price_rub": 80000,
+    "chipset": "GeForce RTX 5070",
+    "memory_gb": 12,
+    "gpu_class": 3
+  },
+  {
+    "id": "gpu_nvidia_rtx_5080",
+    "category": "gpu",
+    "name": "NVIDIA Founders Edition GeForce RTX 5080",
+    "vendor": "NVIDIA",
+    "board_partner": "NVIDIA",
+    "price_rub": 80000,
+    "chipset": "GeForce RTX 5080",
+    "memory_gb": 16,
+    "gpu_class": 3
+  },
+  {
+    "id": "gpu_amd_rx_6500_xt",
+    "category": "gpu",
+    "name": "PowerColor Fighter OC Radeon RX 6500 XT",
+    "vendor": "AMD",
+    "board_partner": "PowerColor",
+    "price_rub": 25000,
+    "chipset": "Radeon RX 6500 XT",
+    "memory_gb": 4,
+    "gpu_class": 1
+  },
+  {
+    "id": "gpu_amd_rx_6600",
+    "category": "gpu",
+    "name": "ASRock Challenger D Radeon RX 6600",
+    "vendor": "AMD",
+    "board_partner": "ASRock",
+    "price_rub": 25000,
+    "chipset": "Radeon RX 6600",
+    "memory_gb": 8,
+    "gpu_class": 1
+  },
+  {
+    "id": "gpu_amd_rx_7600",
+    "category": "gpu",
+    "name": "XFX Speedster SWFT 210 Core Radeon RX 7600",
+    "vendor": "AMD",
+    "board_partner": "XFX",
+    "price_rub": 25000,
+    "chipset": "Radeon RX 7600",
+    "memory_gb": 8,
+    "gpu_class": 1
+  },
+  {
+    "id": "gpu_amd_rx_6750_xt",
+    "category": "gpu",
+    "name": "XFX Speedster QICK 319 Core Radeon RX 6750 XT",
+    "vendor": "AMD",
+    "board_partner": "XFX",
+    "price_rub": 45000,
+    "chipset": "Radeon RX 6750 XT",
+    "memory_gb": 12,
+    "gpu_class": 2
+  },
+  {
+    "id": "gpu_amd_rx_7600_xt",
+    "category": "gpu",
+    "name": "Gigabyte GAMING OC Radeon RX 7600 XT",
+    "vendor": "AMD",
+    "board_partner": "Gigabyte",
+    "price_rub": 45000,
+    "chipset": "Radeon RX 7600 XT",
+    "memory_gb": 16,
+    "gpu_class": 2
+  },
+  {
+    "id": "gpu_amd_rx_9060_xt",
+    "category": "gpu",
+    "name": "ASRock Challenger OC Radeon RX 9060 XT 16GB",
+    "vendor": "AMD",
+    "board_partner": "ASRock",
+    "price_rub": 45000,
+    "chipset": "Radeon RX 9060 XT",
+    "memory_gb": 16,
+    "gpu_class": 2
+  },
+  {
+    "id": "gpu_amd_rx_7800_xt",
+    "category": "gpu",
+    "name": "Gigabyte GAMING OC Radeon RX 7800 XT",
+    "vendor": "AMD",
+    "board_partner": "Gigabyte",
+    "price_rub": 80000,
+    "chipset": "Radeon RX 7800 XT",
+    "memory_gb": 16,
+    "gpu_class": 3
+  },
+  {
+    "id": "gpu_amd_rx_7900_xtx",
+    "category": "gpu",
+    "name": "ASRock Phantom Gaming OC Radeon RX 7900 XTX",
+    "vendor": "AMD",
+    "board_partner": "ASRock",
+    "price_rub": 80000,
+    "chipset": "Radeon RX 7900 XTX",
+    "memory_gb": 24,
+    "gpu_class": 3
+  },
+  {
+    "id": "gpu_amd_rx_9070_xt",
+    "category": "gpu",
+    "name": "Gigabyte GAMING OC Radeon RX 9070 XT",
+    "vendor": "AMD",
+    "board_partner": "Gigabyte",
+    "price_rub": 80000,
+    "chipset": "Radeon RX 9070 XT",
+    "memory_gb": 16,
+    "gpu_class": 3
+  }
+]
