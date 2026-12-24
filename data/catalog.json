@@ -7,7 +7,12 @@
     "price_rub": 8000,
     "core_count": 4,
     "graphics": null,
-    "cpu_class": 1
+    "cpu_class": 1,
+    "socket": "AM4",
+    "family": "Zen 2 (Ryzen 4000)",
+    "memory_types": [
+      "DDR4"
+    ]
   },
   {
     "id": "cpu_amd_ryzen_5_5500",
@@ -17,7 +22,12 @@
     "price_rub": 8000,
     "core_count": 6,
     "graphics": null,
-    "cpu_class": 1
+    "cpu_class": 1,
+    "socket": "AM4",
+    "family": "Zen 3 (Ryzen 5000)",
+    "memory_types": [
+      "DDR4"
+    ]
   },
   {
     "id": "cpu_amd_ryzen_5_5600",
@@ -27,7 +37,12 @@
     "price_rub": 8000,
     "core_count": 6,
     "graphics": null,
-    "cpu_class": 1
+    "cpu_class": 1,
+    "socket": "AM4",
+    "family": "Zen 3 (Ryzen 5000)",
+    "memory_types": [
+      "DDR4"
+    ]
   },
   {
     "id": "cpu_amd_ryzen_5_5600g",
@@ -37,7 +52,12 @@
     "price_rub": 8000,
     "core_count": 6,
     "graphics": "Radeon Vega 7",
-    "cpu_class": 1
+    "cpu_class": 1,
+    "socket": "AM4",
+    "family": "Zen 3 (Ryzen 5000G)",
+    "memory_types": [
+      "DDR4"
+    ]
   },
   {
     "id": "cpu_amd_ryzen_5_7500f",
@@ -47,7 +67,12 @@
     "price_rub": 18000,
     "core_count": 6,
     "graphics": null,
-    "cpu_class": 2
+    "cpu_class": 2,
+    "socket": "AM5",
+    "family": "Zen 4 (Ryzen 7000)",
+    "memory_types": [
+      "DDR5"
+    ]
   },
   {
     "id": "cpu_amd_ryzen_5_7600",
@@ -57,7 +82,12 @@
     "price_rub": 18000,
     "core_count": 6,
     "graphics": "AMD Radeon Graphics (2 CU)",
-    "cpu_class": 2
+    "cpu_class": 2,
+    "socket": "AM5",
+    "family": "Zen 4 (Ryzen 7000)",
+    "memory_types": [
+      "DDR5"
+    ]
   },
   {
     "id": "cpu_amd_ryzen_5_8600g",
@@ -67,7 +97,12 @@
     "price_rub": 18000,
     "core_count": 6,
     "graphics": "Radeon 760M",
-    "cpu_class": 2
+    "cpu_class": 2,
+    "socket": "AM5",
+    "family": "Zen 4 (Ryzen 8000G)",
+    "memory_types": [
+      "DDR5"
+    ]
   },
   {
     "id": "cpu_amd_ryzen_7_5700x",
@@ -77,7 +112,12 @@
     "price_rub": 18000,
     "core_count": 8,
     "graphics": null,
-    "cpu_class": 2
+    "cpu_class": 2,
+    "socket": "AM4",
+    "family": "Zen 3 (Ryzen 5000)",
+    "memory_types": [
+      "DDR4"
+    ]
   },
   {
     "id": "cpu_amd_ryzen_7_7700",
@@ -87,7 +127,12 @@
     "price_rub": 32000,
     "core_count": 8,
     "graphics": "AMD Radeon Graphics (2 CU)",
-    "cpu_class": 3
+    "cpu_class": 3,
+    "socket": "AM5",
+    "family": "Zen 4 (Ryzen 7000)",
+    "memory_types": [
+      "DDR5"
+    ]
   },
   {
     "id": "cpu_amd_ryzen_7_7800x3d",
@@ -97,7 +142,12 @@
     "price_rub": 32000,
     "core_count": 8,
     "graphics": "AMD Radeon Graphics (2 CU)",
-    "cpu_class": 3
+    "cpu_class": 3,
+    "socket": "AM5",
+    "family": "Zen 4 (Ryzen 7000X3D)",
+    "memory_types": [
+      "DDR5"
+    ]
   },
   {
     "id": "cpu_amd_ryzen_9_7900x",
@@ -107,7 +157,12 @@
     "price_rub": 32000,
     "core_count": 12,
     "graphics": "AMD Radeon Graphics (2 CU)",
-    "cpu_class": 3
+    "cpu_class": 3,
+    "socket": "AM5",
+    "family": "Zen 4 (Ryzen 7000)",
+    "memory_types": [
+      "DDR5"
+    ]
   },
   {
     "id": "cpu_intel_core_i3_12100",
@@ -117,7 +172,13 @@
     "price_rub": 8000,
     "core_count": 4,
     "graphics": "Intel UHD Graphics 730",
-    "cpu_class": 1
+    "cpu_class": 1,
+    "socket": "LGA1700",
+    "family": "Alder Lake (12th gen)",
+    "memory_types": [
+      "DDR4",
+      "DDR5"
+    ]
   },
   {
     "id": "cpu_intel_core_i3_12100f",
@@ -127,7 +188,13 @@
     "price_rub": 8000,
     "core_count": 4,
     "graphics": null,
-    "cpu_class": 1
+    "cpu_class": 1,
+    "socket": "LGA1700",
+    "family": "Alder Lake (12th gen)",
+    "memory_types": [
+      "DDR4",
+      "DDR5"
+    ]
   },
   {
     "id": "cpu_intel_core_i5_12400",
@@ -137,7 +204,13 @@
     "price_rub": 18000,
     "core_count": 6,
     "graphics": "Intel UHD Graphics 730",
-    "cpu_class": 2
+    "cpu_class": 2,
+    "socket": "LGA1700",
+    "family": "Alder Lake (12th gen)",
+    "memory_types": [
+      "DDR4",
+      "DDR5"
+    ]
   },
   {
     "id": "cpu_intel_core_i5_12400f",
@@ -147,7 +220,13 @@
     "price_rub": 18000,
     "core_count": 6,
     "graphics": null,
-    "cpu_class": 2
+    "cpu_class": 2,
+    "socket": "LGA1700",
+    "family": "Alder Lake (12th gen)",
+    "memory_types": [
+      "DDR4",
+      "DDR5"
+    ]
   },
   {
     "id": "cpu_intel_core_i5_13600k",
@@ -157,7 +236,13 @@
     "price_rub": 18000,
     "core_count": 14,
     "graphics": "Intel UHD Graphics 770",
-    "cpu_class": 2
+    "cpu_class": 2,
+    "socket": "LGA1700",
+    "family": "Raptor Lake (13th gen)",
+    "memory_types": [
+      "DDR4",
+      "DDR5"
+    ]
   },
   {
     "id": "cpu_intel_core_i7_14700k",
@@ -167,7 +252,13 @@
     "price_rub": 32000,
     "core_count": 20,
     "graphics": "Intel UHD Graphics 770",
-    "cpu_class": 3
+    "cpu_class": 3,
+    "socket": "LGA1700",
+    "family": "Raptor Lake Refresh (14th gen)",
+    "memory_types": [
+      "DDR4",
+      "DDR5"
+    ]
   },
   {
     "id": "cpu_intel_core_i9_12900k",
@@ -177,7 +268,13 @@
     "price_rub": 32000,
     "core_count": 16,
     "graphics": "Intel UHD Graphics 770",
-    "cpu_class": 3
+    "cpu_class": 3,
+    "socket": "LGA1700",
+    "family": "Alder Lake (12th gen)",
+    "memory_types": [
+      "DDR4",
+      "DDR5"
+    ]
   },
   {
     "id": "gpu_nvidia_gtx_1650",
@@ -376,5 +473,991 @@
     "chipset": "Radeon RX 9070 XT",
     "memory_gb": 16,
     "gpu_class": 3
+  },
+  {
+    "id": "mb_asrock_b450m_hdv_r4",
+    "category": "motherboard",
+    "name": "ASRock B450M-HDV R4.0",
+    "vendor": "ASRock",
+    "price_rub": 7500,
+    "socket": "AM4",
+    "chipset": "B450",
+    "memory_type": "DDR4",
+    "form_factor": "Micro-ATX",
+    "cpu_support": [
+      {
+        "cpu_id": "cpu_amd_ryzen_3_4100",
+        "status": "bios_update_required",
+        "min_bios_version": null,
+        "note": "Поддержка заявлена при обновлении BIOS; минимальная версия BIOS не подтверждена."
+      },
+      {
+        "cpu_id": "cpu_amd_ryzen_5_5500",
+        "status": "bios_update_required",
+        "min_bios_version": null,
+        "note": "Поддержка заявлена при обновлении BIOS; минимальная версия BIOS не подтверждена."
+      },
+      {
+        "cpu_id": "cpu_amd_ryzen_5_5600",
+        "status": "bios_update_required",
+        "min_bios_version": null,
+        "note": "Поддержка заявлена при обновлении BIOS; минимальная версия BIOS не подтверждена."
+      },
+      {
+        "cpu_id": "cpu_amd_ryzen_5_5600g",
+        "status": "bios_update_required",
+        "min_bios_version": null,
+        "note": "Поддержка заявлена при обновлении BIOS; минимальная версия BIOS не подтверждена."
+      },
+      {
+        "cpu_id": "cpu_amd_ryzen_7_5700x",
+        "status": "bios_update_required",
+        "min_bios_version": null,
+        "note": "Поддержка заявлена при обновлении BIOS; минимальная версия BIOS не подтверждена."
+      }
+    ]
+  },
+  {
+    "id": "mb_msi_b450_tomahawk_max",
+    "category": "motherboard",
+    "name": "MSI B450 TOMAHAWK MAX",
+    "vendor": "MSI",
+    "price_rub": 9500,
+    "socket": "AM4",
+    "chipset": "B450",
+    "memory_type": "DDR4",
+    "form_factor": "ATX",
+    "cpu_support": [
+      {
+        "cpu_id": "cpu_amd_ryzen_3_4100",
+        "status": "bios_update_required",
+        "min_bios_version": null,
+        "note": "Поддержка заявлена при обновлении BIOS; минимальная версия BIOS не подтверждена."
+      },
+      {
+        "cpu_id": "cpu_amd_ryzen_5_5500",
+        "status": "bios_update_required",
+        "min_bios_version": null,
+        "note": "Поддержка заявлена при обновлении BIOS; минимальная версия BIOS не подтверждена."
+      },
+      {
+        "cpu_id": "cpu_amd_ryzen_5_5600",
+        "status": "bios_update_required",
+        "min_bios_version": null,
+        "note": "Поддержка заявлена при обновлении BIOS; минимальная версия BIOS не подтверждена."
+      },
+      {
+        "cpu_id": "cpu_amd_ryzen_5_5600g",
+        "status": "bios_update_required",
+        "min_bios_version": null,
+        "note": "Поддержка заявлена при обновлении BIOS; минимальная версия BIOS не подтверждена."
+      },
+      {
+        "cpu_id": "cpu_amd_ryzen_7_5700x",
+        "status": "bios_update_required",
+        "min_bios_version": null,
+        "note": "Поддержка заявлена при обновлении BIOS; минимальная версия BIOS не подтверждена."
+      }
+    ]
+  },
+  {
+    "id": "mb_gigabyte_b550m_ds3h",
+    "category": "motherboard",
+    "name": "Gigabyte B550M DS3H",
+    "vendor": "Gigabyte",
+    "price_rub": 11000,
+    "socket": "AM4",
+    "chipset": "B550",
+    "memory_type": "DDR4",
+    "form_factor": "Micro-ATX",
+    "cpu_support": [
+      {
+        "cpu_id": "cpu_amd_ryzen_3_4100",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      },
+      {
+        "cpu_id": "cpu_amd_ryzen_5_5500",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      },
+      {
+        "cpu_id": "cpu_amd_ryzen_5_5600",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      },
+      {
+        "cpu_id": "cpu_amd_ryzen_5_5600g",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      },
+      {
+        "cpu_id": "cpu_amd_ryzen_7_5700x",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      }
+    ]
+  },
+  {
+    "id": "mb_asus_prime_b550m_k",
+    "category": "motherboard",
+    "name": "ASUS PRIME B550M-K",
+    "vendor": "ASUS",
+    "price_rub": 12000,
+    "socket": "AM4",
+    "chipset": "B550",
+    "memory_type": "DDR4",
+    "form_factor": "Micro-ATX",
+    "cpu_support": [
+      {
+        "cpu_id": "cpu_amd_ryzen_3_4100",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      },
+      {
+        "cpu_id": "cpu_amd_ryzen_5_5500",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      },
+      {
+        "cpu_id": "cpu_amd_ryzen_5_5600",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      },
+      {
+        "cpu_id": "cpu_amd_ryzen_5_5600g",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      },
+      {
+        "cpu_id": "cpu_amd_ryzen_7_5700x",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      }
+    ]
+  },
+  {
+    "id": "mb_asus_tuf_b550_plus",
+    "category": "motherboard",
+    "name": "ASUS TUF GAMING B550-PLUS",
+    "vendor": "ASUS",
+    "price_rub": 16000,
+    "socket": "AM4",
+    "chipset": "B550",
+    "memory_type": "DDR4",
+    "form_factor": "ATX",
+    "cpu_support": [
+      {
+        "cpu_id": "cpu_amd_ryzen_3_4100",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      },
+      {
+        "cpu_id": "cpu_amd_ryzen_5_5500",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      },
+      {
+        "cpu_id": "cpu_amd_ryzen_5_5600",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      },
+      {
+        "cpu_id": "cpu_amd_ryzen_5_5600g",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      },
+      {
+        "cpu_id": "cpu_amd_ryzen_7_5700x",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      }
+    ]
+  },
+  {
+    "id": "mb_msi_mag_x570s_tomahawk_wifi",
+    "category": "motherboard",
+    "name": "MSI MAG X570S TOMAHAWK MAX WIFI",
+    "vendor": "MSI",
+    "price_rub": 24000,
+    "socket": "AM4",
+    "chipset": "X570",
+    "memory_type": "DDR4",
+    "form_factor": "ATX",
+    "cpu_support": [
+      {
+        "cpu_id": "cpu_amd_ryzen_3_4100",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      },
+      {
+        "cpu_id": "cpu_amd_ryzen_5_5500",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      },
+      {
+        "cpu_id": "cpu_amd_ryzen_5_5600",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      },
+      {
+        "cpu_id": "cpu_amd_ryzen_5_5600g",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      },
+      {
+        "cpu_id": "cpu_amd_ryzen_7_5700x",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      }
+    ]
+  },
+  {
+    "id": "mb_asrock_b650m_hdv_m2",
+    "category": "motherboard",
+    "name": "ASRock B650M-HDV/M.2",
+    "vendor": "ASRock",
+    "price_rub": 11000,
+    "socket": "AM5",
+    "chipset": "B650",
+    "memory_type": "DDR5",
+    "form_factor": "Micro-ATX",
+    "cpu_support": [
+      {
+        "cpu_id": "cpu_amd_ryzen_5_7500f",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      },
+      {
+        "cpu_id": "cpu_amd_ryzen_5_7600",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      },
+      {
+        "cpu_id": "cpu_amd_ryzen_5_8600g",
+        "status": "bios_update_required",
+        "min_bios_version": null,
+        "note": "Поддержка заявлена при обновлении BIOS; минимальная версия BIOS не подтверждена."
+      },
+      {
+        "cpu_id": "cpu_amd_ryzen_7_7700",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      },
+      {
+        "cpu_id": "cpu_amd_ryzen_7_7800x3d",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      },
+      {
+        "cpu_id": "cpu_amd_ryzen_9_7900x",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      }
+    ]
+  },
+  {
+    "id": "mb_msi_pro_b650m_p",
+    "category": "motherboard",
+    "name": "MSI PRO B650M-P",
+    "vendor": "MSI",
+    "price_rub": 12000,
+    "socket": "AM5",
+    "chipset": "B650",
+    "memory_type": "DDR5",
+    "form_factor": "Micro-ATX",
+    "cpu_support": [
+      {
+        "cpu_id": "cpu_amd_ryzen_5_7500f",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      },
+      {
+        "cpu_id": "cpu_amd_ryzen_5_7600",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      },
+      {
+        "cpu_id": "cpu_amd_ryzen_5_8600g",
+        "status": "bios_update_required",
+        "min_bios_version": null,
+        "note": "Поддержка заявлена при обновлении BIOS; минимальная версия BIOS не подтверждена."
+      },
+      {
+        "cpu_id": "cpu_amd_ryzen_7_7700",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      },
+      {
+        "cpu_id": "cpu_amd_ryzen_7_7800x3d",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      },
+      {
+        "cpu_id": "cpu_amd_ryzen_9_7900x",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      }
+    ]
+  },
+  {
+    "id": "mb_asus_prime_b650_plus",
+    "category": "motherboard",
+    "name": "ASUS PRIME B650-PLUS",
+    "vendor": "ASUS",
+    "price_rub": 15500,
+    "socket": "AM5",
+    "chipset": "B650",
+    "memory_type": "DDR5",
+    "form_factor": "ATX",
+    "cpu_support": [
+      {
+        "cpu_id": "cpu_amd_ryzen_5_7500f",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      },
+      {
+        "cpu_id": "cpu_amd_ryzen_5_7600",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      },
+      {
+        "cpu_id": "cpu_amd_ryzen_5_8600g",
+        "status": "bios_update_required",
+        "min_bios_version": null,
+        "note": "Поддержка заявлена при обновлении BIOS; минимальная версия BIOS не подтверждена."
+      },
+      {
+        "cpu_id": "cpu_amd_ryzen_7_7700",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      },
+      {
+        "cpu_id": "cpu_amd_ryzen_7_7800x3d",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      },
+      {
+        "cpu_id": "cpu_amd_ryzen_9_7900x",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      }
+    ]
+  },
+  {
+    "id": "mb_gigabyte_b650_eagle_ax",
+    "category": "motherboard",
+    "name": "Gigabyte B650 EAGLE AX",
+    "vendor": "Gigabyte",
+    "price_rub": 16000,
+    "socket": "AM5",
+    "chipset": "B650",
+    "memory_type": "DDR5",
+    "form_factor": "ATX",
+    "cpu_support": [
+      {
+        "cpu_id": "cpu_amd_ryzen_5_7500f",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      },
+      {
+        "cpu_id": "cpu_amd_ryzen_5_7600",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      },
+      {
+        "cpu_id": "cpu_amd_ryzen_5_8600g",
+        "status": "bios_update_required",
+        "min_bios_version": null,
+        "note": "Поддержка заявлена при обновлении BIOS; минимальная версия BIOS не подтверждена."
+      },
+      {
+        "cpu_id": "cpu_amd_ryzen_7_7700",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      },
+      {
+        "cpu_id": "cpu_amd_ryzen_7_7800x3d",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      },
+      {
+        "cpu_id": "cpu_amd_ryzen_9_7900x",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      }
+    ]
+  },
+  {
+    "id": "mb_asus_tuf_b650_plus_wifi",
+    "category": "motherboard",
+    "name": "ASUS TUF GAMING B650-PLUS WIFI",
+    "vendor": "ASUS",
+    "price_rub": 18000,
+    "socket": "AM5",
+    "chipset": "B650",
+    "memory_type": "DDR5",
+    "form_factor": "ATX",
+    "cpu_support": [
+      {
+        "cpu_id": "cpu_amd_ryzen_5_7500f",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      },
+      {
+        "cpu_id": "cpu_amd_ryzen_5_7600",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      },
+      {
+        "cpu_id": "cpu_amd_ryzen_5_8600g",
+        "status": "bios_update_required",
+        "min_bios_version": null,
+        "note": "Поддержка заявлена при обновлении BIOS; минимальная версия BIOS не подтверждена."
+      },
+      {
+        "cpu_id": "cpu_amd_ryzen_7_7700",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      },
+      {
+        "cpu_id": "cpu_amd_ryzen_7_7800x3d",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      },
+      {
+        "cpu_id": "cpu_amd_ryzen_9_7900x",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      }
+    ]
+  },
+  {
+    "id": "mb_asus_rog_strix_b650e_f_gaming_wifi",
+    "category": "motherboard",
+    "name": "ASUS ROG STRIX B650E-F GAMING WIFI",
+    "vendor": "ASUS",
+    "price_rub": 26000,
+    "socket": "AM5",
+    "chipset": "B650E",
+    "memory_type": "DDR5",
+    "form_factor": "ATX",
+    "cpu_support": [
+      {
+        "cpu_id": "cpu_amd_ryzen_5_7500f",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      },
+      {
+        "cpu_id": "cpu_amd_ryzen_5_7600",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      },
+      {
+        "cpu_id": "cpu_amd_ryzen_5_8600g",
+        "status": "bios_update_required",
+        "min_bios_version": null,
+        "note": "Поддержка заявлена при обновлении BIOS; минимальная версия BIOS не подтверждена."
+      },
+      {
+        "cpu_id": "cpu_amd_ryzen_7_7700",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      },
+      {
+        "cpu_id": "cpu_amd_ryzen_7_7800x3d",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      },
+      {
+        "cpu_id": "cpu_amd_ryzen_9_7900x",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      }
+    ]
+  },
+  {
+    "id": "mb_msi_mag_x670e_tomahawk_wifi",
+    "category": "motherboard",
+    "name": "MSI MAG X670E TOMAHAWK WIFI",
+    "vendor": "MSI",
+    "price_rub": 34000,
+    "socket": "AM5",
+    "chipset": "X670E",
+    "memory_type": "DDR5",
+    "form_factor": "ATX",
+    "cpu_support": [
+      {
+        "cpu_id": "cpu_amd_ryzen_5_7500f",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      },
+      {
+        "cpu_id": "cpu_amd_ryzen_5_7600",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      },
+      {
+        "cpu_id": "cpu_amd_ryzen_5_8600g",
+        "status": "bios_update_required",
+        "min_bios_version": null,
+        "note": "Поддержка заявлена при обновлении BIOS; минимальная версия BIOS не подтверждена."
+      },
+      {
+        "cpu_id": "cpu_amd_ryzen_7_7700",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      },
+      {
+        "cpu_id": "cpu_amd_ryzen_7_7800x3d",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      },
+      {
+        "cpu_id": "cpu_amd_ryzen_9_7900x",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      }
+    ]
+  },
+  {
+    "id": "mb_msi_pro_h610m_e_ddr4",
+    "category": "motherboard",
+    "name": "MSI PRO H610M-E DDR4",
+    "vendor": "MSI",
+    "price_rub": 7000,
+    "socket": "LGA1700",
+    "chipset": "H610",
+    "memory_type": "DDR4",
+    "form_factor": "Micro-ATX",
+    "cpu_support": [
+      {
+        "cpu_id": "cpu_intel_core_i3_12100",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      },
+      {
+        "cpu_id": "cpu_intel_core_i3_12100f",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      },
+      {
+        "cpu_id": "cpu_intel_core_i5_12400",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      },
+      {
+        "cpu_id": "cpu_intel_core_i5_12400f",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      },
+      {
+        "cpu_id": "cpu_intel_core_i5_13600k",
+        "status": "bios_update_required",
+        "min_bios_version": null,
+        "note": "Поддержка заявлена при обновлении BIOS; минимальная версия BIOS не подтверждена."
+      },
+      {
+        "cpu_id": "cpu_intel_core_i7_14700k",
+        "status": "bios_update_required",
+        "min_bios_version": null,
+        "note": "Поддержка заявлена при обновлении BIOS; минимальная версия BIOS не подтверждена."
+      },
+      {
+        "cpu_id": "cpu_intel_core_i9_12900k",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      }
+    ]
+  },
+  {
+    "id": "mb_asrock_b760m_pro_rs_d4",
+    "category": "motherboard",
+    "name": "ASRock B760M Pro RS/D4",
+    "vendor": "ASRock",
+    "price_rub": 13500,
+    "socket": "LGA1700",
+    "chipset": "B760",
+    "memory_type": "DDR4",
+    "form_factor": "Micro-ATX",
+    "cpu_support": [
+      {
+        "cpu_id": "cpu_intel_core_i3_12100",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      },
+      {
+        "cpu_id": "cpu_intel_core_i3_12100f",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      },
+      {
+        "cpu_id": "cpu_intel_core_i5_12400",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      },
+      {
+        "cpu_id": "cpu_intel_core_i5_12400f",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      },
+      {
+        "cpu_id": "cpu_intel_core_i5_13600k",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      },
+      {
+        "cpu_id": "cpu_intel_core_i7_14700k",
+        "status": "bios_update_required",
+        "min_bios_version": null,
+        "note": "Поддержка заявлена при обновлении BIOS; минимальная версия BIOS не подтверждена."
+      },
+      {
+        "cpu_id": "cpu_intel_core_i9_12900k",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      }
+    ]
+  },
+  {
+    "id": "mb_gigabyte_b760m_ds3h_ddr4",
+    "category": "motherboard",
+    "name": "Gigabyte B760M DS3H DDR4",
+    "vendor": "Gigabyte",
+    "price_rub": 12000,
+    "socket": "LGA1700",
+    "chipset": "B760",
+    "memory_type": "DDR4",
+    "form_factor": "Micro-ATX",
+    "cpu_support": [
+      {
+        "cpu_id": "cpu_intel_core_i3_12100",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      },
+      {
+        "cpu_id": "cpu_intel_core_i3_12100f",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      },
+      {
+        "cpu_id": "cpu_intel_core_i5_12400",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      },
+      {
+        "cpu_id": "cpu_intel_core_i5_12400f",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      },
+      {
+        "cpu_id": "cpu_intel_core_i5_13600k",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      },
+      {
+        "cpu_id": "cpu_intel_core_i7_14700k",
+        "status": "bios_update_required",
+        "min_bios_version": null,
+        "note": "Поддержка заявлена при обновлении BIOS; минимальная версия BIOS не подтверждена."
+      },
+      {
+        "cpu_id": "cpu_intel_core_i9_12900k",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      }
+    ]
+  },
+  {
+    "id": "mb_asus_tuf_b760_plus_wifi_d4",
+    "category": "motherboard",
+    "name": "ASUS TUF GAMING B760-PLUS WIFI D4",
+    "vendor": "ASUS",
+    "price_rub": 17000,
+    "socket": "LGA1700",
+    "chipset": "B760",
+    "memory_type": "DDR4",
+    "form_factor": "ATX",
+    "cpu_support": [
+      {
+        "cpu_id": "cpu_intel_core_i3_12100",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      },
+      {
+        "cpu_id": "cpu_intel_core_i3_12100f",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      },
+      {
+        "cpu_id": "cpu_intel_core_i5_12400",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      },
+      {
+        "cpu_id": "cpu_intel_core_i5_12400f",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      },
+      {
+        "cpu_id": "cpu_intel_core_i5_13600k",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      },
+      {
+        "cpu_id": "cpu_intel_core_i7_14700k",
+        "status": "bios_update_required",
+        "min_bios_version": null,
+        "note": "Поддержка заявлена при обновлении BIOS; минимальная версия BIOS не подтверждена."
+      },
+      {
+        "cpu_id": "cpu_intel_core_i9_12900k",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      }
+    ]
+  },
+  {
+    "id": "mb_asus_prime_b760_plus",
+    "category": "motherboard",
+    "name": "ASUS PRIME B760-PLUS",
+    "vendor": "ASUS",
+    "price_rub": 16000,
+    "socket": "LGA1700",
+    "chipset": "B760",
+    "memory_type": "DDR5",
+    "form_factor": "ATX",
+    "cpu_support": [
+      {
+        "cpu_id": "cpu_intel_core_i3_12100",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      },
+      {
+        "cpu_id": "cpu_intel_core_i3_12100f",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      },
+      {
+        "cpu_id": "cpu_intel_core_i5_12400",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      },
+      {
+        "cpu_id": "cpu_intel_core_i5_12400f",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      },
+      {
+        "cpu_id": "cpu_intel_core_i5_13600k",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      },
+      {
+        "cpu_id": "cpu_intel_core_i7_14700k",
+        "status": "bios_update_required",
+        "min_bios_version": null,
+        "note": "Поддержка заявлена при обновлении BIOS; минимальная версия BIOS не подтверждена."
+      },
+      {
+        "cpu_id": "cpu_intel_core_i9_12900k",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      }
+    ]
+  },
+  {
+    "id": "mb_msi_pro_z790_p_wifi",
+    "category": "motherboard",
+    "name": "MSI PRO Z790-P WIFI",
+    "vendor": "MSI",
+    "price_rub": 22000,
+    "socket": "LGA1700",
+    "chipset": "Z790",
+    "memory_type": "DDR5",
+    "form_factor": "ATX",
+    "cpu_support": [
+      {
+        "cpu_id": "cpu_intel_core_i3_12100",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      },
+      {
+        "cpu_id": "cpu_intel_core_i3_12100f",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      },
+      {
+        "cpu_id": "cpu_intel_core_i5_12400",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      },
+      {
+        "cpu_id": "cpu_intel_core_i5_12400f",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      },
+      {
+        "cpu_id": "cpu_intel_core_i5_13600k",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      },
+      {
+        "cpu_id": "cpu_intel_core_i7_14700k",
+        "status": "bios_update_required",
+        "min_bios_version": null,
+        "note": "Поддержка заявлена при обновлении BIOS; минимальная версия BIOS не подтверждена."
+      },
+      {
+        "cpu_id": "cpu_intel_core_i9_12900k",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      }
+    ]
+  },
+  {
+    "id": "mb_gigabyte_z790_aorus_elite_ax",
+    "category": "motherboard",
+    "name": "Gigabyte Z790 AORUS ELITE AX",
+    "vendor": "Gigabyte",
+    "price_rub": 28000,
+    "socket": "LGA1700",
+    "chipset": "Z790",
+    "memory_type": "DDR5",
+    "form_factor": "ATX",
+    "cpu_support": [
+      {
+        "cpu_id": "cpu_intel_core_i3_12100",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      },
+      {
+        "cpu_id": "cpu_intel_core_i3_12100f",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      },
+      {
+        "cpu_id": "cpu_intel_core_i5_12400",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      },
+      {
+        "cpu_id": "cpu_intel_core_i5_12400f",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      },
+      {
+        "cpu_id": "cpu_intel_core_i5_13600k",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      },
+      {
+        "cpu_id": "cpu_intel_core_i7_14700k",
+        "status": "bios_update_required",
+        "min_bios_version": null,
+        "note": "Поддержка заявлена при обновлении BIOS; минимальная версия BIOS не подтверждена."
+      },
+      {
+        "cpu_id": "cpu_intel_core_i9_12900k",
+        "status": "supported",
+        "min_bios_version": null,
+        "note": "Поддержка соответствует сокету и серии чипсета; конкретная версия BIOS не проверялась."
+      }
+    ]
   }
 ]

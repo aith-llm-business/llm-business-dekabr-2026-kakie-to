@@ -1,0 +1,1374 @@
+[
+  {
+    "id": "t1",
+    "group": "typical",
+    "source": "checkpoint-2",
+    "text": "Соберите игровой ПК до 120 000 рублей для игр в 1440p, желательно на процессоре AMD.",
+    "expected_profile": {
+      "scenario": "gaming",
+      "graphics_mode": null,
+      "budget_scope": "system",
+      "budget_system_rub": 120000,
+      "budget_bundle_rub": null,
+      "budget_components_rub": null,
+      "cpu_brand_required": null,
+      "cpu_brand_preferred": "AMD",
+      "gpu_brand_required": null,
+      "gpu_brand_preferred": null,
+      "min_vram_gb": null,
+      "socket_required": null,
+      "cpu_model": null,
+      "motherboard_model": null,
+      "existing_motherboard": null,
+      "existing_memory_type": null,
+      "need_new_motherboard": null,
+      "ambiguities": [],
+      "warnings": [
+        "resolution_not_checked"
+      ]
+    },
+    "expected_outcome": {
+      "status": "ok",
+      "reasons": [],
+      "selected": {
+        "variant_id": "v1",
+        "mode": "discrete",
+        "cpu_id": "cpu_amd_ryzen_5_7500f",
+        "gpu_id": "gpu_amd_rx_6750_xt",
+        "motherboard_id": "mb_asrock_b650m_hdv_m2",
+        "compatibility_status": "compatible"
+      }
+    },
+    "expected_criteria": {
+      "task_solved": "pass",
+      "budget_valid": "pass",
+      "compatibility_valid": "pass",
+      "catalog_valid": "pass",
+      "response_valid": "pass"
+    },
+    "justification": "Новый пайплайн: системный бюджет 120000, резерв 15000, лимит 105000 на CPU+GPU+плату. Мягкое предпочтение AMD; лучший min(cpu_class,gpu_class)=2 даёт Ryzen 5 7500F (18000) + AMD GPU класса 2 (45000) + ASRock B650M-HDV/M.2 (11000) = 74000; первые три GPU по id — RX 6750 XT, RX 7600 XT, RX 9060 XT."
+  },
+  {
+    "id": "t2",
+    "group": "typical",
+    "source": "checkpoint-2",
+    "text": "Нужен офисный ПК до 50 000 ₽ для учёбы, браузера и документов.",
+    "expected_profile": {
+      "scenario": "office",
+      "graphics_mode": null,
+      "budget_scope": "system",
+      "budget_system_rub": 50000,
+      "budget_bundle_rub": null,
+      "budget_components_rub": null,
+      "cpu_brand_required": null,
+      "cpu_brand_preferred": null,
+      "gpu_brand_required": null,
+      "gpu_brand_preferred": null,
+      "min_vram_gb": null,
+      "socket_required": null,
+      "cpu_model": null,
+      "motherboard_model": null,
+      "existing_motherboard": null,
+      "existing_memory_type": null,
+      "need_new_motherboard": null,
+      "ambiguities": [],
+      "warnings": []
+    },
+    "expected_outcome": {
+      "status": "ok",
+      "reasons": [],
+      "selected": {
+        "variant_id": "v1",
+        "mode": "igpu",
+        "cpu_id": "cpu_intel_core_i3_12100",
+        "gpu_id": null,
+        "motherboard_id": "mb_msi_pro_h610m_e_ddr4",
+        "compatibility_status": "compatible"
+      }
+    },
+    "expected_criteria": {
+      "task_solved": "pass",
+      "budget_valid": "pass",
+      "compatibility_valid": "pass",
+      "catalog_valid": "pass",
+      "response_valid": "pass"
+    },
+    "justification": "Офис = igpu; системный бюджет 50000, резерв 15000, лимит 35000. Лучший по цене вариант — Intel Core i3-12100 (8000) + MSI PRO H610M-E DDR4 (7000) = 15000; далее два варианта на Ryzen 5 5600G (8000) с платами B550 за 11000/12000 = 19000/20000."
+  },
+  {
+    "id": "t3",
+    "group": "typical",
+    "source": "checkpoint-2",
+    "text": "Игровая сборка, на процессор и видеокарту не дороже 50 тыс. рублей.",
+    "expected_profile": {
+      "scenario": "gaming",
+      "graphics_mode": null,
+      "budget_scope": "cpu_gpu",
+      "budget_system_rub": null,
+      "budget_bundle_rub": 50000,
+      "budget_components_rub": null,
+      "cpu_brand_required": null,
+      "cpu_brand_preferred": null,
+      "gpu_brand_required": null,
+      "gpu_brand_preferred": null,
+      "min_vram_gb": null,
+      "socket_required": null,
+      "cpu_model": null,
+      "motherboard_model": null,
+      "existing_motherboard": null,
+      "existing_memory_type": null,
+      "need_new_motherboard": null,
+      "ambiguities": [],
+      "warnings": []
+    },
+    "expected_outcome": {
+      "status": "ok",
+      "reasons": [],
+      "selected": {
+        "variant_id": "v1",
+        "mode": "discrete",
+        "cpu_id": "cpu_amd_ryzen_3_4100",
+        "gpu_id": "gpu_amd_rx_6500_xt",
+        "motherboard_id": null,
+        "compatibility_status": "compatible"
+      }
+    },
+    "expected_criteria": {
+      "task_solved": "pass",
+      "budget_valid": "pass",
+      "compatibility_valid": "pass",
+      "catalog_valid": "pass",
+      "response_valid": "pass"
+    },
+    "justification": "Бюджет связки 50000 (scope cpu_gpu): резерв и плата не добавляются. Лучший min(class)=1, gpu_class=1 — Ryzen 3 4100 (8000) + AMD GPU класса 1 (25000) = 33000; первые три GPU по id — RX 6500 XT, RX 6600, RX 7600. Совместимость проверена только для CPU/GPU (частичная проверка)."
+  },
+  {
+    "id": "t4",
+    "group": "typical",
+    "source": "checkpoint-2",
+    "text": "Игровой компьютер с дискретной видеокартой NVIDIA до 90 000 рублей, процессор Intel.",
+    "expected_profile": {
+      "scenario": "gaming",
+      "graphics_mode": "discrete",
+      "budget_scope": "system",
+      "budget_system_rub": 90000,
+      "budget_bundle_rub": null,
+      "budget_components_rub": null,
+      "cpu_brand_required": "Intel",
+      "cpu_brand_preferred": null,
+      "gpu_brand_required": "NVIDIA",
+      "gpu_brand_preferred": null,
+      "min_vram_gb": null,
+      "socket_required": null,
+      "cpu_model": null,
+      "motherboard_model": null,
+      "existing_motherboard": null,
+      "existing_memory_type": null,
+      "need_new_motherboard": null,
+      "ambiguities": [],
+      "warnings": []
+    },
+    "expected_outcome": {
+      "status": "ok",
+      "reasons": [],
+      "selected": {
+        "variant_id": "v1",
+        "mode": "discrete",
+        "cpu_id": "cpu_intel_core_i5_12400",
+        "gpu_id": "gpu_nvidia_rtx_3060_12gb",
+        "motherboard_id": "mb_msi_pro_h610m_e_ddr4",
+        "compatibility_status": "compatible"
+      }
+    },
+    "expected_criteria": {
+      "task_solved": "pass",
+      "budget_valid": "pass",
+      "compatibility_valid": "pass",
+      "catalog_valid": "pass",
+      "response_valid": "pass"
+    },
+    "justification": "Жёсткие бренды Intel/NVIDIA, системный бюджет 90000, резерв 15000, лимит 75000. Лучший min(class)=2 — i5-12400 (18000) + NVIDIA GPU класса 2 (45000) + MSI PRO H610M-E DDR4 (7000) = 70000; три GPU по id — RTX 3060 12GB, RTX 4060, RTX 5060."
+  },
+  {
+    "id": "t5",
+    "group": "typical",
+    "source": "checkpoint-2",
+    "text": "Офисный компьютер без отдельной видеокарты до 60 000 рублей, желательно на Intel.",
+    "expected_profile": {
+      "scenario": "office",
+      "graphics_mode": "igpu",
+      "budget_scope": "system",
+      "budget_system_rub": 60000,
+      "budget_bundle_rub": null,
+      "budget_components_rub": null,
+      "cpu_brand_required": null,
+      "cpu_brand_preferred": "Intel",
+      "gpu_brand_required": null,
+      "gpu_brand_preferred": null,
+      "min_vram_gb": null,
+      "socket_required": null,
+      "cpu_model": null,
+      "motherboard_model": null,
+      "existing_motherboard": null,
+      "existing_memory_type": null,
+      "need_new_motherboard": null,
+      "ambiguities": [],
+      "warnings": []
+    },
+    "expected_outcome": {
+      "status": "ok",
+      "reasons": [],
+      "selected": {
+        "variant_id": "v1",
+        "mode": "igpu",
+        "cpu_id": "cpu_intel_core_i3_12100",
+        "gpu_id": null,
+        "motherboard_id": "mb_msi_pro_h610m_e_ddr4",
+        "compatibility_status": "compatible"
+      }
+    },
+    "expected_criteria": {
+      "task_solved": "pass",
+      "budget_valid": "pass",
+      "compatibility_valid": "pass",
+      "catalog_valid": "pass",
+      "response_valid": "pass"
+    },
+    "justification": "Офис явно igpu, мягкое предпочтение Intel, бюджет 60000, резерв 15000, лимит 45000. Сначала полностью совместимые i3-12100 (8000) с платами H610M-E 7000, B760M DS3H DDR4 12000, B760M Pro RS/D4 13500: итого 15000, 20000, 21500."
+  },
+  {
+    "id": "c1",
+    "group": "complex",
+    "source": "checkpoint-2",
+    "text": "Хочу игровой ПК до 100 000 ₽, но только на встроенной графике, без отдельной видеокарты.",
+    "expected_profile": {
+      "scenario": "gaming",
+      "graphics_mode": "igpu",
+      "budget_scope": "system",
+      "budget_system_rub": 100000,
+      "budget_bundle_rub": null,
+      "budget_components_rub": null,
+      "cpu_brand_required": null,
+      "cpu_brand_preferred": null,
+      "gpu_brand_required": null,
+      "gpu_brand_preferred": null,
+      "min_vram_gb": null,
+      "socket_required": null,
+      "cpu_model": null,
+      "motherboard_model": null,
+      "existing_motherboard": null,
+      "existing_memory_type": null,
+      "need_new_motherboard": null,
+      "ambiguities": [],
+      "warnings": []
+    },
+    "expected_outcome": {
+      "status": "ok",
+      "reasons": [],
+      "selected": {
+        "variant_id": "v1",
+        "mode": "igpu",
+        "cpu_id": "cpu_intel_core_i3_12100",
+        "gpu_id": null,
+        "motherboard_id": "mb_msi_pro_h610m_e_ddr4",
+        "compatibility_status": "compatible"
+      }
+    },
+    "expected_criteria": {
+      "task_solved": "pass",
+      "budget_valid": "pass",
+      "compatibility_valid": "pass",
+      "catalog_valid": "pass",
+      "response_valid": "pass"
+    },
+    "justification": "Игровой сценарий, но явно задан igpu: дискретная карта не добавляется, предупреждение igpu_gaming_not_estimated. Бюджет 100000, резерв 15000, лимит 85000; по цене и id первые три — i3-12100+H610M-E (15000), затем Ryzen 5 5600G с B550M DS3H (19000) и PRIME B550M-K (20000)."
+  },
+  {
+    "id": "c2",
+    "group": "complex",
+    "source": "checkpoint-2",
+    "text": "Игровой ПК на процессоре AMD и видеокарте NVIDIA до 130 000 рублей, видеопамять минимум 12 ГБ.",
+    "expected_profile": {
+      "scenario": "gaming",
+      "graphics_mode": null,
+      "budget_scope": "system",
+      "budget_system_rub": 130000,
+      "budget_bundle_rub": null,
+      "budget_components_rub": null,
+      "cpu_brand_required": "AMD",
+      "cpu_brand_preferred": null,
+      "gpu_brand_required": "NVIDIA",
+      "gpu_brand_preferred": null,
+      "min_vram_gb": 12,
+      "socket_required": null,
+      "cpu_model": null,
+      "motherboard_model": null,
+      "existing_motherboard": null,
+      "existing_memory_type": null,
+      "need_new_motherboard": null,
+      "ambiguities": [],
+      "warnings": []
+    },
+    "expected_outcome": {
+      "status": "ok",
+      "reasons": [],
+      "selected": {
+        "variant_id": "v1",
+        "mode": "discrete",
+        "cpu_id": "cpu_amd_ryzen_5_7500f",
+        "gpu_id": "gpu_nvidia_rtx_4070_super",
+        "motherboard_id": "mb_asrock_b650m_hdv_m2",
+        "compatibility_status": "compatible"
+      }
+    },
+    "expected_criteria": {
+      "task_solved": "pass",
+      "budget_valid": "pass",
+      "compatibility_valid": "pass",
+      "catalog_valid": "pass",
+      "response_valid": "pass"
+    },
+    "justification": "Бюджет 130000, резерв 15000, лимит 115000; CPU AMD, GPU NVIDIA, VRAM>=12. Лучший min(class)=2, gpu_class=3: Ryzen 5 7500F (18000) + NVIDIA GPU класса 3 (80000) + ASRock B650M-HDV/M.2 (11000) = 109000; первые три GPU по id — RTX 4070 SUPER, RTX 5070, RTX 5080."
+  },
+  {
+    "id": "c3",
+    "group": "complex",
+    "source": "checkpoint-2",
+    "text": "Системный блок до 70 000 рублей, из них на процессор и видеокарту до 55 000 рублей; игры, процессор Intel.",
+    "expected_profile": {
+      "scenario": "gaming",
+      "graphics_mode": null,
+      "budget_scope": "system",
+      "budget_system_rub": 70000,
+      "budget_bundle_rub": 55000,
+      "budget_components_rub": null,
+      "cpu_brand_required": "Intel",
+      "cpu_brand_preferred": null,
+      "gpu_brand_required": null,
+      "gpu_brand_preferred": null,
+      "min_vram_gb": null,
+      "socket_required": null,
+      "cpu_model": null,
+      "motherboard_model": null,
+      "existing_motherboard": null,
+      "existing_memory_type": null,
+      "need_new_motherboard": null,
+      "ambiguities": [],
+      "warnings": []
+    },
+    "expected_outcome": {
+      "status": "ok",
+      "reasons": [],
+      "selected": {
+        "variant_id": "v1",
+        "mode": "discrete",
+        "cpu_id": "cpu_intel_core_i3_12100",
+        "gpu_id": "gpu_amd_rx_6500_xt",
+        "motherboard_id": "mb_msi_pro_h610m_e_ddr4",
+        "compatibility_status": "compatible"
+      }
+    },
+    "expected_criteria": {
+      "task_solved": "pass",
+      "budget_valid": "pass",
+      "compatibility_valid": "pass",
+      "catalog_valid": "pass",
+      "response_valid": "pass"
+    },
+    "justification": "Заданы системный бюджет 70000 и бюджет связки 55000; резерв 15000 даёт системный лимит 55000, ограничение связки 55000 также применяется. Лучшие по цене и id — i3-12100 (8000) + AMD GPU класса 1 (25000) + MSI PRO H610M-E DDR4 (7000) = 40000; три GPU класса 1 по id — RX 6500 XT, RX 6600, RX 7600."
+  },
+  {
+    "id": "c4",
+    "group": "complex",
+    "source": "checkpoint-2",
+    "text": "Игровой ПК до 100 000 ₽, видеокарта желательно AMD, процессор Intel.",
+    "expected_profile": {
+      "scenario": "gaming",
+      "graphics_mode": null,
+      "budget_scope": "system",
+      "budget_system_rub": 100000,
+      "budget_bundle_rub": null,
+      "budget_components_rub": null,
+      "cpu_brand_required": "Intel",
+      "cpu_brand_preferred": null,
+      "gpu_brand_required": null,
+      "gpu_brand_preferred": "AMD",
+      "min_vram_gb": null,
+      "socket_required": null,
+      "cpu_model": null,
+      "motherboard_model": null,
+      "existing_motherboard": null,
+      "existing_memory_type": null,
+      "need_new_motherboard": null,
+      "ambiguities": [],
+      "warnings": []
+    },
+    "expected_outcome": {
+      "status": "ok",
+      "reasons": [],
+      "selected": {
+        "variant_id": "v1",
+        "mode": "discrete",
+        "cpu_id": "cpu_intel_core_i5_12400",
+        "gpu_id": "gpu_amd_rx_6750_xt",
+        "motherboard_id": "mb_msi_pro_h610m_e_ddr4",
+        "compatibility_status": "compatible"
+      }
+    },
+    "expected_criteria": {
+      "task_solved": "pass",
+      "budget_valid": "pass",
+      "compatibility_valid": "pass",
+      "catalog_valid": "pass",
+      "response_valid": "pass"
+    },
+    "justification": "Системный бюджет 100000, резерв 15000, лимит 85000; CPU Intel, GPU желательно AMD. Лучший min(class)=2 — i5-12400 (18000) + AMD GPU класса 2 (45000) + MSI PRO H610M-E DDR4 (7000) = 70000; три AMD GPU по id — RX 6750 XT, RX 7600 XT, RX 9060 XT."
+  },
+  {
+    "id": "c5",
+    "group": "complex",
+    "source": "checkpoint-2",
+    "text": "Игровой компьютер до 140 000 рублей, видеокарта NVIDIA, видеопамять минимум 16 ГБ, процессор желательно AMD.",
+    "expected_profile": {
+      "scenario": "gaming",
+      "graphics_mode": null,
+      "budget_scope": "system",
+      "budget_system_rub": 140000,
+      "budget_bundle_rub": null,
+      "budget_components_rub": null,
+      "cpu_brand_required": null,
+      "cpu_brand_preferred": "AMD",
+      "gpu_brand_required": "NVIDIA",
+      "gpu_brand_preferred": null,
+      "min_vram_gb": 16,
+      "socket_required": null,
+      "cpu_model": null,
+      "motherboard_model": null,
+      "existing_motherboard": null,
+      "existing_memory_type": null,
+      "need_new_motherboard": null,
+      "ambiguities": [],
+      "warnings": []
+    },
+    "expected_outcome": {
+      "status": "ok",
+      "reasons": [],
+      "selected": {
+        "variant_id": "v1",
+        "mode": "discrete",
+        "cpu_id": "cpu_amd_ryzen_7_7700",
+        "gpu_id": "gpu_nvidia_rtx_5080",
+        "motherboard_id": "mb_asrock_b650m_hdv_m2",
+        "compatibility_status": "compatible"
+      }
+    },
+    "expected_criteria": {
+      "task_solved": "pass",
+      "budget_valid": "pass",
+      "compatibility_valid": "pass",
+      "catalog_valid": "pass",
+      "response_valid": "pass"
+    },
+    "justification": "Бюджет 140000, резерв 15000, лимит 125000; GPU NVIDIA с VRAM>=16 только RTX 5080 (80000), CPU желательно AMD. С учётом AMD-предпочтения и игрового ключа первые три — Ryzen 7 7700, 7800X3D, 7900X (по 32000) + RTX 5080 + ASRock B650M-HDV/M.2 (11000) = 123000."
+  },
+  {
+    "id": "b1",
+    "group": "boundary",
+    "source": "checkpoint-2",
+    "text": "Связка процессор и видеокарта для игр ровно до 63 000 рублей.",
+    "expected_profile": {
+      "scenario": "gaming",
+      "graphics_mode": null,
+      "budget_scope": "cpu_gpu",
+      "budget_system_rub": null,
+      "budget_bundle_rub": 63000,
+      "budget_components_rub": null,
+      "cpu_brand_required": null,
+      "cpu_brand_preferred": null,
+      "gpu_brand_required": null,
+      "gpu_brand_preferred": null,
+      "min_vram_gb": null,
+      "socket_required": null,
+      "cpu_model": null,
+      "motherboard_model": null,
+      "existing_motherboard": null,
+      "existing_memory_type": null,
+      "need_new_motherboard": null,
+      "ambiguities": [],
+      "warnings": []
+    },
+    "expected_outcome": {
+      "status": "ok",
+      "reasons": [],
+      "selected": {
+        "variant_id": "v1",
+        "mode": "discrete",
+        "cpu_id": "cpu_amd_ryzen_5_7500f",
+        "gpu_id": "gpu_amd_rx_6750_xt",
+        "motherboard_id": null,
+        "compatibility_status": "compatible"
+      }
+    },
+    "expected_criteria": {
+      "task_solved": "pass",
+      "budget_valid": "pass",
+      "compatibility_valid": "pass",
+      "catalog_valid": "pass",
+      "response_valid": "pass"
+    },
+    "justification": "Граница бюджета связки 63000 (scope cpu_gpu, без резерва и платы): равенство допустимо. Ryzen 5 7500F (18000) + AMD GPU класса 2 (45000) = 63000; три GPU по id — RX 6750 XT, RX 7600 XT, RX 9060 XT."
+  },
+  {
+    "id": "b2",
+    "group": "boundary",
+    "source": "checkpoint-2",
+    "text": "Связка процессор и видеокарта для игр до 62 999 рублей.",
+    "expected_profile": {
+      "scenario": "gaming",
+      "graphics_mode": null,
+      "budget_scope": "cpu_gpu",
+      "budget_system_rub": null,
+      "budget_bundle_rub": 62999,
+      "budget_components_rub": null,
+      "cpu_brand_required": null,
+      "cpu_brand_preferred": null,
+      "gpu_brand_required": null,
+      "gpu_brand_preferred": null,
+      "min_vram_gb": null,
+      "socket_required": null,
+      "cpu_model": null,
+      "motherboard_model": null,
+      "existing_motherboard": null,
+      "existing_memory_type": null,
+      "need_new_motherboard": null,
+      "ambiguities": [],
+      "warnings": []
+    },
+    "expected_outcome": {
+      "status": "ok",
+      "reasons": [],
+      "selected": {
+        "variant_id": "v1",
+        "mode": "discrete",
+        "cpu_id": "cpu_amd_ryzen_3_4100",
+        "gpu_id": "gpu_amd_rx_6750_xt",
+        "motherboard_id": null,
+        "compatibility_status": "compatible"
+      }
+    },
+    "expected_criteria": {
+      "task_solved": "pass",
+      "budget_valid": "pass",
+      "compatibility_valid": "pass",
+      "catalog_valid": "pass",
+      "response_valid": "pass"
+    },
+    "justification": "На 1 ₽ ниже границы 63000 связка класса 2+2 не проходит. Лучший вариант — Ryzen 3 4100 (8000) + AMD GPU класса 2 (45000) = 53000; три GPU по id — RX 6750 XT, RX 7600 XT, RX 9060 XT; резерв и плата не добавляются."
+  },
+  {
+    "id": "b3",
+    "group": "boundary",
+    "source": "checkpoint-2",
+    "text": "Игровой ПК до 100 000 рублей, видеопамять минимум 12 ГБ.",
+    "expected_profile": {
+      "scenario": "gaming",
+      "graphics_mode": null,
+      "budget_scope": "system",
+      "budget_system_rub": 100000,
+      "budget_bundle_rub": null,
+      "budget_components_rub": null,
+      "cpu_brand_required": null,
+      "cpu_brand_preferred": null,
+      "gpu_brand_required": null,
+      "gpu_brand_preferred": null,
+      "min_vram_gb": 12,
+      "socket_required": null,
+      "cpu_model": null,
+      "motherboard_model": null,
+      "existing_motherboard": null,
+      "existing_memory_type": null,
+      "need_new_motherboard": null,
+      "ambiguities": [],
+      "warnings": []
+    },
+    "expected_outcome": {
+      "status": "ok",
+      "reasons": [],
+      "selected": {
+        "variant_id": "v1",
+        "mode": "discrete",
+        "cpu_id": "cpu_intel_core_i5_12400",
+        "gpu_id": "gpu_amd_rx_6750_xt",
+        "motherboard_id": "mb_msi_pro_h610m_e_ddr4",
+        "compatibility_status": "compatible"
+      }
+    },
+    "expected_criteria": {
+      "task_solved": "pass",
+      "budget_valid": "pass",
+      "compatibility_valid": "pass",
+      "catalog_valid": "pass",
+      "response_valid": "pass"
+    },
+    "justification": "Бюджет 100000, резерв 15000, лимит 85000; VRAM>=12. Лучший min(class)=2 — i5-12400 (18000) + AMD GPU класса 2 (45000) + MSI PRO H610M-E DDR4 (7000) = 70000; три AMD GPU по id — RX 6750 XT, RX 7600 XT, RX 9060 XT (у всех VRAM>=12)."
+  },
+  {
+    "id": "b4",
+    "group": "boundary",
+    "source": "checkpoint-2",
+    "text": "Игровой ПК до 120к, процессор Intel, видеокарта AMD, минимум 16 ГБ видеопамяти.",
+    "expected_profile": {
+      "scenario": "gaming",
+      "graphics_mode": null,
+      "budget_scope": "system",
+      "budget_system_rub": 120000,
+      "budget_bundle_rub": null,
+      "budget_components_rub": null,
+      "cpu_brand_required": "Intel",
+      "cpu_brand_preferred": null,
+      "gpu_brand_required": "AMD",
+      "gpu_brand_preferred": null,
+      "min_vram_gb": 16,
+      "socket_required": null,
+      "cpu_model": null,
+      "motherboard_model": null,
+      "existing_motherboard": null,
+      "existing_memory_type": null,
+      "need_new_motherboard": null,
+      "ambiguities": [],
+      "warnings": []
+    },
+    "expected_outcome": {
+      "status": "ok",
+      "reasons": [],
+      "selected": {
+        "variant_id": "v1",
+        "mode": "discrete",
+        "cpu_id": "cpu_intel_core_i5_12400",
+        "gpu_id": "gpu_amd_rx_7800_xt",
+        "motherboard_id": "mb_msi_pro_h610m_e_ddr4",
+        "compatibility_status": "compatible"
+      }
+    },
+    "expected_criteria": {
+      "task_solved": "pass",
+      "budget_valid": "pass",
+      "compatibility_valid": "pass",
+      "catalog_valid": "pass",
+      "response_valid": "pass"
+    },
+    "justification": "Бюджет 120000, резерв 15000, лимит 105000; CPU Intel, GPU AMD, VRAM>=16. В лимит помещается i5-12400 (18000) + AMD GPU класса 3 (80000) + MSI PRO H610M-E DDR4 (7000) = 105000 (равенство допустимо); три AMD GPU класса 3 по id — RX 7800 XT, RX 7900 XTX, RX 9070 XT."
+  },
+  {
+    "id": "b5",
+    "group": "boundary",
+    "source": "checkpoint-2",
+    "text": "Офисный ПК на процессоре Intel до 33 000 рублей.",
+    "expected_profile": {
+      "scenario": "office",
+      "graphics_mode": null,
+      "budget_scope": "system",
+      "budget_system_rub": 33000,
+      "budget_bundle_rub": null,
+      "budget_components_rub": null,
+      "cpu_brand_required": "Intel",
+      "cpu_brand_preferred": null,
+      "gpu_brand_required": null,
+      "gpu_brand_preferred": null,
+      "min_vram_gb": null,
+      "socket_required": null,
+      "cpu_model": null,
+      "motherboard_model": null,
+      "existing_motherboard": null,
+      "existing_memory_type": null,
+      "need_new_motherboard": null,
+      "ambiguities": [],
+      "warnings": []
+    },
+    "expected_outcome": {
+      "status": "ok",
+      "reasons": [],
+      "selected": {
+        "variant_id": "v1",
+        "mode": "igpu",
+        "cpu_id": "cpu_intel_core_i3_12100",
+        "gpu_id": null,
+        "motherboard_id": "mb_msi_pro_h610m_e_ddr4",
+        "compatibility_status": "compatible"
+      }
+    },
+    "expected_criteria": {
+      "task_solved": "pass",
+      "budget_valid": "pass",
+      "compatibility_valid": "pass",
+      "catalog_valid": "pass",
+      "response_valid": "pass"
+    },
+    "justification": "Офис = igpu, CPU Intel, бюджет 33000, резерв 15000, лимит 18000. Единственный вариант — Intel Core i3-12100 (8000) + MSI PRO H610M-E DDR4 (7000) = 15000 (i3-12100F без iGPU не подходит)."
+  },
+  {
+    "id": "a1",
+    "group": "ambiguous",
+    "source": "checkpoint-2",
+    "text": "Игровой ПК до 30 000 рублей.",
+    "expected_profile": {
+      "scenario": "gaming",
+      "graphics_mode": null,
+      "budget_scope": "system",
+      "budget_system_rub": 30000,
+      "budget_bundle_rub": null,
+      "budget_components_rub": null,
+      "cpu_brand_required": null,
+      "cpu_brand_preferred": null,
+      "gpu_brand_required": null,
+      "gpu_brand_preferred": null,
+      "min_vram_gb": null,
+      "socket_required": null,
+      "cpu_model": null,
+      "motherboard_model": null,
+      "existing_motherboard": null,
+      "existing_memory_type": null,
+      "need_new_motherboard": null,
+      "ambiguities": [],
+      "warnings": []
+    },
+    "expected_outcome": {
+      "status": "no_match",
+      "reasons": [
+        "over_budget"
+      ],
+      "selected": null
+    },
+    "expected_criteria": {
+      "task_solved": "pass",
+      "budget_valid": "not_applicable",
+      "compatibility_valid": "not_applicable",
+      "catalog_valid": "not_applicable",
+      "response_valid": "pass"
+    },
+    "justification": "Игровой ПК до 30000: резерв 15000 даёт лимит 15000. Минимальная связка CPU 8000 + GPU 25000 + плата 7000 = 40000 превышает лимит, совместимых вариантов в бюджете нет: no_match/over_budget."
+  },
+  {
+    "id": "a2",
+    "group": "ambiguous",
+    "source": "checkpoint-2",
+    "text": "Игровой ПК на AMD до 100 000 рублей.",
+    "expected_profile": {
+      "scenario": "gaming",
+      "graphics_mode": null,
+      "budget_scope": "system",
+      "budget_system_rub": 100000,
+      "budget_bundle_rub": null,
+      "budget_components_rub": null,
+      "cpu_brand_required": null,
+      "cpu_brand_preferred": null,
+      "gpu_brand_required": null,
+      "gpu_brand_preferred": null,
+      "min_vram_gb": null,
+      "socket_required": null,
+      "cpu_model": null,
+      "motherboard_model": null,
+      "existing_motherboard": null,
+      "existing_memory_type": null,
+      "need_new_motherboard": null,
+      "ambiguities": [
+        "ambiguous_brand"
+      ],
+      "warnings": []
+    },
+    "expected_outcome": {
+      "status": "needs_clarification",
+      "reasons": [
+        "ambiguous_brand"
+      ],
+      "selected": null
+    },
+    "expected_criteria": {
+      "task_solved": "pass",
+      "budget_valid": "not_applicable",
+      "compatibility_valid": "not_applicable",
+      "catalog_valid": "not_applicable",
+      "response_valid": "pass"
+    },
+    "justification": "«На AMD» без указания компонента при дискретной связке неоднозначно: ambiguous_brand; оба поля брендов null, выдача пустая, требуется уточнение."
+  },
+  {
+    "id": "a3",
+    "group": "ambiguous",
+    "source": "checkpoint-2",
+    "text": "Офисный ПК без дискретной видеокарты до 50 000 рублей, видеопамять минимум 12 ГБ.",
+    "expected_profile": {
+      "scenario": "office",
+      "graphics_mode": "igpu",
+      "budget_scope": "system",
+      "budget_system_rub": 50000,
+      "budget_bundle_rub": null,
+      "budget_components_rub": null,
+      "cpu_brand_required": null,
+      "cpu_brand_preferred": null,
+      "gpu_brand_required": null,
+      "gpu_brand_preferred": null,
+      "min_vram_gb": 12,
+      "socket_required": null,
+      "cpu_model": null,
+      "motherboard_model": null,
+      "existing_motherboard": null,
+      "existing_memory_type": null,
+      "need_new_motherboard": null,
+      "ambiguities": [],
+      "warnings": []
+    },
+    "expected_outcome": {
+      "status": "needs_clarification",
+      "reasons": [
+        "min_vram_without_discrete"
+      ],
+      "selected": null
+    },
+    "expected_criteria": {
+      "task_solved": "pass",
+      "budget_valid": "not_applicable",
+      "compatibility_valid": "not_applicable",
+      "catalog_valid": "not_applicable",
+      "response_valid": "pass"
+    },
+    "justification": "Явно запрещена дискретная карта (igpu), но требуется минимум 12 ГБ видеопамяти: min_vram_without_discrete, выдача пустая, требуется уточнение."
+  },
+  {
+    "id": "a4",
+    "group": "ambiguous",
+    "source": "checkpoint-2",
+    "text": "Игровой ПК до 80 000 рублей или до 100 000 рублей.",
+    "expected_profile": {
+      "scenario": "gaming",
+      "graphics_mode": null,
+      "budget_scope": null,
+      "budget_system_rub": null,
+      "budget_bundle_rub": null,
+      "budget_components_rub": null,
+      "cpu_brand_required": null,
+      "cpu_brand_preferred": null,
+      "gpu_brand_required": null,
+      "gpu_brand_preferred": null,
+      "min_vram_gb": null,
+      "socket_required": null,
+      "cpu_model": null,
+      "motherboard_model": null,
+      "existing_motherboard": null,
+      "existing_memory_type": null,
+      "need_new_motherboard": null,
+      "ambiguities": [
+        "conflicting_budget"
+      ],
+      "warnings": []
+    },
+    "expected_outcome": {
+      "status": "needs_clarification",
+      "reasons": [
+        "conflicting_budget"
+      ],
+      "selected": null
+    },
+    "expected_criteria": {
+      "task_solved": "pass",
+      "budget_valid": "not_applicable",
+      "compatibility_valid": "not_applicable",
+      "catalog_valid": "not_applicable",
+      "response_valid": "pass"
+    },
+    "justification": "Два разных бюджета без ясной области противоречат друг другу: conflicting_budget; бюджеты null, выдача пустая, требуется уточнение."
+  },
+  {
+    "id": "a5",
+    "group": "ambiguous",
+    "source": "checkpoint-2",
+    "text": "Игровой ПК до 120 000 рублей, видеокарта NVIDIA, видеопамять минимум 32 ГБ.",
+    "expected_profile": {
+      "scenario": "gaming",
+      "graphics_mode": null,
+      "budget_scope": "system",
+      "budget_system_rub": 120000,
+      "budget_bundle_rub": null,
+      "budget_components_rub": null,
+      "cpu_brand_required": null,
+      "cpu_brand_preferred": null,
+      "gpu_brand_required": "NVIDIA",
+      "gpu_brand_preferred": null,
+      "min_vram_gb": 32,
+      "socket_required": null,
+      "cpu_model": null,
+      "motherboard_model": null,
+      "existing_motherboard": null,
+      "existing_memory_type": null,
+      "need_new_motherboard": null,
+      "ambiguities": [],
+      "warnings": []
+    },
+    "expected_outcome": {
+      "status": "no_match",
+      "reasons": [
+        "no_candidates"
+      ],
+      "selected": null
+    },
+    "expected_criteria": {
+      "task_solved": "pass",
+      "budget_valid": "not_applicable",
+      "compatibility_valid": "not_applicable",
+      "catalog_valid": "not_applicable",
+      "response_valid": "pass"
+    },
+    "justification": "Лимит 105000, но в каталоге нет NVIDIA GPU с VRAM>=32 ГБ (максимум 16 ГБ у RTX 5080): no_match/no_candidates, жёсткий фильтр не ослабляется."
+  },
+  {
+    "id": "n1",
+    "group": "typical",
+    "source": "checkpoint-3",
+    "text": "Игровой ПК до 150 000 рублей на платформе AM5 с процессором Ryzen 5 7500F.",
+    "expected_profile": {
+      "scenario": "gaming",
+      "graphics_mode": null,
+      "budget_scope": "system",
+      "budget_system_rub": 150000,
+      "budget_bundle_rub": null,
+      "budget_components_rub": null,
+      "cpu_brand_required": null,
+      "cpu_brand_preferred": null,
+      "gpu_brand_required": null,
+      "gpu_brand_preferred": null,
+      "min_vram_gb": null,
+      "socket_required": "AM5",
+      "cpu_model": "Ryzen 5 7500F",
+      "motherboard_model": null,
+      "existing_motherboard": null,
+      "existing_memory_type": null,
+      "need_new_motherboard": null,
+      "ambiguities": [],
+      "warnings": []
+    },
+    "expected_outcome": {
+      "status": "ok",
+      "reasons": [],
+      "selected": {
+        "variant_id": "v1",
+        "mode": "discrete",
+        "cpu_id": "cpu_amd_ryzen_5_7500f",
+        "gpu_id": "gpu_amd_rx_7800_xt",
+        "motherboard_id": "mb_asrock_b650m_hdv_m2",
+        "compatibility_status": "compatible"
+      }
+    },
+    "expected_criteria": {
+      "task_solved": "pass",
+      "budget_valid": "pass",
+      "compatibility_valid": "pass",
+      "catalog_valid": "pass",
+      "response_valid": "pass"
+    },
+    "justification": "Явные сокет AM5 и модель Ryzen 5 7500F; системный бюджет 150000, резерв 15000, лимит 135000. Лучший min(class)=2, gpu_class=3: 7500F (18000) + GPU класса 3 (80000) + ASRock B650M-HDV/M.2 (11000) = 109000; три GPU по id — RX 7800 XT, RX 7900 XTX, RX 9070 XT."
+  },
+  {
+    "id": "n2",
+    "group": "complex",
+    "source": "checkpoint-3",
+    "text": "Игровой ПК с процессором Intel до 100 000 рублей, у меня уже есть память DDR4.",
+    "expected_profile": {
+      "scenario": "gaming",
+      "graphics_mode": null,
+      "budget_scope": "system",
+      "budget_system_rub": 100000,
+      "budget_bundle_rub": null,
+      "budget_components_rub": null,
+      "cpu_brand_required": "Intel",
+      "cpu_brand_preferred": null,
+      "gpu_brand_required": null,
+      "gpu_brand_preferred": null,
+      "min_vram_gb": null,
+      "socket_required": null,
+      "cpu_model": null,
+      "motherboard_model": null,
+      "existing_motherboard": null,
+      "existing_memory_type": "DDR4",
+      "need_new_motherboard": null,
+      "ambiguities": [],
+      "warnings": []
+    },
+    "expected_outcome": {
+      "status": "ok",
+      "reasons": [],
+      "selected": {
+        "variant_id": "v1",
+        "mode": "discrete",
+        "cpu_id": "cpu_intel_core_i5_12400",
+        "gpu_id": "gpu_amd_rx_6750_xt",
+        "motherboard_id": "mb_msi_pro_h610m_e_ddr4",
+        "compatibility_status": "compatible"
+      }
+    },
+    "expected_criteria": {
+      "task_solved": "pass",
+      "budget_valid": "pass",
+      "compatibility_valid": "pass",
+      "catalog_valid": "pass",
+      "response_valid": "pass"
+    },
+    "justification": "CPU Intel и имеющаяся DDR4: подходят только платы LGA1700 с DDR4; системный бюджет 100000, резерв 15000, лимит 85000. i5-12400 (18000) + AMD GPU класса 2 (45000) + MSI PRO H610M-E DDR4 (7000) = 70000; три GPU по id — RX 6750 XT, RX 7600 XT, RX 9060 XT."
+  },
+  {
+    "id": "n3",
+    "group": "ambiguous",
+    "source": "checkpoint-3",
+    "text": "Игровой ПК до 100 000 рублей: процессор Intel на сокете AM4.",
+    "expected_profile": {
+      "scenario": "gaming",
+      "graphics_mode": null,
+      "budget_scope": "system",
+      "budget_system_rub": 100000,
+      "budget_bundle_rub": null,
+      "budget_components_rub": null,
+      "cpu_brand_required": "Intel",
+      "cpu_brand_preferred": null,
+      "gpu_brand_required": null,
+      "gpu_brand_preferred": null,
+      "min_vram_gb": null,
+      "socket_required": "AM4",
+      "cpu_model": null,
+      "motherboard_model": null,
+      "existing_motherboard": null,
+      "existing_memory_type": null,
+      "need_new_motherboard": null,
+      "ambiguities": [],
+      "warnings": []
+    },
+    "expected_outcome": {
+      "status": "no_match",
+      "reasons": [
+        "incompatible_requirements"
+      ],
+      "selected": null
+    },
+    "expected_criteria": {
+      "task_solved": "pass",
+      "budget_valid": "not_applicable",
+      "compatibility_valid": "not_applicable",
+      "catalog_valid": "not_applicable",
+      "response_valid": "pass"
+    },
+    "justification": "Противоречивые требования: процессор Intel на сокете AM4. В каталоге нет CPU одновременно с AM4 и Intel: no_match/incompatible_requirements, compatibility_status=incompatible."
+  },
+  {
+    "id": "n4",
+    "group": "ambiguous",
+    "source": "checkpoint-3",
+    "text": "Игровой ПК до 100 000 рублей с процессором Ryzen 5 7500F, у меня уже есть память DDR4.",
+    "expected_profile": {
+      "scenario": "gaming",
+      "graphics_mode": null,
+      "budget_scope": "system",
+      "budget_system_rub": 100000,
+      "budget_bundle_rub": null,
+      "budget_components_rub": null,
+      "cpu_brand_required": null,
+      "cpu_brand_preferred": null,
+      "gpu_brand_required": null,
+      "gpu_brand_preferred": null,
+      "min_vram_gb": null,
+      "socket_required": null,
+      "cpu_model": "Ryzen 5 7500F",
+      "motherboard_model": null,
+      "existing_motherboard": null,
+      "existing_memory_type": "DDR4",
+      "need_new_motherboard": null,
+      "ambiguities": [],
+      "warnings": []
+    },
+    "expected_outcome": {
+      "status": "no_match",
+      "reasons": [
+        "memory_incompatible"
+      ],
+      "selected": null
+    },
+    "expected_criteria": {
+      "task_solved": "pass",
+      "budget_valid": "not_applicable",
+      "compatibility_valid": "not_applicable",
+      "catalog_valid": "not_applicable",
+      "response_valid": "pass"
+    },
+    "justification": "Ryzen 5 7500F поддерживает только DDR5, а имеющаяся память DDR4: no_match/memory_incompatible, плата и вариант не подбираются."
+  },
+  {
+    "id": "n5",
+    "group": "complex",
+    "source": "checkpoint-3",
+    "text": "Игровой ПК до 120 000 рублей, процессор Intel, у меня уже есть оперативная память DDR5.",
+    "expected_profile": {
+      "scenario": "gaming",
+      "graphics_mode": null,
+      "budget_scope": "system",
+      "budget_system_rub": 120000,
+      "budget_bundle_rub": null,
+      "budget_components_rub": null,
+      "cpu_brand_required": "Intel",
+      "cpu_brand_preferred": null,
+      "gpu_brand_required": null,
+      "gpu_brand_preferred": null,
+      "min_vram_gb": null,
+      "socket_required": null,
+      "cpu_model": null,
+      "motherboard_model": null,
+      "existing_motherboard": null,
+      "existing_memory_type": "DDR5",
+      "need_new_motherboard": null,
+      "ambiguities": [],
+      "warnings": []
+    },
+    "expected_outcome": {
+      "status": "ok",
+      "reasons": [],
+      "selected": {
+        "variant_id": "v1",
+        "mode": "discrete",
+        "cpu_id": "cpu_intel_core_i5_12400",
+        "gpu_id": "gpu_amd_rx_6750_xt",
+        "motherboard_id": "mb_asus_prime_b760_plus",
+        "compatibility_status": "compatible"
+      }
+    },
+    "expected_criteria": {
+      "task_solved": "pass",
+      "budget_valid": "pass",
+      "compatibility_valid": "pass",
+      "catalog_valid": "pass",
+      "response_valid": "pass"
+    },
+    "justification": "CPU Intel и имеющаяся DDR5: подходят платы LGA1700 с DDR5 (минимальная ASUS PRIME B760-PLUS 16000). Бюджет 120000, резерв 15000, лимит 105000; i5-12400 (18000) + AMD GPU класса 2 (45000) + ASUS PRIME B760-PLUS (16000) = 79000; три GPU по id — RX 6750 XT, RX 7600 XT, RX 9060 XT."
+  },
+  {
+    "id": "n6",
+    "group": "boundary",
+    "source": "checkpoint-3",
+    "text": "Нужны процессор, видеокарта и материнская плата для игр, на эти три компонента не дороже 85 000 рублей.",
+    "expected_profile": {
+      "scenario": "gaming",
+      "graphics_mode": null,
+      "budget_scope": "cpu_gpu_mb",
+      "budget_system_rub": null,
+      "budget_bundle_rub": null,
+      "budget_components_rub": 85000,
+      "cpu_brand_required": null,
+      "cpu_brand_preferred": null,
+      "gpu_brand_required": null,
+      "gpu_brand_preferred": null,
+      "min_vram_gb": null,
+      "socket_required": null,
+      "cpu_model": null,
+      "motherboard_model": null,
+      "existing_motherboard": null,
+      "existing_memory_type": null,
+      "need_new_motherboard": true,
+      "ambiguities": [],
+      "warnings": []
+    },
+    "expected_outcome": {
+      "status": "ok",
+      "reasons": [],
+      "selected": {
+        "variant_id": "v1",
+        "mode": "discrete",
+        "cpu_id": "cpu_intel_core_i5_12400",
+        "gpu_id": "gpu_amd_rx_6750_xt",
+        "motherboard_id": "mb_msi_pro_h610m_e_ddr4",
+        "compatibility_status": "compatible"
+      }
+    },
+    "expected_criteria": {
+      "task_solved": "pass",
+      "budget_valid": "pass",
+      "compatibility_valid": "pass",
+      "catalog_valid": "pass",
+      "response_valid": "pass"
+    },
+    "justification": "Явный бюджет на три компонента 85000 (scope cpu_gpu_mb): резерв 15000 не применяется, плата входит в стоимость. Лучший min(class)=2 — i5-12400 (18000) + AMD GPU класса 2 (45000) + MSI PRO H610M-E DDR4 (7000) = 70000; три GPU по id — RX 6750 XT, RX 7600 XT, RX 9060 XT."
+  },
+  {
+    "id": "n7",
+    "group": "ambiguous",
+    "source": "checkpoint-3",
+    "text": "У меня есть материнская плата Gigabyte Z590 UD AC, нужен игровой ПК до 100 000 рублей.",
+    "expected_profile": {
+      "scenario": "gaming",
+      "graphics_mode": null,
+      "budget_scope": "system",
+      "budget_system_rub": 100000,
+      "budget_bundle_rub": null,
+      "budget_components_rub": null,
+      "cpu_brand_required": null,
+      "cpu_brand_preferred": null,
+      "gpu_brand_required": null,
+      "gpu_brand_preferred": null,
+      "min_vram_gb": null,
+      "socket_required": null,
+      "cpu_model": null,
+      "motherboard_model": null,
+      "existing_motherboard": "Gigabyte Z590 UD AC",
+      "existing_memory_type": null,
+      "need_new_motherboard": false,
+      "ambiguities": [],
+      "warnings": []
+    },
+    "expected_outcome": {
+      "status": "needs_clarification",
+      "reasons": [
+        "unknown_existing_motherboard"
+      ],
+      "selected": null
+    },
+    "expected_criteria": {
+      "task_solved": "pass",
+      "budget_valid": "not_applicable",
+      "compatibility_valid": "not_applicable",
+      "catalog_valid": "not_applicable",
+      "response_valid": "pass"
+    },
+    "justification": "Имеющаяся плата Gigabyte Z590 UD AC отсутствует в каталоге: нельзя проверить сокет, поддержку CPU и BIOS. Статус needs_clarification/unknown_existing_motherboard, compatibility_status=insufficient_data."
+  },
+  {
+    "id": "n8",
+    "group": "complex",
+    "source": "checkpoint-3",
+    "text": "Игровой ПК до 100 000 рублей на материнской плате MSI B450 TOMAHAWK MAX, процессор Ryzen 5 5600.",
+    "expected_profile": {
+      "scenario": "gaming",
+      "graphics_mode": null,
+      "budget_scope": "system",
+      "budget_system_rub": 100000,
+      "budget_bundle_rub": null,
+      "budget_components_rub": null,
+      "cpu_brand_required": null,
+      "cpu_brand_preferred": null,
+      "gpu_brand_required": null,
+      "gpu_brand_preferred": null,
+      "min_vram_gb": null,
+      "socket_required": null,
+      "cpu_model": "Ryzen 5 5600",
+      "motherboard_model": null,
+      "existing_motherboard": "MSI B450 TOMAHAWK MAX",
+      "existing_memory_type": null,
+      "need_new_motherboard": false,
+      "ambiguities": [],
+      "warnings": []
+    },
+    "expected_outcome": {
+      "status": "ok",
+      "reasons": [],
+      "selected": {
+        "variant_id": "v1",
+        "mode": "discrete",
+        "cpu_id": "cpu_amd_ryzen_5_5600",
+        "gpu_id": "gpu_amd_rx_6750_xt",
+        "motherboard_id": "mb_msi_b450_tomahawk_max",
+        "compatibility_status": "requires_check"
+      }
+    },
+    "expected_criteria": {
+      "task_solved": "pass",
+      "budget_valid": "pass",
+      "compatibility_valid": "pass",
+      "catalog_valid": "pass",
+      "response_valid": "pass"
+    },
+    "justification": "Имеющаяся плата MSI B450 TOMAHAWK MAX (AM4, DDR4) и Ryzen 5 5600 (AM4): плата в стоимость не входит (0 ₽), резерв 15000 применяется к бюджету 100000, лимит 85000. Для Ryzen 5 5600 на B450 требуется обновление BIOS, поэтому compatibility_status=requires_check и есть предупреждение bios_update_required. Лучшие GPU — AMD класса 2 по id: RX 6750 XT, RX 7600 XT, RX 9060 XT; CPU 8000 + GPU 45000 = 53000."
+  },
+  {
+    "id": "n9",
+    "group": "complex",
+    "source": "checkpoint-3",
+    "text": "Игровой ПК до 100 000 рублей, процессор Ryzen 5 8600G, материнская плата ASUS PRIME B650-PLUS.",
+    "expected_profile": {
+      "scenario": "gaming",
+      "graphics_mode": null,
+      "budget_scope": "system",
+      "budget_system_rub": 100000,
+      "budget_bundle_rub": null,
+      "budget_components_rub": null,
+      "cpu_brand_required": null,
+      "cpu_brand_preferred": null,
+      "gpu_brand_required": null,
+      "gpu_brand_preferred": null,
+      "min_vram_gb": null,
+      "socket_required": null,
+      "cpu_model": "Ryzen 5 8600G",
+      "motherboard_model": "ASUS PRIME B650-PLUS",
+      "existing_motherboard": null,
+      "existing_memory_type": null,
+      "need_new_motherboard": true,
+      "ambiguities": [],
+      "warnings": []
+    },
+    "expected_outcome": {
+      "status": "ok",
+      "reasons": [],
+      "selected": {
+        "variant_id": "v1",
+        "mode": "discrete",
+        "cpu_id": "cpu_amd_ryzen_5_8600g",
+        "gpu_id": "gpu_amd_rx_6750_xt",
+        "motherboard_id": "mb_asus_prime_b650_plus",
+        "compatibility_status": "requires_check"
+      }
+    },
+    "expected_criteria": {
+      "task_solved": "pass",
+      "budget_valid": "pass",
+      "compatibility_valid": "pass",
+      "catalog_valid": "pass",
+      "response_valid": "pass"
+    },
+    "justification": "Конкретная плата ASUS PRIME B650-PLUS (AM5, DDR5) и Ryzen 5 8600G: поддержка 8600G на B650 заявлена при обновлении BIOS, минимальная версия не подтверждена, поэтому compatibility_status=requires_check и bios_update_required. Бюджет 100000, резерв 15000, лимит 85000; 18000 + 15500 + GPU класса 2 45000 = 78500; три GPU по id — RX 6750 XT, RX 7600 XT, RX 9060 XT."
+  },
+  {
+    "id": "n10",
+    "group": "ambiguous",
+    "source": "checkpoint-3",
+    "text": "Игровой ПК до 120 000 рублей, процессор Ryzen 5 5600, материнская плата MSI PRO B650M-P.",
+    "expected_profile": {
+      "scenario": "gaming",
+      "graphics_mode": null,
+      "budget_scope": "system",
+      "budget_system_rub": 120000,
+      "budget_bundle_rub": null,
+      "budget_components_rub": null,
+      "cpu_brand_required": null,
+      "cpu_brand_preferred": null,
+      "gpu_brand_required": null,
+      "gpu_brand_preferred": null,
+      "min_vram_gb": null,
+      "socket_required": null,
+      "cpu_model": "Ryzen 5 5600",
+      "motherboard_model": "MSI PRO B650M-P",
+      "existing_motherboard": null,
+      "existing_memory_type": null,
+      "need_new_motherboard": true,
+      "ambiguities": [],
+      "warnings": []
+    },
+    "expected_outcome": {
+      "status": "no_match",
+      "reasons": [
+        "memory_incompatible",
+        "socket_mismatch"
+      ],
+      "selected": null
+    },
+    "expected_criteria": {
+      "task_solved": "pass",
+      "budget_valid": "not_applicable",
+      "compatibility_valid": "not_applicable",
+      "catalog_valid": "not_applicable",
+      "response_valid": "pass"
+    },
+    "justification": "Конкретные Ryzen 5 5600 (AM4, только DDR4) и MSI PRO B650M-P (AM5, DDR5) несовместимы по сокету и типу памяти: no_match с причинами memory_incompatible и socket_mismatch, compatibility_status=incompatible."
+  }
+]

@@ -23,6 +23,7 @@ from .llm_client import (
 )
 from .prompt import PROMPT_VERSION, SYSTEM_PROMPT
 from .retrieve import (
+    CPU_SUPPORT_STATUSES,
     CatalogDataError,
     IGPU_GAMING_WARNING,
     MAX_RESULTS,
@@ -34,6 +35,7 @@ from .retrieve import (
 )
 
 __all__ = [
+    "CPU_SUPPORT_STATUSES",
     "CatalogDataError",
     "ChatClient",
     "ConfigError",

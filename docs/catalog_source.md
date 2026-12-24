@@ -20,6 +20,7 @@
 
 - **18 CPU**: 11 с подтверждённой встроенной графикой и 7 без встроенной графики; AMD и Intel представлены.
 - **18 GPU**: 9 NVIDIA GeForce и 9 AMD Radeon; для каждой позиции указаны производитель чипа (`vendor`) и сборщик платы (`board_partner`).
+- **20 материнских плат** (добавлены в checkpoint-3.1): 6 AM4 (B450/B550/X570), 7 AM5 (B650/B650E/X670E), 7 LGA1700 (H610/B760/Z790); производители ASRock, ASUS, Gigabyte и MSI. Источник характеристик и поддержки CPU — официальные страницы производителей и CPU Support List (см. раздел ниже), не датасет docyx.
 - Исключены повторяющиеся записи моделей (например, повторяющиеся строки `AMD Ryzen 7 7800X3D` с разными ценами), серверные/мобильные и неоднозначные позиции. Для видеокарт выбирались строки с явно указанным объёмом памяти, совпадающим с выбранным чипсетом.
 - Поле `graphics` источника учитывалось буквально: пустая строка означает отсутствие подтверждённой встроенной графики и в каталоге преобразована в `null`; неизвестное поле не считается доказательством наличия графики.
 - Для строк AMD с обобщённым значением `Radeon` (Ryzen 5 7600, Ryzen 7 7700, Ryzen 7 7800X3D, Ryzen 9 7900X) наличие и модель встроенной графики сверены со спецификациями производителя: AMD Radeon Graphics (2 CU). Ссылки на страницы AMD:
@@ -52,9 +53,84 @@
 
 ## Преобразование строк
 
-Для каждого CPU сохранены: стабильный `id`, `category="cpu"`, `name`, `vendor`, учебная `price_rub`, `core_count`, `graphics` (название или `null`), `cpu_class`.
+Для каждого CPU сохранены: стабильный `id`, `category="cpu"`, `name`, `vendor`, учебная `price_rub`, `core_count`, `graphics` (название или `null`), `cpu_class`, а с checkpoint-3.1 также `socket`, `family` и `memory_types` (список поддерживаемых типов памяти).
 
 Для каждого GPU сохранены: стабильный `id`, `category="gpu"`, `name`, `vendor` (производитель чипа), `board_partner` (сборщик платы), учебная `price_rub`, `chipset`, `memory_gb`, `gpu_class`.
+
+### Расширение checkpoint-3.1: процессоры и материнские платы
+
+Каталог расширен с 36 до **56 позиций**: 18 CPU и 18 GPU сохранены без изменений цен/классов и дополнены полями `socket`, `family`, `memory_types`; добавлены **20 материнских плат** (6 AM4, 7 AM5, 7 LGA1700) разных производителей и ценовых уровней.
+
+Сокет, семейство и поддерживаемые типы памяти процессоров:
+
+- **AM4 / DDR4**: Ryzen 3 4100, Ryzen 5 5500, Ryzen 5 5600, Ryzen 5 5600G, Ryzen 7 5700X.
+- **AM5 / DDR5**: Ryzen 5 7500F, Ryzen 5 7600, Ryzen 5 8600G, Ryzen 7 7700, Ryzen 7 7800X3D, Ryzen 9 7900X.
+- **LGA1700 / DDR4 и DDR5**: Core i3-12100, Core i3-12100F, Core i5-12400, Core i5-12400F, Core i5-13600K, Core i7-14700K, Core i9-12900K.
+
+Для материнских плат в карточке хранятся: `id`, `category="motherboard"`, `name`, `vendor`, учебная `price_rub`, `socket`, `chipset`, `memory_type` (`DDR4` или `DDR5`), `form_factor` (`ATX`, `Micro-ATX`, `Mini-ITX`), `cpu_support` — список записей `{cpu_id, status, min_bios_version, note}`.
+
+Характеристики плат (сокет, чипсет, тип памяти, форм-фактор) взяты с официальных страниц спецификаций производителей. Поддержка процессоров задана по официальным CPU Support List производителей и сериям чипсетов; статусы:
+
+- `supported` — процессор заявлен производителем для платы в актуальной версии BIOS;
+- `bios_update_required` — процессор поддерживается платой, но по CPU Support List требуется обновление BIOS;
+- `unsupported` — процессор не поддерживается (в текущем каталоге таких записей нет; статус предусмотрен схемой и валидацией).
+
+Официальные источники (страницы модели и CPU Support List; региональные зеркала/ревизии плат могут отличаться):
+
+| Плата | Спецификация | CPU Support List |
+|---|---|---|
+| ASRock B450M-HDV R4.0 | <https://www.asrock.com/mb/AMD/B450M-HDV%20R4.0/index.asp> | <https://www.asrock.com/mb/AMD/B450M-HDV%20R4.0/index.asp#CPU> |
+| MSI B450 TOMAHAWK MAX | <https://www.msi.com/Motherboard/B450-TOMAHAWK-MAX> | <https://www.msi.com/Motherboard/B450-TOMAHAWK-MAX/support#cpu> |
+| Gigabyte B550M DS3H | <https://www.gigabyte.com/Motherboard/B550M-DS3H-rev-1x> | <https://www.gigabyte.com/Motherboard/B550M-DS3H-rev-1x#support-cpu> |
+| ASUS PRIME B550M-K | <https://www.asus.com/motherboards-components/motherboards/prime/prime-b550m-k/> | <https://www.asus.com/motherboards-components/motherboards/prime/prime-b550m-k/helpdesk_cpu/> |
+| ASUS TUF GAMING B550-PLUS | <https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b550-plus/> | <https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b550-plus/helpdesk_cpu/> |
+| MSI MAG X570S TOMAHAWK MAX WIFI | <https://www.msi.com/Motherboard/MAG-X570S-TOMAHAWK-MAX-WIFI> | <https://www.msi.com/Motherboard/MAG-X570S-TOMAHAWK-MAX-WIFI/support#cpu> |
+| ASRock B650M-HDV/M.2 | <https://www.asrock.com/mb/AMD/B650M-HDVM.2/index.asp> | <https://www.asrock.com/mb/AMD/B650M-HDVM.2/index.asp#CPU> |
+| MSI PRO B650M-P | <https://www.msi.com/Motherboard/PRO-B650M-P> | <https://www.msi.com/Motherboard/PRO-B650M-P/support#cpu> |
+| ASUS PRIME B650-PLUS | <https://www.asus.com/motherboards-components/motherboards/prime/prime-b650-plus/> | <https://www.asus.com/motherboards-components/motherboards/prime/prime-b650-plus/helpdesk_cpu/> |
+| Gigabyte B650 EAGLE AX | <https://www.gigabyte.com/Motherboard/B650-EAGLE-AX> | <https://www.gigabyte.com/Motherboard/B650-EAGLE-AX#support-cpu> |
+| ASUS TUF GAMING B650-PLUS WIFI | <https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b650-plus-wifi/> | <https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b650-plus-wifi/helpdesk_cpu/> |
+| ASUS ROG STRIX B650E-F GAMING WIFI | <https://www.asus.com/motherboards-components/motherboards/rog-strix/rog-strix-b650e-f-gaming-wifi/> | <https://www.asus.com/motherboards-components/motherboards/rog-strix/rog-strix-b650e-f-gaming-wifi/helpdesk_cpu/> |
+| MSI MAG X670E TOMAHAWK WIFI | <https://www.msi.com/Motherboard/MAG-X670E-TOMAHAWK-WIFI> | <https://www.msi.com/Motherboard/MAG-X670E-TOMAHAWK-WIFI/support#cpu> |
+| MSI PRO H610M-E DDR4 | <https://www.msi.com/Motherboard/PRO-H610M-E-DDR4> | <https://www.msi.com/Motherboard/PRO-H610M-E-DDR4/support#cpu> |
+| ASRock B760M Pro RS/D4 | <https://www.asrock.com/mb/Intel/B760M%20Pro%20RSD4/index.asp> | <https://www.asrock.com/mb/Intel/B760M%20Pro%20RSD4/index.asp#CPU> |
+| Gigabyte B760M DS3H DDR4 | <https://www.gigabyte.com/Motherboard/B760M-DS3H-DDR4-rev-1x> | <https://www.gigabyte.com/Motherboard/B760M-DS3H-DDR4-rev-1x#support-cpu> |
+| ASUS TUF GAMING B760-PLUS WIFI D4 | <https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b760-plus-wifi-d4/> | <https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b760-plus-wifi-d4/helpdesk_cpu/> |
+| ASUS PRIME B760-PLUS | <https://www.asus.com/motherboards-components/motherboards/prime/prime-b760-plus/> | <https://www.asus.com/motherboards-components/motherboards/prime/prime-b760-plus/helpdesk_cpu/> |
+| MSI PRO Z790-P WIFI | <https://www.msi.com/Motherboard/PRO-Z790-P-WIFI> | <https://www.msi.com/Motherboard/PRO-Z790-P-WIFI/support#cpu> |
+| Gigabyte Z790 AORUS ELITE AX | <https://www.gigabyte.com/Motherboard/Z790-AORUS-ELITE-AX-rev-1x> | <https://www.gigabyte.com/Motherboard/Z790-AORUS-ELITE-AX-rev-1x#support-cpu> |
+
+Учебные цены и сводка по платам:
+
+| id | Плата | Производитель | Цена, ₽ | Сокет | Чипсет | Память | Форм-фактор | Поддержка CPU |
+|---|---|---|---:|---|---|---|---|---|
+| mb_asrock_b450m_hdv_r4 | ASRock B450M-HDV R4.0 | ASRock | 7 500 | AM4 | B450 | DDR4 | Micro-ATX | все AM4 из каталога: `bios_update_required` |
+| mb_msi_b450_tomahawk_max | MSI B450 TOMAHAWK MAX | MSI | 9 500 | AM4 | B450 | DDR4 | ATX | все AM4 из каталога: `bios_update_required` |
+| mb_gigabyte_b550m_ds3h | Gigabyte B550M DS3H | Gigabyte | 11 000 | AM4 | B550 | DDR4 | Micro-ATX | все AM4 из каталога: `supported` |
+| mb_asus_prime_b550m_k | ASUS PRIME B550M-K | ASUS | 12 000 | AM4 | B550 | DDR4 | Micro-ATX | все AM4 из каталога: `supported` |
+| mb_asus_tuf_b550_plus | ASUS TUF GAMING B550-PLUS | ASUS | 16 000 | AM4 | B550 | DDR4 | ATX | все AM4 из каталога: `supported` |
+| mb_msi_mag_x570s_tomahawk_wifi | MSI MAG X570S TOMAHAWK MAX WIFI | MSI | 24 000 | AM4 | X570 | DDR4 | ATX | все AM4 из каталога: `supported` |
+| mb_asrock_b650m_hdv_m2 | ASRock B650M-HDV/M.2 | ASRock | 11 000 | AM5 | B650 | DDR5 | Micro-ATX | Ryzen 7000: `supported`; Ryzen 5 8600G: `bios_update_required` |
+| mb_msi_pro_b650m_p | MSI PRO B650M-P | MSI | 12 000 | AM5 | B650 | DDR5 | Micro-ATX | Ryzen 7000: `supported`; Ryzen 5 8600G: `bios_update_required` |
+| mb_asus_prime_b650_plus | ASUS PRIME B650-PLUS | ASUS | 15 500 | AM5 | B650 | DDR5 | ATX | Ryzen 7000: `supported`; Ryzen 5 8600G: `bios_update_required` |
+| mb_gigabyte_b650_eagle_ax | Gigabyte B650 EAGLE AX | Gigabyte | 16 000 | AM5 | B650 | DDR5 | ATX | Ryzen 7000: `supported`; Ryzen 5 8600G: `bios_update_required` |
+| mb_asus_tuf_b650_plus_wifi | ASUS TUF GAMING B650-PLUS WIFI | ASUS | 18 000 | AM5 | B650 | DDR5 | ATX | Ryzen 7000: `supported`; Ryzen 5 8600G: `bios_update_required` |
+| mb_asus_rog_strix_b650e_f_gaming_wifi | ASUS ROG STRIX B650E-F GAMING WIFI | ASUS | 26 000 | AM5 | B650E | DDR5 | ATX | Ryzen 7000: `supported`; Ryzen 5 8600G: `bios_update_required` |
+| mb_msi_mag_x670e_tomahawk_wifi | MSI MAG X670E TOMAHAWK WIFI | MSI | 34 000 | AM5 | X670E | DDR5 | ATX | Ryzen 7000: `supported`; Ryzen 5 8600G: `bios_update_required` |
+| mb_msi_pro_h610m_e_ddr4 | MSI PRO H610M-E DDR4 | MSI | 7 000 | LGA1700 | H610 | DDR4 | Micro-ATX | 12th gen: `supported`; 13th/14th gen: `bios_update_required` |
+| mb_asrock_b760m_pro_rs_d4 | ASRock B760M Pro RS/D4 | ASRock | 13 500 | LGA1700 | B760 | DDR4 | Micro-ATX | 12th/13th gen: `supported`; 14700K: `bios_update_required` |
+| mb_gigabyte_b760m_ds3h_ddr4 | Gigabyte B760M DS3H DDR4 | Gigabyte | 12 000 | LGA1700 | B760 | DDR4 | Micro-ATX | 12th/13th gen: `supported`; 14700K: `bios_update_required` |
+| mb_asus_tuf_b760_plus_wifi_d4 | ASUS TUF GAMING B760-PLUS WIFI D4 | ASUS | 17 000 | LGA1700 | B760 | DDR4 | ATX | 12th/13th gen: `supported`; 14700K: `bios_update_required` |
+| mb_asus_prime_b760_plus | ASUS PRIME B760-PLUS | ASUS | 16 000 | LGA1700 | B760 | DDR5 | ATX | 12th/13th gen: `supported`; 14700K: `bios_update_required` |
+| mb_msi_pro_z790_p_wifi | MSI PRO Z790-P WIFI | MSI | 22 000 | LGA1700 | Z790 | DDR5 | ATX | 12th/13th gen: `supported`; 14700K: `bios_update_required` |
+| mb_gigabyte_z790_aorus_elite_ax | Gigabyte Z790 AORUS ELITE AX | Gigabyte | 28 000 | LGA1700 | Z790 | DDR5 | ATX | 12th/13th gen: `supported`; 14700K: `bios_update_required` |
+
+Не подтверждённые по официальным CPU Support List данные явно зафиксированы в каталоге и документации:
+
+- Точные минимальные версии BIOS для всех записей не подтверждены: `min_bios_version` везде равен `null`. Для статуса `bios_update_required` в `note` указано, что поддержка заявлена при обновлении BIOS, а минимальная версия не подтверждена; программная проверка в этом случае выдаёт `requires_check` и предупреждение `bios_update_required`, а не обещание совместимости.
+- Для статуса `supported` в `note` указано, что поддержка соответствует сокету и серии чипсета, а конкретная версия BIOS не проверялась.
+- Наличие видеовыходов у материнских плат, длина/высота комплектующих, слоты M.2/SATA, разъёмы питания и другие характеристики, не используемые правилами checkpoint-3.1, в каталог не добавлялись.
+- Учебные цены плат (7 000–34 000 ₽) — демонстрационные, не рыночные; они не взяты из CPU Support List и не являются реальными ценами магазина.
 
 ## Полный список соответствия источнику
 

@@ -13,8 +13,37 @@ MAX_RESULTS = 3
 DEFAULT_CATALOG_PATH = Path(__file__).resolve().parents[2] / "data" / "catalog.json"
 IGPU_GAMING_WARNING = "igpu_gaming_not_estimated"
 
-CPU_FIELDS = ("id", "category", "name", "vendor", "price_rub", "core_count", "graphics", "cpu_class")
+CPU_FIELDS = (
+    "id",
+    "category",
+    "name",
+    "vendor",
+    "price_rub",
+    "core_count",
+    "graphics",
+    "cpu_class",
+    "socket",
+    "family",
+    "memory_types",
+)
 GPU_FIELDS = ("id", "category", "name", "vendor", "board_partner", "price_rub", "chipset", "memory_gb", "gpu_class")
+MOTHERBOARD_FIELDS = (
+    "id",
+    "category",
+    "name",
+    "vendor",
+    "price_rub",
+    "socket",
+    "chipset",
+    "memory_type",
+    "form_factor",
+    "cpu_support",
+)
+SOCKETS = ("AM4", "AM5", "LGA1700")
+MEMORY_TYPES = ("DDR4", "DDR5")
+FORM_FACTORS = ("ATX", "Micro-ATX", "Mini-ITX")
+CPU_SUPPORT_STATUSES = ("supported", "bios_update_required", "unsupported")
+CPU_SUPPORT_FIELDS = ("cpu_id", "status", "min_bios_version", "note")
 
 
 class CatalogDataError(Exception):
@@ -25,10 +54,36 @@ def _is_int(value: Any) -> bool:
     return isinstance(value, int) and not isinstance(value, bool)
 
 
+def _validate_cpu_support(item_id: str, cpu_support: Any, socket: str, cpu_by_id: dict[str, dict[str, Any]]) -> None:
+    if not isinstance(cpu_support, list) or not cpu_support:
+        raise CatalogDataError(f"Каталог: пустой или некорректный cpu_support у {item_id}.")
+    seen_cpu: set[str] = set()
+    for entry in cpu_support:
+        if not isinstance(entry, dict) or set(entry.keys()) != set(CPU_SUPPORT_FIELDS):
+            raise CatalogDataError(f"Каталог: некорректная запись cpu_support у {item_id}.")
+        cpu_id = entry["cpu_id"]
+        if not isinstance(cpu_id, str) or cpu_id not in cpu_by_id:
+            raise CatalogDataError(f"Каталог: cpu_support у {item_id} ссылается на неизвестный CPU.")
+        if cpu_id in seen_cpu:
+            raise CatalogDataError(f"Каталог: повторяющийся CPU в cpu_support у {item_id}.")
+        seen_cpu.add(cpu_id)
+        if cpu_by_id[cpu_id]["socket"] != socket:
+            raise CatalogDataError(f"Каталог: cpu_support у {item_id} содержит CPU с другим сокетом.")
+        if entry["status"] not in CPU_SUPPORT_STATUSES:
+            raise CatalogDataError(f"Каталог: некорректный статус поддержки CPU у {item_id}.")
+        bios = entry["min_bios_version"]
+        if bios is not None and (not isinstance(bios, str) or not bios.strip()):
+            raise CatalogDataError(f"Каталог: некорректная версия BIOS в cpu_support у {item_id}.")
+        if not isinstance(entry["note"], str) or not entry["note"].strip():
+            raise CatalogDataError(f"Каталог: отсутствует примечание cpu_support у {item_id}.")
+
+
 def validate_catalog(items: Any) -> list[dict[str, Any]]:
     if not isinstance(items, list) or not items:
         raise CatalogDataError("Каталог должен быть непустым JSON-массивом.")
     seen: set[str] = set()
+    cpu_by_id: dict[str, dict[str, Any]] = {}
+    motherboards: list[dict[str, Any]] = []
     for index, item in enumerate(items):
         if not isinstance(item, dict):
             raise CatalogDataError(f"Каталог: элемент {index} не является объектом.")
@@ -53,6 +108,26 @@ def validate_catalog(items: Any) -> list[dict[str, Any]]:
                 raise CatalogDataError(f"Каталог: некорректное поле graphics у {item_id}.")
             if not _is_int(item["cpu_class"]) or item["cpu_class"] not in (1, 2, 3):
                 raise CatalogDataError(f"Каталог: некорректный класс CPU у {item_id}.")
+            if item["socket"] not in SOCKETS:
+                raise CatalogDataError(f"Каталог: некорректный сокет CPU у {item_id}.")
+            if not isinstance(item["family"], str) or not item["family"].strip():
+                raise CatalogDataError(f"Каталог: некорректное семейство CPU у {item_id}.")
+            memory_types = item["memory_types"]
+            if (
+                not isinstance(memory_types, list)
+                or not memory_types
+                or len(set(memory_types)) != len(memory_types)
+                or any(mem not in MEMORY_TYPES for mem in memory_types)
+            ):
+                raise CatalogDataError(f"Каталог: некорректные типы памяти CPU у {item_id}.")
+            expected_memory = {
+                "AM4": {"DDR4"},
+                "AM5": {"DDR5"},
+                "LGA1700": {"DDR4", "DDR5"},
+            }[item["socket"]]
+            if set(memory_types) != expected_memory:
+                raise CatalogDataError(f"Каталог: типы памяти CPU не соответствуют сокету у {item_id}.")
+            cpu_by_id[item_id] = item
         elif category == "gpu":
             if set(item.keys()) != set(GPU_FIELDS):
                 raise CatalogDataError(f"Каталог: набор полей GPU не соответствует схеме у {item_id}.")
@@ -66,8 +141,28 @@ def validate_catalog(items: Any) -> list[dict[str, Any]]:
                 raise CatalogDataError(f"Каталог: некорректный объём памяти GPU у {item_id}.")
             if not _is_int(item["gpu_class"]) or item["gpu_class"] not in (1, 2, 3):
                 raise CatalogDataError(f"Каталог: некорректный класс GPU у {item_id}.")
+        elif category == "motherboard":
+            if set(item.keys()) != set(MOTHERBOARD_FIELDS):
+                raise CatalogDataError(f"Каталог: набор полей motherboard не соответствует схеме у {item_id}.")
+            if not isinstance(item["vendor"], str) or not item["vendor"].strip():
+                raise CatalogDataError(f"Каталог: не указан производитель платы у {item_id}.")
+            if item["socket"] not in SOCKETS:
+                raise CatalogDataError(f"Каталог: некорректный сокет платы у {item_id}.")
+            if not isinstance(item["chipset"], str) or not item["chipset"].strip():
+                raise CatalogDataError(f"Каталог: не указан чипсет платы у {item_id}.")
+            if item["memory_type"] not in MEMORY_TYPES:
+                raise CatalogDataError(f"Каталог: некорректный тип памяти платы у {item_id}.")
+            if item["socket"] == "AM4" and item["memory_type"] != "DDR4":
+                raise CatalogDataError(f"Каталог: плата AM4 должна поддерживать DDR4 у {item_id}.")
+            if item["socket"] == "AM5" and item["memory_type"] != "DDR5":
+                raise CatalogDataError(f"Каталог: плата AM5 должна поддерживать DDR5 у {item_id}.")
+            if item["form_factor"] not in FORM_FACTORS:
+                raise CatalogDataError(f"Каталог: некорректный форм-фактор платы у {item_id}.")
+            motherboards.append(item)
         else:
             raise CatalogDataError(f"Каталог: неизвестная категория у {item_id}.")
+    for board in motherboards:
+        _validate_cpu_support(board["id"], board["cpu_support"], board["socket"], cpu_by_id)
     return items
 
 

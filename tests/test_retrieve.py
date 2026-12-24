@@ -47,9 +47,10 @@ def pairs(result):
 def test_catalog_structure_and_source_fields(catalog):
     cpus = [item for item in catalog if item["category"] == "cpu"]
     gpus = [item for item in catalog if item["category"] == "gpu"]
-    assert len(catalog) == 36
-    assert len(cpus) == 18 and len(gpus) == 18
-    assert len({item["id"] for item in catalog}) == 36
+    motherboards = [item for item in catalog if item["category"] == "motherboard"]
+    assert len(catalog) == 56
+    assert len(cpus) == 18 and len(gpus) == 18 and len(motherboards) == 20
+    assert len({item["id"] for item in catalog}) == 56
     assert any(cpu["graphics"] for cpu in cpus)
     assert any(cpu["graphics"] is None for cpu in cpus)
     assert {gpu["vendor"] for gpu in gpus} == {"AMD", "NVIDIA"}

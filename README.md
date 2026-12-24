@@ -25,7 +25,7 @@
 
 ## Как процесс будет работать после внедрения (план MVP)
 
-Ниже описан целевой процесс полного MVP. Выполненный **чекпоинт 2** закрывает только сборку контекста для LLM: извлечение профиля из текста и поиск вычислительной части ПК (CPU + встроенная графика либо CPU + дискретная видеокарта) по тестовому каталогу. Полная совместимость сборки, расчёт стоимости системника, КП, диалог и UI остаются на следующих этапах.
+Ниже описан целевой процесс полного MVP. Выполненный **чекпоинт 2** закрывает сборку контекста для LLM: извлечение профиля из текста и поиск вычислительной части ПК (CPU + встроенная графика либо CPU + дискретная видеокарта) по тестовому каталогу. **Чекпоинт 3.1** («Экономика LLM-пайплайна») расширяет профиль до v2, добавляет материнские платы, детерминированную совместимость и бюджет системного блока, второй LLM-вызов для рекомендации и машинные критерии успеха. Полная сборка всех компонентов, КП, диалог, UI, Langfuse/benchmark/экономика LLM (этап 3.2) остаются на следующих этапах.
 
 Тот же случай: игровой ПК до 120 000 ₽ для 1440p, тихий, с запасом под апгрейд памяти.
 
@@ -69,13 +69,60 @@ LLM:
 
 Данные и границы:
 
-- `data/catalog.json` — 36 учебных позиций: 18 настольных CPU AMD/Intel (11 с подтверждённой iGPU и 7 без неё) и 18 GPU Radeon/GeForce (9 + 9) разных ценовых уровней. Цены — целые учебные рубли, единые по классам 1–3, зафиксированы до разметки сценариев; реальные цены магазина не используются. Источник, ревизия, SHA256 исходных файлов, лицензия MIT и правила отбора описаны в [docs/catalog_source.md](docs/catalog_source.md), текст лицензии — в [data/LICENSE-pc-part-dataset.txt](data/LICENSE-pc-part-dataset.txt).
-- `data/scenarios.json` — 20 вручную составленных русских запросов (5 типичных, 5 сложных, 5 граничных, 5 неоднозначных/невыполнимых; из последних 2 `no_match` и 3 `needs_clarification`) с ожидаемым профилем, статусом, причинами и упорядоченными парами.
+- `data/catalog.json` — 56 учебных позиций: 18 настольных CPU AMD/Intel (11 с подтверждённой iGPU и 7 без неё), 18 GPU Radeon/GeForce (9 + 9) и 20 материнских плат (6 AM4, 7 AM5, 7 LGA1700). Цены — целые учебные рубли, единые по классам CPU/GPU; цены плат также учебные; реальные цены магазина не используются. Источник, ревизия, SHA256 исходных файлов, лицензия MIT, официальные источники плат и правила отбора описаны в [docs/catalog_source.md](docs/catalog_source.md), текст лицензии — в [data/LICENSE-pc-part-dataset.txt](data/LICENSE-pc-part-dataset.txt).
+- `data/scenarios.json` — исторический набор checkpoint-2: 20 вручную составленных русских запросов (5 типичных, 5 сложных, 5 граничных, 5 неоднозначных/невыполнимых; из последних 2 `no_match` и 3 `needs_clarification`) с ожидаемым профилем, статусом, причинами и упорядоченными парами. Не переписывается.
+- `data/scenarios_v2.json` — 30 сценариев checkpoint-3.1: 20 запросов checkpoint-2 с сохранёнными текстами, v2-профилем, новыми ожидаемыми исходами/критериями и обоснованиями + 10 новых кейсов `n1`–`n10` (AM5, Intel+DDR4, конфликт AM4/Intel, конфликт AM5 CPU+DDR4, имеющаяся DDR5, бюджет на три компонента, неизвестная имеющаяся плата, повторное использование конкретной платы, необходимость проверки BIOS, несовместимые конкретные CPU+motherboard).
 - `data/llm_responses.json` — создаётся только реальными вызовами `--smoke`/`--live`; в репозиторий не коммитится с фиктивными данными и содержит только id, хеши входа/промпта, текст ответа модели, имена моделей и безопасные метаданные без ключей, заголовков, URL и эталонов.
 - `docs/results.md` — воспроизводимый отчёт, автоматически создаваемый `--live` и `--replay`: таблица по каждому сценарию, PASS/FAIL, расхождения профиля, итоги по группам и в целом в формате число/всего и %, раздельные ошибки извлечения и поиска, выводы по фактическим расхождениям. Эксперимент завершён: сохранено 20/20 ответов модели, итоговая метрика — 19/20 (95%).
 - `docs/analysis.md` — обоснование метрики (почему одного попадания недостаточно), описание классов/цен/резерва/сортировки, ручной разбор пары и CPU с iGPU, примеры JSON.
 
 Правила данных сохранены: персональные данные в MVP не собираются; внешнему LLM передаётся только текст клиента без истории и без каталога, цен и эталонов; факты о комплектующих и все расчёты выполняет Python по тестовому каталогу; ключи хранятся только в локальном `.env` и не попадают в логи и репозиторий.
+
+## Что уже реализовано (чекпоинт 3.1 «Экономика LLM-пайплайна»)
+
+Новый пайплайн не заменяет исторический путь checkpoint-2: `src/catalog/` (`parse_query`, `retrieve`, `build_context`, `RESERVE_RUB = 25000`) и `scripts/evaluate.py --replay` сохранены, `data/llm_responses.json` не перезаписывался.
+
+### Пайплайн и ответственность
+
+Единый вход — `run_pipeline(text, client, catalog=None, *, tracer=None, timer=time.perf_counter)` в `src/pipeline/runner.py`:
+
+1. запрос клиента → 1-й LLM-вызов (извлечение профиля v2);
+2. строгая валидация профиля v2 (19 полей, без дополнительных LLM-вызовов);
+3. детерминированный поиск по каталогу, совместимость, стоимость и ранжирование;
+4. сбор контекста только из фактов программы (без эталонов сценариев) → 2-й LLM-вызов (рекомендация);
+5. программная валидация второго ответа (JSON, `outcome`, `selected_variant_id`, запрет выдуманных id, обязательное отражение BIOS/частичной проверки);
+6. программное формирование таблицы компонентов, цен и итогов; результат пригоден для CLI (`python -m src.pipeline ...`).
+
+LLM по-прежнему не определяет совместимость, не выбирает цены и не придумывает позиции каталога: второй вызов возвращает только структурированное объяснение (`outcome`, `selected_variant_id`, `summary`, `limitations`, `warnings`, `clarifying_question`, `no_match_explanation`), а `selected_variant` и `variants` собираются кодом из каталога.
+
+### Профиль v2
+
+`src/pipeline/profile.py` — 19 полей: `scenario`, `graphics_mode`, `budget_scope`, `budget_system_rub`, `budget_bundle_rub`, `budget_components_rub`, `cpu_brand_required`, `cpu_brand_preferred`, `gpu_brand_required`, `gpu_brand_preferred`, `min_vram_gb`, `socket_required`, `cpu_model`, `motherboard_model`, `existing_motherboard`, `existing_memory_type`, `need_new_motherboard`, `ambiguities`, `warnings`. Различаются сценарии CPU+GPU (`budget_scope="cpu_gpu"`), CPU+GPU+motherboard (`"cpu_gpu_mb"`), полный системный блок (`"system"`), имеющаяся плата (`existing_motherboard`/`need_new_motherboard=false`) и встроенная графика (`graphics_mode="igpu"`). Строгая валидация типов, диапазонов, enum и противоречий; невалидный ответ — `profile_extraction_error`.
+
+### Каталог, совместимость и бюджет
+
+- `data/catalog.json` — 56 позиций (18 CPU, 18 GPU, 20 материнских плат); у CPU добавлены `socket`, `family`, `memory_types`; у плат — `socket`, `chipset`, `memory_type`, `form_factor`, `cpu_support` с `status` (`supported` / `bios_update_required` / `unsupported`) и `min_bios_version` (везде `null`, точные версии BIOS не подтверждены).
+- `src/compatibility/checker.py` — детерминированные проверки: сокет CPU/платы, поддержка конкретного CPU платой по `cpu_support`, BIOS (`bios_update_required` / подтверждённая `min_bios_version` → `requires_check`), DDR4/DDR5 (CPU, плата, имеющаяся память), iGPU в режиме без дискретной карты, противоречия профиля. Статусы: `compatible` / `incompatible` / `requires_check` / `insufficient_data`. Совпадение сокета не означает полную совместимость; отсутствие данных не трактуется ни как подтверждение, ни как опровержение.
+- `src/pricing/budget.py` — новый резерв `RESERVE_RUB = 15000` в `src/pipeline/config.py` применяется только к `budget_scope="system"` (и к системному бюджету при имеющейся плате); для `cpu_gpu` и `cpu_gpu_mb` резерв не добавляется. В полном системном блоке учитываются CPU + GPU + motherboard; имеющаяся плата стоит 0 ₽; для `cpu_gpu` плата не добавляется. Все суммы считаются программно, граница бюджета включительная (`<=`).
+- `src/pipeline/retrieval.py` — поиск v2, ранжирование, до 3 вариантов `v1..v3`, статусы `ok` / `no_match` / `needs_clarification`; для CPU+GPU без платы совместимость частичная (`partial_compatibility_check`, `full_system_checked=false`).
+- `src/pipeline/recommendation.py` и `src/pipeline/offer.py` — строгий разбор/валидация второго ответа и программная таблица/итоги с пересчётом по каталогу (подмена цены или id в ответе LLM отклоняется).
+
+### Машинные критерии и сценарии
+
+- `src/pipeline/criteria.py` — для каждого сценария считаются `task_solved`, `budget_valid`, `compatibility_valid`, `catalog_valid`, `response_valid` со значениями `pass` / `fail` / `not_applicable`; неприменимые проверки для `no_match`/`needs_clarification` помечаются `not_applicable`; корректные уточнение и отсутствие вариантов считаются успешными. LLM-судья не используется.
+- `data/scenarios_v2.json` — 30 сценариев (20 checkpoint-2 + 10 новых), для каждого заданы профиль, ожидаемый исход и ожидаемые критерии; валидатор — `src/pipeline/scenarios.py`.
+- `src/pipeline/runner.py` собирает безопасную трассировку: шаг, версии и SHA256 промптов, запрошенная/возвращённая модели, `usage`, `duration_ms`, статус; без ключей, заголовков, URL и полного текста промптов. В `run_pipeline` можно передать свой `client`, `tracer` (`add_call`/`add_event`) и `timer` — это точки входа для будущего этапа 3.2 (Langfuse, benchmark, экономика, графики), который в 3.1 не реализован.
+
+### Проверка запуска
+
+```powershell
+python -m pytest -q
+python -m scripts.evaluate --replay
+python -m src.pipeline "Нужен игровой ПК до 120000 рублей"
+python -m src.pipeline --json "Нужен игровой ПК до 120000 рублей"
+```
+
+`python -m src.pipeline` делает реальные вызовы LLM через `.env` и шлюз Disputa, поэтому в офлайн-проверках не запускается; тесты используют подменённый клиент. `python -m scripts.evaluate --replay` по-прежнему перечитывает `data/llm_responses.json` и даёт 19/20 (95%) без сети.
 
 ## Локальный запуск (Windows PowerShell, из корня репозитория)
 
@@ -131,12 +178,15 @@ python -m scripts.evaluate --replay
 - `--replay` — без ключа и сети перечитывает `data/llm_responses.json`, заново выполняет разбор, валидацию, поиск и оценку, создаёт `docs/results.md`. При неполном наборе отчёт явно помечается как незавершённый и не выдаётся за полный; повторная оценка сохранённого прогона отличается в отчёте от нового вызова модели.
 - `python -m pytest -q` — строго офлайн-тесты (подменённый транспорт HTTP-клиента, ошибки 401/429/таймаут/невалидный JSON, кеширование smoke, возобновление live, replay без сети и ключа, бюджеты, сортировка, отрицания, VRAM, отсутствие iGPU, цены, валидация, метрика и полный путь до отчёта во временной папке). Тестовые моки не записываются как реальные данные.
 
-## Структура репозитория (чекпоинт 2)
+## Структура репозитория (чекпоинт 3.1)
 
-- `src/catalog/` — [`prompt.py`](src/catalog/prompt.py), [`llm_client.py`](src/catalog/llm_client.py), [`extract.py`](src/catalog/extract.py), [`retrieve.py`](src/catalog/retrieve.py), [`__init__.py`](src/catalog/__init__.py)
-- `scripts/evaluate.py` — CLI `--smoke` / `--live` / `--replay` и генерация `docs/results.md`
-- `data/catalog.json` — тестовый каталог; `data/scenarios.json` — 20 эталонных сценариев; `data/LICENSE-pc-part-dataset.txt`
-- `tests/` — офлайн-автотесты; `docs/catalog_source.md`, `docs/analysis.md`, `docs/results.md`
+- `src/catalog/` — исторический путь checkpoint-2: [`prompt.py`](src/catalog/prompt.py), [`llm_client.py`](src/catalog/llm_client.py), [`extract.py`](src/catalog/extract.py), [`retrieve.py`](src/catalog/retrieve.py), [`__init__.py`](src/catalog/__init__.py)
+- `src/pipeline/` — новый пайплайн: `config.py`, `profile.py`, `prompts.py`, `resolver.py`, `retrieval.py`, `recommendation.py`, `offer.py`, `runner.py`, `criteria.py`, `scenarios.py`, `cli.py`, `__main__.py`
+- `src/compatibility/` — детерминированная проверка совместимости (`checker.py`); `src/pricing/` — расчёт бюджета (`budget.py`)
+- `scripts/evaluate.py` — исторический CLI `--smoke` / `--live` / `--replay` и генерация `docs/results.md`
+- `data/catalog.json` — 56 тестовых позиций; `data/scenarios.json` — 20 исторических сценариев; `data/scenarios_v2.json` — 30 сценариев checkpoint-3.1; `data/llm_responses.json` — сохранённый реальный прогон checkpoint-2; `data/LICENSE-pc-part-dataset.txt`
+- `tests/` — офлайн-автотесты, включая `test_catalog_v2.py`, `test_compatibility_budget_v2.py`, `test_pipeline_v2.py`, `test_scenarios_v2.py`
+- `docs/catalog_source.md`, `docs/analysis.md`, `docs/results.md`
 - `requirements.txt`, `.env.example`, `.gitignore`
 
-Будущие модули полного MVP (совместимость, расчёт стоимости, КП, UI) в этом этапе не создавались; устаревшие инструкции запуска несуществующего Streamlit-интерфейса удалены.
+Будущие модули полного MVP (КП, UI, диалог) и этап 3.2 (Langfuse, benchmark, экономика LLM, графики) в этом этапе не создавались; устаревшие инструкции запуска несуществующего Streamlit-интерфейса удалены.

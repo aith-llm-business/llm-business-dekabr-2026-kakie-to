@@ -96,4 +96,5 @@ def test_independent_expected_outputs_match_contract_on_retriever():
 def test_dataset_loader_from_repository_root():
     scenarios, catalog = load_dataset(ROOT)
     assert len(scenarios) == 20
-    assert len(catalog) == 36
+    assert len(catalog) == 56
+    assert sum(1 for item in catalog if item["category"] == "motherboard") == 20
