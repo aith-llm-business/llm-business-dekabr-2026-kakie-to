@@ -60,6 +60,12 @@ def _load_validated_data(root: Path) -> tuple[list[dict[str, Any]], list[dict[st
     return catalog, scenarios
 
 
+def _fmt_share(value: Any) -> str:
+    if value is None:
+        return "—"
+    return f"{value * 100:.1f}%"
+
+
 def _summary_for_output(summary: dict[str, Any]) -> dict[str, Any]:
     return summary
 
@@ -170,6 +176,10 @@ def _print_summary(summary: dict[str, Any]) -> None:
     print(
         f"Запуски: запланировано {summary['planned_runs']}, выполнено {summary['executed_runs']}, "
         f"пропущено (resume) {summary['skipped_runs']}, всего в журнале {summary['recorded_runs']}"
+    )
+    print(
+        f"Решено: {summary.get('solved_runs', 0)} из {summary.get('recorded_runs', 0)} "
+        f"({_fmt_share(summary.get('solved_share'))})"
     )
     print(f"HTTP-попыток использовано: {summary['attempts_used']} (лимит: {summary['max_http_attempts']})")
     print(f"Причина остановки: {summary['stop_reason']}")

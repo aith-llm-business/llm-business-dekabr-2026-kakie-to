@@ -7,6 +7,7 @@ from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from typing import Any, Iterable, Mapping
 
+from src.pipeline.criteria import is_solved
 from src.telemetry.usage import recalculate_costs_from_records
 
 from .journal import JournalError, _read_jsonl
@@ -102,12 +103,7 @@ def compute_statistics(
     for model in sorted(by_model):
         model_runs = by_model[model]
         count = len(model_runs)
-        solved = sum(
-            1
-            for run in model_runs
-            if isinstance(run.get("criteria"), Mapping)
-            and run["criteria"].get("task_solved") == "pass"
-        )
+        solved = sum(1 for run in model_runs if is_solved(run.get("criteria")))
         total_solved += solved
 
         errors_by_type: dict[str, int] = {}

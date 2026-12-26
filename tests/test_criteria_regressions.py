@@ -13,7 +13,9 @@ from src.pipeline.criteria import (
     NOT_APPLICABLE,
     PASS,
     compute_criteria,
+    compute_criteria_with_diagnostics,
     evaluate_scenario,
+    is_solved,
 )
 from src.pipeline.runner import run_pipeline
 from src.pipeline.scenarios import load_scenarios_v2
@@ -154,6 +156,7 @@ def test_over_budget_with_wrongly_extracted_increased_budget_fails_reference_bud
     assert criteria["critical_requirements_valid"] == FAIL
     assert criteria["catalog_valid"] == PASS
     assert criteria["response_valid"] == PASS
+    assert criteria["task_solved"] == FAIL
     assert evaluate_scenario(scenario, result, catalog)["passed"] is False
 
 
@@ -175,15 +178,27 @@ def test_wrong_extraction_of_critical_constraint_and_ignored_brand_fail(scenario
     criteria = compute_criteria(scenario, ignored_gpu_brand, catalog)
     assert criteria["critical_requirements_valid"] == FAIL
     assert criteria["compatibility_valid"] == FAIL
+    assert criteria["task_solved"] == FAIL
 
-    # Игнорирование обязательного бренда CPU тоже фиксируется отдельно.
+    # Игнорирование обязательного бренда CPU тоже фиксируется как ошибка
+    # извлечения, но подобранный процессор всё равно удовлетворил жёсткому
+    # требованию сценария — конечный результат корректен.
     ignored_cpu_brand = run_scenario(
         scenario,
         catalog,
         mutate_profile=lambda profile: profile.__setitem__("cpu_brand_required", None),
     )
+    cpu_row = next(
+        row
+        for row in ignored_cpu_brand["selected_variant"]["components"]
+        if row["component"] == "cpu"
+    )
+    assert cpu_row["vendor"] == scenario["hard_requirements"]["cpu_brand_required"]
     criteria = compute_criteria(scenario, ignored_cpu_brand, catalog)
     assert criteria["critical_requirements_valid"] == FAIL
+    assert criteria["compatibility_valid"] == PASS
+    assert criteria["task_solved"] == PASS
+    assert is_solved(criteria) is True
 
     # Неверно извлечённый режим графики: для t1 исходно требуется дискретная карта.
     t1 = scenario_map["t1"]
@@ -228,6 +243,7 @@ def test_existing_motherboard_must_be_reused_zero_cost_and_correct_model(scenari
     assert criteria["critical_requirements_valid"] == FAIL
     assert criteria["compatibility_valid"] == FAIL
     assert criteria["budget_valid"] == FAIL
+    assert criteria["task_solved"] == FAIL
 
     # Плата должна иметь стоимость 0 ₽: подмена источника/стоимости ловится бюджетом.
     tampered = copy.deepcopy(result)
@@ -239,6 +255,7 @@ def test_existing_motherboard_must_be_reused_zero_cost_and_correct_model(scenari
     tampered["selected_variant"]["totals"]["total_rub"] += motherboard_row["price_rub"]
     criteria = compute_criteria(scenario, tampered, catalog)
     assert criteria["budget_valid"] == FAIL
+    assert criteria["task_solved"] == FAIL
 
 
 def test_correct_clarification_and_no_match_pass_with_not_applicable(scenario_map, catalog):
@@ -276,6 +293,70 @@ def test_correct_clarification_and_no_match_pass_with_not_applicable(scenario_ma
 
 
 @pytest.mark.parametrize(
+    ("scenario_id", "field", "value", "diag_code"),
+    [
+        ("c5", "min_vram_gb", None, "hard_requirement_mismatch"),
+        ("n1", "cpu_model", None, "hard_requirement_mismatch"),
+        ("n3", "socket_required", None, "hard_requirement_mismatch"),
+        ("n5", "existing_memory_type", None, "compatibility_incompatible"),
+        ("n6", "budget_components_rub", 150000, "budget_exceeded"),
+        ("t3", "budget_bundle_rub", 100000, "budget_exceeded"),
+    ],
+)
+def test_hard_requirement_violation_in_final_result_forces_task_failed(
+    scenario_map, catalog, scenario_id, field, value, diag_code
+):
+    scenario = scenario_map[scenario_id]
+    result = run_scenario(
+        scenario,
+        catalog,
+        mutate_profile=lambda profile: profile.__setitem__(field, value),
+    )
+    criteria, diagnostics = compute_criteria_with_diagnostics(scenario, result, catalog)
+    assert criteria["critical_requirements_valid"] == FAIL
+    if diag_code == "budget_exceeded":
+        assert criteria["budget_valid"] == FAIL
+        failed_list = diagnostics["budget_valid"]
+    else:
+        assert criteria["compatibility_valid"] == FAIL
+        failed_list = diagnostics["compatibility_valid"]
+    assert criteria["task_solved"] == FAIL
+    assert is_solved(criteria) is False
+    assert any(item.get("code") == diag_code and item.get("field") is not None for item in failed_list)
+    for item in failed_list:
+        assert set(item) <= {"code", "field", "requirement"}
+        assert all(isinstance(entry, str) for entry in item.values())
+    assert any(
+        item.get("code") == "mandatory_criterion_failed"
+        for item in diagnostics["task_solved"]
+    )
+
+
+def test_specific_motherboard_model_from_hard_requirements_is_checked_in_final_result(
+    scenario_map, catalog
+):
+    scenario = scenario_map["n9"]
+    assert scenario["hard_requirements"]["motherboard_model"] == "ASUS PRIME B650-PLUS"
+    result = run_scenario(
+        scenario,
+        catalog,
+        mutate_profile=lambda profile: profile.__setitem__("motherboard_model", None),
+    )
+    tampered = copy.deepcopy(result)
+    # Убираем первичное отсутствие BIOS-предупреждения, чтобы проверить именно
+    # несовпадение конкретной модели платы с независимым hard_requirements.
+    tampered["retrieval"]["warnings"] = list(scenario["hard_requirements"]["required_warnings"])
+    criteria, diagnostics = compute_criteria_with_diagnostics(scenario, tampered, catalog)
+    assert criteria["critical_requirements_valid"] == FAIL
+    assert criteria["compatibility_valid"] == FAIL
+    assert criteria["task_solved"] == FAIL
+    assert {
+        "code": "hard_requirement_mismatch",
+        "field": "motherboard_model",
+    } in diagnostics["compatibility_valid"]
+
+
+@pytest.mark.parametrize(
     ("scenario_id", "warnings", "expected"),
     [
         ("n9", [], FAIL),
@@ -296,6 +377,6 @@ def test_bios_warnings_must_match_facts_exactly(
     tampered["retrieval"]["warnings"] = list(warnings)
     criteria = compute_criteria(scenario, tampered, catalog)
     assert criteria["compatibility_valid"] == expected
-    # Успешность бизнес-задачи от подмены предупреждений не зависит:
-    # это отдельный критерий соответствия фактам.
-    assert criteria["task_solved"] == PASS
+    # Обязательные предупреждения входят в жёсткие требования конечного
+    # результата: их нарушение делает задачу нерешённой.
+    assert criteria["task_solved"] == (PASS if expected == PASS else FAIL)

@@ -274,17 +274,20 @@ def test_criteria_detect_wrong_selection_budget_catalog_compatibility_and_respon
     assert criteria["budget_valid"] == FAIL
     assert criteria["compatibility_valid"] == PASS
     assert criteria["catalog_valid"] == PASS
+    assert criteria["task_solved"] == FAIL
 
     broken_catalog = copy.deepcopy(result)
     broken_catalog["selected_variant"]["components"][0]["name"] = "Выдуманное имя"
     criteria = compute_criteria(t1, broken_catalog, catalog)
     assert criteria["catalog_valid"] == FAIL
     assert criteria["response_valid"] == PASS
+    assert criteria["task_solved"] == FAIL
 
     broken_compat = copy.deepcopy(result)
     broken_compat["selected_variant"]["compatibility"]["status"] = "requires_check"
     criteria = compute_criteria(t1, broken_compat, catalog)
     assert criteria["compatibility_valid"] == FAIL
+    assert criteria["task_solved"] == FAIL
 
     t3 = scenario_map["t3"]
     partial_result, _client = run_scenario(t3, catalog)
@@ -293,7 +296,7 @@ def test_criteria_detect_wrong_selection_budget_catalog_compatibility_and_respon
     broken_partial["recommendation"]["limitations"] = []
     criteria = compute_criteria(t3, broken_partial, catalog)
     assert criteria["response_valid"] == FAIL
-    assert criteria["task_solved"] == PASS
+    assert criteria["task_solved"] == FAIL
 
     # Проверка, что evaluate_scenario сравнивает автокритерии с эталоном, а не только считает их.
     wrong_expected = copy.deepcopy(t1)

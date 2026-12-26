@@ -237,6 +237,8 @@ def test_langfuse_trace_phases_generations_metadata_tags_and_scores(catalog, sce
     assert root.name == TRACE_NAME == "pc_builder_request"
     assert root.as_type == "span"
     assert root.closed is True
+    root_update = merged_updates(root)
+    assert root_update["output"]["solved"] is True
     assert root.init_kwargs["metadata"] == {
         "experiment_id": META["experiment_id"],
         "run_id": META["run_id"],
@@ -358,6 +360,9 @@ def test_langfuse_scores_skip_not_applicable_and_use_zero_for_fail():
     assert root.closed is True
     update = merged_updates(root)
     assert update["output"]["criteria"] == criteria
+    # Противоречивый набор (task_solved=pass при budget_valid=fail) не
+    # считается решённым: solved использует единое определение is_solved.
+    assert update["output"]["solved"] is False
 
 
 def test_langfuse_generation_error_status_and_safe_error_code(catalog, scenarios):

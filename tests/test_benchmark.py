@@ -383,6 +383,8 @@ def test_run_benchmark_smoke_writes_runs_calls_and_manifest(
     assert summary["executed_runs"] == 10
     assert summary["skipped_runs"] == 0
     assert summary["recorded_runs"] == 10
+    assert summary["solved_runs"] == 10
+    assert summary["solved_share"] == 1.0
     assert summary["attempts_used"] == 20
     assert summary["stop_reason"] == "completed"
     assert summary["cost"]["reliable"] is True
@@ -408,6 +410,16 @@ def test_run_benchmark_smoke_writes_runs_calls_and_manifest(
         assert run["status"] == scenario["expected_outcome"]["status"]
         assert run["passed"] is True
         assert run["criteria"] == scenario["expected_criteria"]
+        assert run["solved"] is True
+        assert set(run["criteria_diagnostics"]) >= {
+            "task_solved",
+            "budget_valid",
+            "compatibility_valid",
+            "catalog_valid",
+            "response_valid",
+            "critical_requirements_valid",
+        }
+        assert all(values == [] for values in run["criteria_diagnostics"].values())
         assert isinstance(run["duration_ms"], (int, float))
         assert run["logical_llm_calls"] == 2
         assert run["http_attempts"] == 2
@@ -852,6 +864,73 @@ def test_run_benchmark_unexpected_exception_is_safe(tmp_path, catalog, scenarios
         )
     assert "factory-secret-token" not in str(excinfo.value)
     assert "ValueError" in str(excinfo.value)
+
+
+def test_run_benchmark_journal_has_safe_criteria_diagnostics_and_unified_solved(
+    tmp_path, catalog, scenarios
+):
+    class WrongBudgetGateway(FakeGateway):
+        def __call__(self, url, headers, body, timeout):
+            status, response_headers, raw = super().__call__(url, headers, body, timeout)
+            if status != 200:
+                return status, response_headers, raw
+            payload = json.loads(raw.decode("utf-8"))
+            content = json.loads(payload["choices"][0]["message"]["content"])
+            if "scenario" in content and "outcome" not in content:
+                # Ошибочно завышенный бюджет в профиле: итоговый вариант
+                # превышает исходный жёсткий лимит сценария hard_requirements.
+                content["budget_system_rub"] = 200000
+                payload["choices"][0]["message"]["content"] = json.dumps(
+                    content, ensure_ascii=False
+                )
+                raw = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+            return status, response_headers, raw
+
+    gateway = WrongBudgetGateway(scenarios)
+    plan = build_plan(
+        scenarios,
+        models=["gpt-6-luna"],
+        scenario_ids=["t1"],
+        repetitions=1,
+        experiment_id="diagnostics-run",
+    )
+    summary = run_benchmark(
+        plan,
+        base_dir=tmp_path / "runs",
+        client_factory=make_factory(gateway),
+        root=ROOT,
+        scenarios=scenarios,
+        catalog=catalog,
+    )
+    assert summary["recorded_runs"] == 1
+    assert summary["solved_runs"] == 0
+    assert summary["solved_share"] == 0.0
+
+    exp_dir = Path(summary["experiment_dir"])
+    run = read_jsonl(exp_dir / "runs.jsonl")[0]
+    assert run["criteria"]["budget_valid"] == "fail"
+    assert run["criteria"]["task_solved"] == "fail"
+    assert run["solved"] is False
+    assert run["passed"] is False
+    assert {"code": "budget_exceeded", "field": "total_rub"} in run["criteria_diagnostics"][
+        "budget_valid"
+    ]
+    assert {
+        "code": "mandatory_criterion_failed",
+        "field": "budget_valid",
+    } in run["criteria_diagnostics"]["task_solved"]
+    for items in run["criteria_diagnostics"].values():
+        for item in items:
+            assert set(item) <= {"code", "field", "requirement"}
+            assert all(isinstance(value, str) for value in item.values())
+
+    journal_text = (exp_dir / "runs.jsonl").read_text(encoding="utf-8")
+    assert SECRET_API_KEY not in journal_text
+    assert scenarios[0]["text"] not in journal_text
+    assert "message" not in journal_text
+
+    stats = compute_statistics([run])
+    assert stats["totals"] == {"runs": 1, "solved": 0, "solved_share": 0.0}
 
 
 def test_run_benchmark_calls_langfuse_tracer_and_flushes(tmp_path, catalog, scenarios):

@@ -15,7 +15,13 @@ from typing import Any, Callable, Mapping
 from src.catalog import LLMTransportError, load_catalog
 from src.catalog.llm_client import ALLOWED_CHAT_MODELS
 from src.pipeline.config import PIPELINE_VERSION, PROFILE_VERSION
-from src.pipeline.criteria import CRITERIA_NAMES, FAIL, NOT_APPLICABLE, PASS, evaluate_scenario
+from src.pipeline.criteria import (
+    CRITERIA_NAMES,
+    FAIL,
+    NOT_APPLICABLE,
+    evaluate_scenario,
+    is_solved,
+)
 from src.pipeline.runner import run_pipeline
 from src.pipeline.scenarios import load_scenarios_v2
 from src.telemetry.usage import (
@@ -288,6 +294,10 @@ def _safe_evaluate(
         return {
             "id": scenario.get("id"),
             "criteria": criteria,
+            "criteria_diagnostics": {
+                name: [{"code": "evaluation_error"}]
+                for name in CRITERIA_NAMES
+            },
             "expected_criteria": scenario.get("expected_criteria") or {},
             "mismatches": [
                 {
@@ -570,10 +580,11 @@ def run_benchmark(
                 else None,
                 "selected_variant_id": result.get("selected_variant_id"),
                 "criteria": criteria,
+                "criteria_diagnostics": evaluation.get("criteria_diagnostics") or {},
                 "expected_criteria": scenario.get("expected_criteria"),
                 "mismatches": evaluation.get("mismatches") or [],
                 "passed": bool(evaluation.get("passed")),
-                "solved": criteria.get("task_solved") == PASS,
+                "solved": is_solved(criteria),
                 "duration_ms": duration_ms,
                 "llm_duration_ms": (result.get("llm") or {}).get("duration_ms")
                 if isinstance(result.get("llm"), Mapping)
@@ -591,6 +602,7 @@ def run_benchmark(
 
             journal.append_calls(call_records)
             journal.append_run(run_record)
+            existing_runs.append(run_record)
             existing_run_ids.add(run_id)
             executed += 1
             attempts_used += len(call_records)
@@ -634,6 +646,12 @@ def run_benchmark(
         if warning not in warnings:
             warnings.append(str(warning))
 
+    recorded_solved = sum(
+        1
+        for run in existing_runs
+        if isinstance(run, Mapping) and is_solved(run.get("criteria"))
+    )
+    recorded_runs = len(existing_run_ids)
     return {
         "schema_version": SCHEMA_VERSION,
         "experiment_id": experiment_id,
@@ -642,7 +660,9 @@ def run_benchmark(
         "planned_runs": len(items),
         "executed_runs": executed,
         "skipped_runs": skipped,
-        "recorded_runs": len(existing_run_ids),
+        "recorded_runs": recorded_runs,
+        "solved_runs": recorded_solved,
+        "solved_share": (recorded_solved / recorded_runs) if recorded_runs else None,
         "attempts_used": attempts_used,
         "max_http_attempts": max_http_attempts,
         "stop_reason": stop_reason,

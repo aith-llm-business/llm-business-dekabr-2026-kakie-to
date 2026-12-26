@@ -489,6 +489,9 @@ class LangfuseRunTracer:
             return
         try:
             if isinstance(result, Mapping):
+                # Локальный импорт, чтобы не создавать цикл telemetry -> catalog -> pipeline.
+                from src.pipeline.criteria import is_solved
+
                 self._add_scores(criteria)
                 root_output = {
                     "pipeline_status": result.get("pipeline_status"),
@@ -499,6 +502,7 @@ class LangfuseRunTracer:
                     else None,
                     "duration_ms": result.get("duration_ms"),
                     "criteria": _safe_metadata(dict(criteria)) if criteria else None,
+                    "solved": is_solved(criteria),
                     "errors": [
                         {
                             "step": error.get("step"),
