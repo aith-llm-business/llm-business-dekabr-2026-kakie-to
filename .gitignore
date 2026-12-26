@@ -16,6 +16,9 @@ venv/
 # Node.js
 node_modules/
 
+# Локальные журналы экспериментов benchmark
+runs/
+
 # Система и редакторы
 .DS_Store
 .idea/

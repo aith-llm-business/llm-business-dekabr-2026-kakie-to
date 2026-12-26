@@ -139,16 +139,24 @@ def check_candidate(
                 _check(
                     "cpu_support",
                     CHECK_OK,
-                    f"Процессор {cpu['name']} есть в списке поддержки платы {motherboard['name']} при условии обновления BIOS.",
+                    f"Процессор {cpu['name']} есть в списке поддержки платы {motherboard['name']} при условии подходящей версии BIOS.",
                 )
             )
             min_version = entry.get("min_bios_version")
             if min_version:
-                message = f"Требуется BIOS не ниже {min_version}; текущая версия BIOS не проверялась. {entry['note']}"
+                message = (
+                    f"По известным данным для поддержки нужна версия BIOS не ниже {min_version}; "
+                    f"установленная версия BIOS не проверялась. Обновление не требуется, если установленная версия уже не ниже {min_version}. "
+                    f"{entry['note']}"
+                )
                 issue = "bios_version_required"
             else:
-                message = f"Требуется обновление BIOS; минимальная подтверждённая версия не указана. {entry['note']}"
-                issue = "bios_update_required"
+                message = (
+                    "Поддержка заявлена для BIOS с обновлением, но минимальная подтверждённая версия не указана; "
+                    "установленная версия BIOS не проверялась — возможно, требуется обновление BIOS, но безусловным оно не является. "
+                    f"{entry['note']}"
+                )
+                issue = "bios_version_unknown"
             checks.append(_check("bios", CHECK_REQUIRES_CHECK, message, issue))
             warnings.add(issue)
         else:  # supported
@@ -390,7 +398,11 @@ def check_explicit_consistency(
                     )
                     if not duplicate:
                         checks.append(item)
-                elif item["issue"] in {"cpu_support_unknown", "bios_update_required", "bios_version_required"}:
+                elif item["issue"] in {
+                    "cpu_support_unknown",
+                    "bios_version_unknown",
+                    "bios_version_required",
+                }:
                     # Ожидаемые требования дополнительной проверки не являются жёсткой несовместимостью.
                     pass
 

@@ -10,6 +10,11 @@ from .extract import (
     validate_profile,
 )
 from .llm_client import (
+    ALLOWED_CHAT_MODELS,
+    DEFAULT_MAX_ATTEMPTS,
+    DEFAULT_RETRY_BACKOFF_SECONDS,
+    DEFAULT_TIMEOUT_SECONDS,
+    RETRYABLE_CODES,
     ChatClient,
     ConfigError,
     EXPECTED_BASE_URL,
@@ -35,10 +40,14 @@ from .retrieve import (
 )
 
 __all__ = [
+    "ALLOWED_CHAT_MODELS",
     "CPU_SUPPORT_STATUSES",
     "CatalogDataError",
     "ChatClient",
     "ConfigError",
+    "DEFAULT_MAX_ATTEMPTS",
+    "DEFAULT_RETRY_BACKOFF_SECONDS",
+    "DEFAULT_TIMEOUT_SECONDS",
     "EXPECTED_BASE_URL",
     "EXPECTED_CHAT_MODEL",
     "EXPECTED_CHAT_URL",
@@ -52,6 +61,7 @@ __all__ = [
     "PROFILE_FIELDS",
     "PROMPT_VERSION",
     "RESERVE_RUB",
+    "RETRYABLE_CODES",
     "SYSTEM_PROMPT",
     "build_context",
     "chat_completions_url",

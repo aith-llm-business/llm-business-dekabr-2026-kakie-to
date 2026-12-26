@@ -131,8 +131,8 @@ def test_bios_update_required_returns_requires_check_with_warning(catalog):
         "gpu_amd_rx_6750_xt",
     )
     assert report["status"] == "requires_check"
-    assert "bios_update_required" in report["pending_issues"]
-    assert "bios_update_required" in report["warnings"]
+    assert "bios_version_unknown" in report["pending_issues"]
+    assert "bios_version_unknown" in report["warnings"]
     by_code = {item["code"]: item for item in report["checks"]}
     assert by_code["cpu_support"]["status"] == CHECK_OK
     assert by_code["bios"]["status"] == CHECK_REQUIRES_CHECK
@@ -146,8 +146,8 @@ def test_bios_update_required_returns_requires_check_with_warning(catalog):
     )
     assert existing_report["status"] == "requires_check"
     assert existing_report["scope"] == "existing_motherboard"
-    assert "bios_update_required" in existing_report["pending_issues"]
-    assert "bios_update_required" in existing_report["warnings"]
+    assert "bios_version_unknown" in existing_report["pending_issues"]
+    assert "bios_version_unknown" in existing_report["warnings"]
 
 
 def test_confirmed_min_bios_version_is_checked_and_reported(catalog):
@@ -595,8 +595,8 @@ def test_retrieve_reuses_existing_motherboard_and_zeroes_its_cost(catalog):
     assert top["motherboard_cost_rub"] == 0
     assert top["total_rub"] == 53000 == 8000 + 45000
     assert top["compatibility"]["status"] == "requires_check"
-    assert "bios_update_required" in top["compatibility"]["pending_issues"]
-    assert "bios_update_required" in result["warnings"]
+    assert "bios_version_unknown" in top["compatibility"]["pending_issues"]
+    assert "bios_version_unknown" in result["warnings"]
 
 
 def test_retrieve_unknown_existing_board_is_insufficient_data(catalog):
@@ -679,7 +679,11 @@ def test_retrieve_contradictions_and_specific_components(catalog):
     assert top["motherboard_source"] == "specific_new"
     assert top["total_rub"] == 18000 + 15500 + 45000
     assert top["compatibility"]["status"] == "requires_check"
-    assert "bios_update_required" in specific_bios["warnings"]
+    assert "bios_version_required" in specific_bios["warnings"]
+    bios_checks = [c for c in top["compatibility"]["checks"] if c["code"] == "bios"]
+    assert len(bios_checks) == 1
+    assert "1807" in bios_checks[0]["message"]
+    assert "не проверялась" in bios_checks[0]["message"]
 
     unknown_cpu = retrieve(
         make_profile(

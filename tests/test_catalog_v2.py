@@ -51,6 +51,7 @@ def test_catalog_v2_counts_fields_and_sockets(catalog):
 
     cpu_by_id = {cpu["id"]: cpu for cpu in cpus}
     statuses = set()
+    confirmed_bios_versions = []
     for board in boards:
         support = board["cpu_support"]
         assert isinstance(support, list) and support
@@ -61,11 +62,19 @@ def test_catalog_v2_counts_fields_and_sockets(catalog):
         for entry in support:
             assert entry["cpu_id"] in cpu_by_id
             assert entry["status"] in CPU_SUPPORT_STATUSES
-            # Все версии BIOS намеренно не подтверждены и явно равны null.
-            assert entry["min_bios_version"] is None
+            if entry["min_bios_version"] is not None:
+                # Подтверждённая версия BIOS допустима только как явно
+                # документированное исключение, а не массово придуманная.
+                confirmed_bios_versions.append((board["id"], entry["cpu_id"], entry["min_bios_version"]))
+            assert entry["min_bios_version"] is None or (
+                isinstance(entry["min_bios_version"], str) and entry["min_bios_version"].strip()
+            )
             assert isinstance(entry["note"], str) and entry["note"].strip()
             statuses.add(entry["status"])
     assert statuses == {"supported", "bios_update_required"}
+    assert confirmed_bios_versions == [
+        ("mb_asus_prime_b650_plus", "cpu_amd_ryzen_5_8600g", "1807")
+    ]
 
     # В каталоге должны быть платы под DDR4 и DDR5 и платы с разными чипсетами.
     assert {board["memory_type"] for board in boards} == {"DDR4", "DDR5"}

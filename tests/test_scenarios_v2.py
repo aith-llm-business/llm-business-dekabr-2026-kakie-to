@@ -224,6 +224,7 @@ def test_expected_profiles_outcomes_and_criteria_are_consistent(scenarios, catal
                 "compatibility_valid": PASS,
                 "catalog_valid": PASS,
                 "response_valid": PASS,
+                "critical_requirements_valid": PASS,
             }
         else:
             assert expected["selected"] is None
@@ -234,6 +235,7 @@ def test_expected_profiles_outcomes_and_criteria_are_consistent(scenarios, catal
                 "compatibility_valid": NOT_APPLICABLE,
                 "catalog_valid": NOT_APPLICABLE,
                 "response_valid": PASS,
+                "critical_requirements_valid": PASS,
             }
 
 
@@ -322,6 +324,7 @@ def test_not_applicable_and_fail_for_non_ok_and_error_results(scenario_map, cata
         "compatibility_valid": NOT_APPLICABLE,
         "catalog_valid": NOT_APPLICABLE,
         "response_valid": PASS,
+        "critical_requirements_valid": PASS,
     }
 
     wrong_outcome = copy.deepcopy(no_match_result)
@@ -348,6 +351,7 @@ def test_not_applicable_and_fail_for_non_ok_and_error_results(scenario_map, cata
         "compatibility_valid": NOT_APPLICABLE,
         "catalog_valid": NOT_APPLICABLE,
         "response_valid": NOT_APPLICABLE,
+        "critical_requirements_valid": FAIL,
     }
 
     # Ошибка рекомендации: профиль и поиск есть, но ответ невалиден.
@@ -397,5 +401,6 @@ def test_validate_scenarios_v2_accepts_repository_dataset(raw_scenarios, catalog
         "expected_profile",
         "expected_outcome",
         "expected_criteria",
+        "hard_requirements",
         "justification",
     } for item in validated)

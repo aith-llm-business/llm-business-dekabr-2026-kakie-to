@@ -139,7 +139,7 @@ def test_full_pipeline_with_injected_client_builds_all_facts_programmatically(ca
     ticks = iter(range(100, 200))
     result = run_pipeline(scenario["text"], client, catalog, tracer=tracer, timer=lambda: float(next(ticks)))
 
-    assert result["schema_version"] == "checkpoint-3.1"
+    assert result["schema_version"] == "checkpoint-3.2"
     assert result["pipeline_status"] == "ok"
     assert result["status"] == "ok"
     assert result["profile"] == scenario["expected_profile"]
@@ -348,7 +348,7 @@ def test_requires_check_and_partial_check_must_be_reflected_in_recommendation(ca
     _client, result = run_with(n9, with_bios, catalog)
     assert result["pipeline_status"] == "ok"
     assert result["selected_variant"]["compatibility"]["status"] == "requires_check"
-    assert "bios_update_required" in result["retrieval"]["warnings"]
+    assert "bios_version_required" in result["retrieval"]["warnings"]
 
 
 def test_transport_profile_catalog_and_argument_errors(catalog, scenarios):

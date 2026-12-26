@@ -25,7 +25,7 @@
 
 ## Как процесс будет работать после внедрения (план MVP)
 
-Ниже описан целевой процесс полного MVP. Выполненный **чекпоинт 2** закрывает сборку контекста для LLM: извлечение профиля из текста и поиск вычислительной части ПК (CPU + встроенная графика либо CPU + дискретная видеокарта) по тестовому каталогу. **Чекпоинт 3.1** («Экономика LLM-пайплайна») расширяет профиль до v2, добавляет материнские платы, детерминированную совместимость и бюджет системного блока, второй LLM-вызов для рекомендации и машинные критерии успеха. Полная сборка всех компонентов, КП, диалог, UI, Langfuse/benchmark/экономика LLM (этап 3.2) остаются на следующих этапах.
+Ниже описан целевой процесс полного MVP. Выполненный **чекпоинт 2** закрывает сборку контекста для LLM: извлечение профиля из текста и поиск вычислительной части ПК (CPU + встроенная графика либо CPU + дискретная видеокарта) по тестовому каталогу. **Чекпоинт 3.1** («Экономика LLM-пайплайна») расширяет профиль до v2, добавляет материнские платы, детерминированную совместимость и бюджет системного блока, второй LLM-вызов для рекомендации и машинные критерии успеха. **Чекпоинт 3.2** пересматривает критерии успеха, уточняет BIOS-данные, добавляет мультимодельный benchmark на 5 моделях, безопасный учёт usage/стоимости, опциональную трассировку Langfuse, локальные JSONL-журналы с manifest и офлайн-статистику. Полная сборка всех компонентов, КП, диалог и UI остаются на следующих этапах.
 
 Тот же случай: игровой ПК до 120 000 ₽ для 1440p, тихий, с запасом под апгрейд памяти.
 
@@ -101,7 +101,7 @@ LLM по-прежнему не определяет совместимость, 
 
 ### Каталог, совместимость и бюджет
 
-- `data/catalog.json` — 56 позиций (18 CPU, 18 GPU, 20 материнских плат); у CPU добавлены `socket`, `family`, `memory_types`; у плат — `socket`, `chipset`, `memory_type`, `form_factor`, `cpu_support` с `status` (`supported` / `bios_update_required` / `unsupported`) и `min_bios_version` (везде `null`, точные версии BIOS не подтверждены).
+- `data/catalog.json` — 56 позиций (18 CPU, 18 GPU, 20 материнских плат); у CPU добавлены `socket`, `family`, `memory_types`; у плат — `socket`, `chipset`, `memory_type`, `form_factor`, `cpu_support` с `status` (`supported` / `bios_update_required` / `unsupported`) и `min_bios_version`. Подтверждённая минимальная версия BIOS указана только для официально подтверждённой пары ASUS PRIME B650-PLUS + Ryzen 5 8600G — `1807` (CPU Support List ASUS); для остальных записей `bios_update_required` версия не подтверждена (`null`), и обновление BIOS не объявляется безусловно обязательным (установленная версия неизвестна). Подробности — в `docs/catalog_source.md` и разделе 3.2 ниже.
 - `src/compatibility/checker.py` — детерминированные проверки: сокет CPU/платы, поддержка конкретного CPU платой по `cpu_support`, BIOS (`bios_update_required` / подтверждённая `min_bios_version` → `requires_check`), DDR4/DDR5 (CPU, плата, имеющаяся память), iGPU в режиме без дискретной карты, противоречия профиля. Статусы: `compatible` / `incompatible` / `requires_check` / `insufficient_data`. Совпадение сокета не означает полную совместимость; отсутствие данных не трактуется ни как подтверждение, ни как опровержение.
 - `src/pricing/budget.py` — новый резерв `RESERVE_RUB = 15000` в `src/pipeline/config.py` применяется только к `budget_scope="system"` (и к системному бюджету при имеющейся плате); для `cpu_gpu` и `cpu_gpu_mb` резерв не добавляется. В полном системном блоке учитываются CPU + GPU + motherboard; имеющаяся плата стоит 0 ₽; для `cpu_gpu` плата не добавляется. Все суммы считаются программно, граница бюджета включительная (`<=`).
 - `src/pipeline/retrieval.py` — поиск v2, ранжирование, до 3 вариантов `v1..v3`, статусы `ok` / `no_match` / `needs_clarification`; для CPU+GPU без платы совместимость частичная (`partial_compatibility_check`, `full_system_checked=false`).
@@ -109,9 +109,9 @@ LLM по-прежнему не определяет совместимость, 
 
 ### Машинные критерии и сценарии
 
-- `src/pipeline/criteria.py` — для каждого сценария считаются `task_solved`, `budget_valid`, `compatibility_valid`, `catalog_valid`, `response_valid` со значениями `pass` / `fail` / `not_applicable`; неприменимые проверки для `no_match`/`needs_clarification` помечаются `not_applicable`; корректные уточнение и отсутствие вариантов считаются успешными. LLM-судья не используется.
-- `data/scenarios_v2.json` — 30 сценариев (20 checkpoint-2 + 10 новых), для каждого заданы профиль, ожидаемый исход и ожидаемые критерии; валидатор — `src/pipeline/scenarios.py`.
-- `src/pipeline/runner.py` собирает безопасную трассировку: шаг, версии и SHA256 промптов, запрошенная/возвращённая модели, `usage`, `duration_ms`, статус; без ключей, заголовков, URL и полного текста промптов. В `run_pipeline` можно передать свой `client`, `tracer` (`add_call`/`add_event`) и `timer` — это точки входа для будущего этапа 3.2 (Langfuse, benchmark, экономика, графики), который в 3.1 не реализован.
+- `src/pipeline/criteria.py` — для каждого сценария считаются `task_solved`, `budget_valid`, `compatibility_valid`, `catalog_valid`, `response_valid`, `critical_requirements_valid` со значениями `pass` / `fail` / `not_applicable` (критерии пересмотрены в checkpoint-3.2, см. ниже); неприменимые проверки для `no_match`/`needs_clarification` помечаются `not_applicable`; корректные уточнение и отсутствие вариантов считаются успешными. LLM-судья не используется.
+- `data/scenarios_v2.json` — 30 сценариев (20 checkpoint-2 + 10 новых), для каждого заданы профиль, ожидаемый исход, независимая разметка жёстких требований `hard_requirements` и ожидаемые критерии; валидатор — `src/pipeline/scenarios.py`.
+- `src/pipeline/runner.py` собирает безопасную трассировку: шаг, версии и SHA256 промптов, запрошенная/возвращённая модели, `usage`, `duration_ms`, статус; без ключей, заголовков, URL и полного текста промптов. В `run_pipeline` можно передать свой `client`, `tracer` (`add_call`/`add_event`) и `timer` — эти точки входа в checkpoint-3.2 используются benchmark-раннером и Langfuse-адаптером.
 
 ### Проверка запуска
 
@@ -124,9 +124,65 @@ python -m src.pipeline --json "Нужен игровой ПК до 120000 руб
 
 `python -m src.pipeline` делает реальные вызовы LLM через `.env` и шлюз Disputa, поэтому в офлайн-проверках не запускается; тесты используют подменённый клиент. `python -m scripts.evaluate --replay` по-прежнему перечитывает `data/llm_responses.json` и даёт 19/20 (95%) без сети.
 
+## Что уже реализовано (чекпоинт 3.2 «Критерии, BIOS, benchmark, Langfuse, экономика LLM»)
+
+Архитектура не переписывалась с нуля: исторический путь checkpoint-2 (`src/catalog/`, `data/scenarios.json`, `data/llm_responses.json`, `scripts/evaluate.py --replay`) и его результат 19/20 (95%) сохранены; `--replay` по-прежнему проходит без сети и ключей.
+
+### Пересмотр критериев успеха (ч. 1)
+
+`src/pipeline/criteria.py` считает шесть критериев: `task_solved`, `budget_valid`, `compatibility_valid`, `catalog_valid`, `response_valid`, `critical_requirements_valid`.
+
+- При нескольких допустимых решениях принимается любой валидный рассчитанный вариант, а не конкретный `variant_id` (v2/v3 вместо v1 не считаются ошибкой).
+- Исходные жёсткие требования проверяются по независимой эталонной разметке сценария `hard_requirements` в `data/scenarios_v2.json` (для старых фикстур — fallback из `expected_profile`): бюджет и область бюджета, обязательный бренд CPU/GPU, конкретная модель CPU или платы, сокет, минимальный VRAM, тип памяти, режим графики, имеющиеся комплектующие (`existing_motherboard`, `existing_memory_type`), необходимость покупки новой платы, ожидаемый тип результата и обязательные предупреждения.
+- Отдельно проверяется корректность извлечения критических требований моделью (`critical_requirements_valid`), соблюдение ограничений найденным решением и успешность бизнес-задачи (`task_solved`).
+- Побайтовое совпадение профиля не требуется; мягкие предпочтения не обязательны. Для корректных `needs_clarification` и `no_match` неприменимые критерии имеют значение `not_applicable`.
+- BIOS-предупреждения сверяются по префиксу `bios_*` (`bios_version_required`, `bios_version_unknown`). Регрессии закреплены в `tests/test_criteria_regressions.py`.
+
+### BIOS и совместимость (ч. 2)
+
+- `data/catalog.json`: для пары **ASUS PRIME B650-PLUS + AMD Ryzen 5 8600G** официальная таблица ASUS указывает минимальную версию BIOS **1807** (<https://www.asus.com/motherboards-components/motherboards/prime/prime-b650-plus/helpdesk_cpu/>): `status="bios_update_required"`, `min_bios_version="1807"`.
+- Для остальных комбинаций `bios_update_required` минимальная версия BIOS не подтверждена: `min_bios_version=null`, версия не выдумывается.
+- `src/compatibility/checker.py` различает `bios_version_required` (подтверждённая минимальная версия: требуется версия не ниже указанной) и `bios_version_unknown` (минимальная версия неизвестна: возможное обновление, установленная версия не проверялась). Обновление BIOS не объявляется безусловно обязательным: если установленная версия уже достаточна, обновление не требуется. Это учебное допущение, а не точное требование производителя.
+- В `docs/catalog_source.md` явно разделены подтверждённые официальные данные, учебные допущения и неизвестные значения. Тесты обновлены (`tests/test_compatibility_budget_v2.py`, `tests/test_criteria_regressions.py`).
+
+### Мультимодельный клиент Disputa (ч. 3)
+
+- `src/catalog/llm_client.py` — allowlist из 5 моделей: `amazon/nova-micro-v1`, `gpt-6-luna`, `deepseek/deepseek-v4.1-flash`, `openai/gpt-oss-20b`, `claude-sonnet-5-5`. Модель вне списка — `ConfigError` до сетевого вызова; жёсткой привязки к `gpt-6-luna` в новом пайплайне и benchmark нет (`EXPECTED_CHAT_MODEL` оставлен только для совместимости исторического `scripts/evaluate.py --replay`).
+- В одном полном запуске пайплайна оба LLM-вызова (извлечение профиля и рекомендация) идут через один клиент и одну выбранную модель; автоматического fallback на другую модель нет.
+- Endpoint `https://disputa.ru/api/llm/v1` и безопасность прежние: HTTPS POST JSON, `Authorization: Bearer`, без редиректов и без логирования ключа/заголовков/URL/промптов.
+- В каждой попытке фиксируются реально переданные `request_params`, `model_requested`, `model_returned`, `provider`, `model_version`; неизвестные провайдер и версия — `null`, не выдумываются.
+- Политика повторов: до 3 HTTP-попыток на один логический вызов (2 повтора), backoff 0.5 с и 1.0 с, timeout 60 с. Повторяются только timeout, ошибка соединения, HTTP 408/429 и 5xx. Не повторяются 401/403/400/404, редиректы (3xx) и невалидный JSON; 401/403 дают `auth_error`.
+
+### Тайминг, usage и стоимость (ч. 4–5)
+
+- Единица эксперимента — полный запуск: `time.perf_counter` от получения текста до результата или терминальной ошибки. В длительность входят извлечение, валидация, поиск, совместимость, бюджет, рекомендация, ожидание API, retries и задержки; аналитика и выгрузка телеметрии не входят. Логический LLM-вызов и HTTP-попытка различаются: каждая HTTP-попытка — отдельная запись `calls.jsonl`.
+- `src/telemetry/usage.py` — безопасный allowlist `usage` (`prompt_tokens`, `completion_tokens`, `total_tokens`, `cached_tokens`, `cache_creation_tokens`, `reasoning_tokens`, `cost`, детализация стоимости `cost_details.*` и релевантные вложенные числовые поля). Произвольные ответы, заголовки, ключи, скрытые рассуждения и персональные данные не сохраняются.
+- Отсутствующее значение не превращается в 0; `reasoning_tokens` и кэшированные токены не суммируются дважды (`total_tokens` запуска = `prompt_tokens + completion_tokens` до квантилей, иначе `total_tokens`).
+- Стоимость различается по источнику: `gateway` (данные шлюза), `tariff` (офлайн-расчёт по `data/tariffs.json`), `unknown` (неизвестна) и `mixed` (часть известна, агрегат неполон). Все расчёты — через `Decimal`; ставки в `data/tariffs.json` не выдумываются (`null` = неизвестно), есть офлайн-пересчёт по конфигурации тарифов.
+- Отсутствие `usage` хотя бы в одной потенциально оплаченной попытке помечает агрегаты запуска/модели как неполные (`usage_complete=false`, `missing_usage_attempts`, `cost.complete=false`, `amount=null`, при этом известная часть сохраняется в `known_amount`).
+
+### Langfuse SDK (ч. 6)
+
+- `requirements.txt` фиксирует официальный Python SDK `langfuse==5.3.0`.
+- Переменные окружения: `LANGFUSE_SECRET_KEY`, `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_BASE_URL`, `LANGFUSE_ENABLED` (`.env.example` содержит только пустые значения/безопасные placeholders). Langfuse опционален: при `LANGFUSE_ENABLED` не `true`, отсутствии ключей, ошибке импорта или недоступности клиента пайплайн, benchmark и локальные журналы работают, трассировка молча пропускается с предупреждением в сводке.
+- `src/telemetry/langfuse_adapter.py`: один полный запуск — один trace `pc_builder_request`; наблюдения `extract_requirements`, `retrieve_components`, `check_compatibility`, `calculate_budget`, `generate_recommendation`, `validate_result`; два LLM-вызова — generations с реальной моделью, usage, длительностью и статусом. Фиктивные измерения фаз не создаются: наблюдения и длительности берутся из реальных хуков пайплайна.
+- Metadata: `experiment_id`, `run_id`, `scenario_id`, `model`, `repetition`, `prompt_version`, `pipeline_version`; теги: `checkpoint-3`, модель, группа сценария.
+- Автоматические scores: `task_solved`, `budget_valid`, `compatibility_valid`, `catalog_valid`, `response_valid`, `critical_requirements_valid`; `pass` → 1, `fail` → 0, для `not_applicable` score не отправляется.
+- Отправляются только обезличенные данные (без секретов, промптов и сырых ответов); стоимость не учитывается дважды. При завершении benchmark выполняется flush.
+
+### Журналы экспериментов, CLI и статистика (ч. 7–9)
+
+- `runs/<experiment_id>/runs.jsonl` — одна запись на полный запуск; `runs/<experiment_id>/calls.jsonl` — одна запись на HTTP-попытку. Записи дозаписываются постепенно (flush + fsync) и не перезаписывают прошлые эксперименты; дубли контролируются по `run_id` и ключу `(run_id, call_index, attempt_index)`.
+- `runs/<experiment_id>/manifest.json` создаётся атомарно: `experiment_id`, `schema_version="checkpoint-3.2"`, конфигурация с fingerprint, SHA-256 каталога, сценариев, тарифов и промптов, список файлов. `--resume` продолжает существующий эксперимент только при совпадении fingerprint и хешей, пропуская уже записанные `run_id`. В журналах нет секретов, заголовков, URL, промптов и необработанных исключений (ошибки — только `step`/`type`/`code`).
+- CLI: `python -m src.benchmark {config-check|dry-run|smoke|full|stats}`. `config-check` проверяет конфигурацию без сети; `dry-run` строит план без сети; `smoke` — `t1`, `n10`, все 5 моделей, 1 повторение (10 запусков, до 20 логических LLM-вызовов без retries; фактические HTTP-попытки могут быть больше при повторах); `full` — 30 сценариев × 5 моделей × 3 повторения = 450 запусков. Доступны `--models`, `--scenarios`, `--repetitions`, `--seed` (по умолчанию 42), `--experiment-id`, `--output-dir` (по умолчанию `runs/`), `--resume`, `--max-http-attempts`, `--max-cost`, `--cost-currency`, `--env-file`, `--json`.
+- Порядок моделей внутри сценария воспроизводимо перемешивается по фиксированному seed; выполнение последовательное; replay и локальный кэш ответов в реальном benchmark не используются.
+- `--max-http-attempts` ограничивает общее число HTTP-попыток (проверка до отправки запроса); `--max-cost` останавливает benchmark по бюджету только при достоверных данных о стоимости в нужной валюте, иначе выводится явное предупреждение, что гарантировать денежный лимит невозможно.
+- Langfuse проверен офлайн двумя способами: unit-тестами с fake-клиентом и интеграционным тестом с настоящим `langfuse==5.3.0` (in-memory экспортер OpenTelemetry-спанов и `httpx.MockTransport` для запросов scores, без выхода в сеть). Отправка в реальный сервер Langfuse не выполнялась.
+- `src/benchmark/stats.py` — офлайн-статистика только по локальным журналам, без сети и API: по каждой модели число запусков, решённых, доля, ошибки по типам, пропуски, p50/p90/p95 длительности и токенов, известная и полная стоимость. Квантили — линейной интерполяцией, как `numpy.quantile(method="linear")`; `total_tokens` запуска считается до квантилей; включаются все запуски с измерением, в том числе ошибочные; показываются `count` и `missing`; неудачные запуски не исключаются из расходов; фиктивные результаты не генерируются. Для команд `smoke`/`full` нужна валидная конфигурация (реальные вызовы выполняет пользователь; агент их не запускает).
+
 ## Локальный запуск (Windows PowerShell, из корня репозитория)
 
-Требования: Python 3.11+ (проверено на 3.12.2), зависимости — `python-dotenv` и `pytest` по `requirements.txt`. Сеть не нужна для тестов и `--replay` после установки зависимостей.
+Требования: Python 3.11+ (проверено на 3.12.2), зависимости — `python-dotenv`, `pytest` и `langfuse==5.3.0` по `requirements.txt`. Сеть не нужна для тестов, `--replay`, `dry-run`, `config-check` и `stats` после установки зависимостей.
 
 ```powershell
 py -3 -m venv .venv
@@ -161,9 +217,41 @@ OPENROUTER_API_KEY=
 OPENROUTER_API_URL=https://disputa.ru/api/llm/v1
 EMBEDDING_MODEL=text-embedding-3-small
 CHAT_MODEL=gpt-6-luna
+LANGFUSE_ENABLED=
+LANGFUSE_SECRET_KEY=
+LANGFUSE_PUBLIC_KEY=
+LANGFUSE_BASE_URL=
 ```
 
-Для сетевых команд нужны `OPENROUTER_API_KEY`, `OPENROUTER_API_URL` и `CHAT_MODEL`; берётся модель из `CHAT_MODEL`. `EMBEDDING_MODEL` оставлен для совместимости с семинаром, не требуется и не вызывается. Конфигурация приложения независима от модели разработчика в OpenCode: `.env` подгружается через `python-dotenv` только при явном `--smoke`/`--live`; для ожидаемого эксперимента эффективные модель и адрес проверяются до сетевого вызова, и при отличии от `gpt-6-luna` / `https://disputa.ru/api/llm/v1` запуск останавливается с понятным сообщением без автопереключения. Запрос идёт на `https://disputa.ru/api/llm/v1/chat/completions` (суффикс добавляется ровно один раз), HTTPS POST JSON с `Authorization: Bearer`, без редиректов и автоматических повторов. Модель запрошенная и возвращённая шлюзом сохраняются отдельно. `.env` исключён из git (`.gitignore`), `.env.example` доступен для коммита.
+Для сетевых команд нужны `OPENROUTER_API_KEY`, `OPENROUTER_API_URL` и `CHAT_MODEL`; для benchmark `CHAT_MODEL` в `config-check` проверяется по allowlist из 5 моделей (`amazon/nova-micro-v1`, `gpt-6-luna`, `deepseek/deepseek-v4.1-flash`, `openai/gpt-oss-20b`, `claude-sonnet-5-5`), а в `smoke`/`full` модель задаётся планом (`--models`, по умолчанию все 5) — один запуск использует одну модель для обоих LLM-вызовов. `EMBEDDING_MODEL` оставлен для совместимости с семинаром, не требуется и не вызывается. Исторический `scripts/evaluate.py --smoke/--live` по-прежнему сверяет `model_requested` сохранённого прогона checkpoint-2 с `gpt-6-luna` (для `--replay` сеть и ключи не нужны). Конфигурация приложения независима от модели разработчика в OpenCode: `.env` подгружается через `python-dotenv` при явном сетевом запуске, а URL должен совпадать с `https://disputa.ru/api/llm/v1`, иначе запуск останавливается с понятным сообщением без автопереключения и fallback. Запрос идёт на `https://disputa.ru/api/llm/v1/chat/completions` (суффикс добавляется ровно один раз), HTTPS POST JSON с `Authorization: Bearer`, без редиректов; повторы — только по описанной выше политике (до 3 HTTP-попыток, 408/429/5xx/timeout/соединение, backoff 0.5/1.0 с). Модель запрошенная и возвращённая шлюзом сохраняются отдельно. Langfuse включается только при `LANGFUSE_ENABLED=true` и полной паре `LANGFUSE_PUBLIC_KEY`/`LANGFUSE_SECRET_KEY`; `LANGFUSE_BASE_URL` необязателен. `.env` исключён из git (`.gitignore`), `.env.example` доступен для коммита.
+
+### Benchmark, Langfuse и статистика (PowerShell, из корня репозитория)
+
+```powershell
+# зависимости (включая langfuse==5.3.0)
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+# офлайн-тесты и исторический replay (без сети и ключей)
+.\.venv\Scripts\python.exe -X utf8 -m pytest -q
+.\.venv\Scripts\python.exe -X utf8 -m scripts.evaluate --replay
+# проверка конфигурации без сети (ключи не печатаются)
+.\.venv\Scripts\python.exe -X utf8 -m src.benchmark config-check
+# план без сети: smoke и полный
+.\.venv\Scripts\python.exe -X utf8 -m src.benchmark dry-run --preset smoke --experiment-id dry-smoke
+.\.venv\Scripts\python.exe -X utf8 -m src.benchmark dry-run --preset full --experiment-id dry-full
+# реальный smoke (t1, n10 × 5 моделей × 1 повторение = 10 запусков): одна модель
+.\.venv\Scripts\python.exe -X utf8 -m src.benchmark smoke --models gpt-6-luna --experiment-id smoke-luna
+# реальный smoke на всех 5 моделях (по умолчанию)
+.\.venv\Scripts\python.exe -X utf8 -m src.benchmark smoke --experiment-id smoke-all
+# полный benchmark: 30 сценариев × 5 моделей × 3 повторения = 450 запусков
+.\.venv\Scripts\python.exe -X utf8 -m src.benchmark full --experiment-id full-2026-12
+# продолжение прерванного эксперимента без дублей
+.\.venv\Scripts\python.exe -X utf8 -m src.benchmark full --experiment-id full-2026-12 --resume
+# офлайн-статистика по локальным журналам (без сети)
+.\.venv\Scripts\python.exe -X utf8 -m src.benchmark stats --experiment-id smoke-all
+.\.venv\Scripts\python.exe -X utf8 -m src.benchmark stats --experiment-dir .\runs\smoke-all --json
+```
+
+Команды `smoke` и `full` делают реальные платные вызовы через шлюз Disputa; в офлайн-проверках они не запускались и выполняются только по явному решению пользователя. `runs/` исключена из git, прошлые эксперименты не перезаписываются. Безопасный лимит попыток — `--max-http-attempts`, денежный ориентир — `--max-cost` (остановка только при достоверной стоимости в валюте `--cost-currency`; иначе выводится предупреждение, что денежный лимит не гарантируется).
 
 ### Режимы замера
 
@@ -178,15 +266,17 @@ python -m scripts.evaluate --replay
 - `--replay` — без ключа и сети перечитывает `data/llm_responses.json`, заново выполняет разбор, валидацию, поиск и оценку, создаёт `docs/results.md`. При неполном наборе отчёт явно помечается как незавершённый и не выдаётся за полный; повторная оценка сохранённого прогона отличается в отчёте от нового вызова модели.
 - `python -m pytest -q` — строго офлайн-тесты (подменённый транспорт HTTP-клиента, ошибки 401/429/таймаут/невалидный JSON, кеширование smoke, возобновление live, replay без сети и ключа, бюджеты, сортировка, отрицания, VRAM, отсутствие iGPU, цены, валидация, метрика и полный путь до отчёта во временной папке). Тестовые моки не записываются как реальные данные.
 
-## Структура репозитория (чекпоинт 3.1)
+## Структура репозитория (чекпоинт 3.2)
 
-- `src/catalog/` — исторический путь checkpoint-2: [`prompt.py`](src/catalog/prompt.py), [`llm_client.py`](src/catalog/llm_client.py), [`extract.py`](src/catalog/extract.py), [`retrieve.py`](src/catalog/retrieve.py), [`__init__.py`](src/catalog/__init__.py)
+- `src/catalog/` — исторический путь checkpoint-2: [`prompt.py`](src/catalog/prompt.py), [`llm_client.py`](src/catalog/llm_client.py) (allowlist из 5 моделей, retries, попытки), [`extract.py`](src/catalog/extract.py), [`retrieve.py`](src/catalog/retrieve.py), [`__init__.py`](src/catalog/__init__.py)
 - `src/pipeline/` — новый пайплайн: `config.py`, `profile.py`, `prompts.py`, `resolver.py`, `retrieval.py`, `recommendation.py`, `offer.py`, `runner.py`, `criteria.py`, `scenarios.py`, `cli.py`, `__main__.py`
 - `src/compatibility/` — детерминированная проверка совместимости (`checker.py`); `src/pricing/` — расчёт бюджета (`budget.py`)
+- `src/benchmark/` — план эксперимента (`plan.py`), конфигурация без сети (`config.py`), JSONL-журналы и manifest (`journal.py`), runner с лимитами и resume (`runner.py`), офлайн-статистика (`stats.py`), CLI (`cli.py`, `__main__.py`)
+- `src/telemetry/` — безопасный usage и Decimal-стоимость (`usage.py`), адаптер Langfuse SDK (`langfuse_adapter.py`)
 - `scripts/evaluate.py` — исторический CLI `--smoke` / `--live` / `--replay` и генерация `docs/results.md`
-- `data/catalog.json` — 56 тестовых позиций; `data/scenarios.json` — 20 исторических сценариев; `data/scenarios_v2.json` — 30 сценариев checkpoint-3.1; `data/llm_responses.json` — сохранённый реальный прогон checkpoint-2; `data/LICENSE-pc-part-dataset.txt`
-- `tests/` — офлайн-автотесты, включая `test_catalog_v2.py`, `test_compatibility_budget_v2.py`, `test_pipeline_v2.py`, `test_scenarios_v2.py`
-- `docs/catalog_source.md`, `docs/analysis.md`, `docs/results.md`
-- `requirements.txt`, `.env.example`, `.gitignore`
+- `data/catalog.json` — 56 тестовых позиций; `data/scenarios.json` — 20 исторических сценариев; `data/scenarios_v2.json` — 30 сценариев с `hard_requirements`; `data/tariffs.json` — незаполненные ставки (`null`) для 5 моделей; `data/llm_responses.json` — сохранённый реальный прогон checkpoint-2; `data/LICENSE-pc-part-dataset.txt`
+- `tests/` — офлайн-автотесты: `test_catalog_v2.py`, `test_compatibility_budget_v2.py`, `test_pipeline_v2.py`, `test_scenarios_v2.py`, `test_criteria_regressions.py`, `test_llm_client.py`, `test_telemetry_usage.py`, `test_langfuse_adapter.py`, `test_benchmark.py` и исторические тесты checkpoint-2
+- `docs/catalog_source.md` (включая подтверждённые/учебные/неизвестные данные BIOS), `docs/analysis.md`, `docs/results.md`
+- `requirements.txt` (`langfuse==5.3.0`), `.env.example`, `.gitignore` (`runs/` исключена)
 
-Будущие модули полного MVP (КП, UI, диалог) и этап 3.2 (Langfuse, benchmark, экономика LLM, графики) в этом этапе не создавались; устаревшие инструкции запуска несуществующего Streamlit-интерфейса удалены.
+Будущие модули полного MVP (КП, UI, диалог) в этом этапе не создавались; реальные прогоны benchmark не выполнялись, поэтому результаты эксперимента checkpoint-3.2 в репозиторий не добавлены. Устаревшие инструкции запуска несуществующего Streamlit-интерфейса удалены.

@@ -21,10 +21,34 @@ SCENARIO_KEYS = (
     "expected_profile",
     "expected_outcome",
     "expected_criteria",
+    "hard_requirements",
     "justification",
 )
 OUTCOME_KEYS = ("status", "reasons", "selected")
 SELECTED_KEYS = ("variant_id", "mode", "cpu_id", "gpu_id", "motherboard_id", "compatibility_status")
+HARD_REQUIREMENT_KEYS = (
+    "scenario",
+    "graphics_mode",
+    "budget_scope",
+    "budget_system_rub",
+    "budget_bundle_rub",
+    "budget_components_rub",
+    "cpu_brand_required",
+    "gpu_brand_required",
+    "min_vram_gb",
+    "socket_required",
+    "cpu_model",
+    "motherboard_model",
+    "existing_motherboard",
+    "existing_memory_type",
+    "need_new_motherboard",
+    "ambiguities",
+    "status",
+    "outcome",
+    "reasons",
+    "mode",
+    "required_warnings",
+)
 
 
 class ScenarioDataError(Exception):
@@ -109,14 +133,57 @@ def validate_scenarios_v2(scenarios: Any, catalog: list[dict[str, Any]]) -> list
             if not reasons:
                 raise ScenarioDataError(f"Сценарий {sid}: для не-ok нужны причины.")
 
+        hard = item["hard_requirements"]
+        if not isinstance(hard, dict) or set(hard.keys()) != set(HARD_REQUIREMENT_KEYS):
+            raise ScenarioDataError(f"Сценарий {sid}: некорректная структура hard_requirements.")
+        if hard["status"] != status or hard["outcome"] != {"ok": "recommendation", "needs_clarification": "clarification", "no_match": "no_match"}[status]:
+            raise ScenarioDataError(f"Сценарий {sid}: hard_requirements не согласованы с expected_outcome.")
+        if sorted(hard["reasons"]) != sorted(reasons):
+            raise ScenarioDataError(f"Сценарий {sid}: причины в hard_requirements не согласованы с expected_outcome.")
+        if not isinstance(hard["ambiguities"], list) or not isinstance(hard["required_warnings"], list):
+            raise ScenarioDataError(f"Сценарий {sid}: ambiguities/required_warnings должны быть массивами.")
+        for field in (
+            "scenario",
+            "graphics_mode",
+            "budget_scope",
+            "budget_system_rub",
+            "budget_bundle_rub",
+            "budget_components_rub",
+            "cpu_brand_required",
+            "gpu_brand_required",
+            "min_vram_gb",
+            "socket_required",
+            "cpu_model",
+            "motherboard_model",
+            "existing_motherboard",
+            "existing_memory_type",
+            "need_new_motherboard",
+        ):
+            if hard[field] != item["expected_profile"].get(field):
+                raise ScenarioDataError(
+                    f"Сценарий {sid}: hard_requirements.{field} не согласованы с expected_profile."
+                )
+        if status == "ok":
+            if hard["mode"] not in ("igpu", "discrete"):
+                raise ScenarioDataError(f"Сценарий {sid}: для ok в hard_requirements нужен mode.")
+        elif hard["mode"] is not None:
+            raise ScenarioDataError(f"Сценарий {sid}: для не-ok mode в hard_requirements должен быть null.")
+
         criteria = item["expected_criteria"]
         if not isinstance(criteria, dict) or set(criteria.keys()) != set(CRITERIA_NAMES):
             raise ScenarioDataError(f"Сценарий {sid}: некорректный набор expected_criteria.")
         for name, value in criteria.items():
             if value not in CRITERIA_VALUES:
                 raise ScenarioDataError(f"Сценарий {sid}: недопустимое значение критерия {name}.")
-        if criteria["task_solved"] != PASS or criteria["response_valid"] != PASS:
-            raise ScenarioDataError(f"Сценарий {sid}: базовый сценарий должен быть успешным (task_solved/response_valid=pass).")
+        if (
+            criteria["task_solved"] != PASS
+            or criteria["response_valid"] != PASS
+            or criteria["critical_requirements_valid"] != PASS
+        ):
+            raise ScenarioDataError(
+                f"Сценарий {sid}: базовый сценарий должен быть успешным "
+                "(task_solved/response_valid/critical_requirements_valid=pass)."
+            )
         if status == "ok":
             if any(criteria[name] != PASS for name in CRITERIA_NAMES):
                 raise ScenarioDataError(f"Сценарий {sid}: для ok все критерии должны быть pass.")

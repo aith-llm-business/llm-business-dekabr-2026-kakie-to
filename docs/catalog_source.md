@@ -71,8 +71,8 @@
 
 Характеристики плат (сокет, чипсет, тип памяти, форм-фактор) взяты с официальных страниц спецификаций производителей. Поддержка процессоров задана по официальным CPU Support List производителей и сериям чипсетов; статусы:
 
-- `supported` — процессор заявлен производителем для платы в актуальной версии BIOS;
-- `bios_update_required` — процессор поддерживается платой, но по CPU Support List требуется обновление BIOS;
+- `supported` — процессор заявлен производителем для платы; установленная версия BIOS не проверялась, а отдельное требование к версии BIOS в известных данных не подтверждено (это не обещание работы на любой версии BIOS);
+- `bios_update_required` — процессор заявлен платой, но по CPU Support List может требоваться обновление BIOS. Если официальная минимальная версия подтверждена, она указана в `min_bios_version` и в примечании; если версия не подтверждена, `min_bios_version = null`, и обновление BIOS не объявляется безусловно обязательным — установленная версия неизвестна, возможно, она уже поддерживает процессор;
 - `unsupported` — процессор не поддерживается (в текущем каталоге таких записей нет; статус предусмотрен схемой и валидацией).
 
 Официальные источники (страницы модели и CPU Support List; региональные зеркала/ревизии плат могут отличаться):
@@ -104,32 +104,38 @@
 
 | id | Плата | Производитель | Цена, ₽ | Сокет | Чипсет | Память | Форм-фактор | Поддержка CPU |
 |---|---|---|---:|---|---|---|---|---|
-| mb_asrock_b450m_hdv_r4 | ASRock B450M-HDV R4.0 | ASRock | 7 500 | AM4 | B450 | DDR4 | Micro-ATX | все AM4 из каталога: `bios_update_required` |
-| mb_msi_b450_tomahawk_max | MSI B450 TOMAHAWK MAX | MSI | 9 500 | AM4 | B450 | DDR4 | ATX | все AM4 из каталога: `bios_update_required` |
+| mb_asrock_b450m_hdv_r4 | ASRock B450M-HDV R4.0 | ASRock | 7 500 | AM4 | B450 | DDR4 | Micro-ATX | все AM4 из каталога: `bios_update_required` (версия не подтверждена) |
+| mb_msi_b450_tomahawk_max | MSI B450 TOMAHAWK MAX | MSI | 9 500 | AM4 | B450 | DDR4 | ATX | все AM4 из каталога: `bios_update_required` (версия не подтверждена) |
 | mb_gigabyte_b550m_ds3h | Gigabyte B550M DS3H | Gigabyte | 11 000 | AM4 | B550 | DDR4 | Micro-ATX | все AM4 из каталога: `supported` |
 | mb_asus_prime_b550m_k | ASUS PRIME B550M-K | ASUS | 12 000 | AM4 | B550 | DDR4 | Micro-ATX | все AM4 из каталога: `supported` |
 | mb_asus_tuf_b550_plus | ASUS TUF GAMING B550-PLUS | ASUS | 16 000 | AM4 | B550 | DDR4 | ATX | все AM4 из каталога: `supported` |
 | mb_msi_mag_x570s_tomahawk_wifi | MSI MAG X570S TOMAHAWK MAX WIFI | MSI | 24 000 | AM4 | X570 | DDR4 | ATX | все AM4 из каталога: `supported` |
-| mb_asrock_b650m_hdv_m2 | ASRock B650M-HDV/M.2 | ASRock | 11 000 | AM5 | B650 | DDR5 | Micro-ATX | Ryzen 7000: `supported`; Ryzen 5 8600G: `bios_update_required` |
-| mb_msi_pro_b650m_p | MSI PRO B650M-P | MSI | 12 000 | AM5 | B650 | DDR5 | Micro-ATX | Ryzen 7000: `supported`; Ryzen 5 8600G: `bios_update_required` |
-| mb_asus_prime_b650_plus | ASUS PRIME B650-PLUS | ASUS | 15 500 | AM5 | B650 | DDR5 | ATX | Ryzen 7000: `supported`; Ryzen 5 8600G: `bios_update_required` |
-| mb_gigabyte_b650_eagle_ax | Gigabyte B650 EAGLE AX | Gigabyte | 16 000 | AM5 | B650 | DDR5 | ATX | Ryzen 7000: `supported`; Ryzen 5 8600G: `bios_update_required` |
-| mb_asus_tuf_b650_plus_wifi | ASUS TUF GAMING B650-PLUS WIFI | ASUS | 18 000 | AM5 | B650 | DDR5 | ATX | Ryzen 7000: `supported`; Ryzen 5 8600G: `bios_update_required` |
-| mb_asus_rog_strix_b650e_f_gaming_wifi | ASUS ROG STRIX B650E-F GAMING WIFI | ASUS | 26 000 | AM5 | B650E | DDR5 | ATX | Ryzen 7000: `supported`; Ryzen 5 8600G: `bios_update_required` |
-| mb_msi_mag_x670e_tomahawk_wifi | MSI MAG X670E TOMAHAWK WIFI | MSI | 34 000 | AM5 | X670E | DDR5 | ATX | Ryzen 7000: `supported`; Ryzen 5 8600G: `bios_update_required` |
-| mb_msi_pro_h610m_e_ddr4 | MSI PRO H610M-E DDR4 | MSI | 7 000 | LGA1700 | H610 | DDR4 | Micro-ATX | 12th gen: `supported`; 13th/14th gen: `bios_update_required` |
-| mb_asrock_b760m_pro_rs_d4 | ASRock B760M Pro RS/D4 | ASRock | 13 500 | LGA1700 | B760 | DDR4 | Micro-ATX | 12th/13th gen: `supported`; 14700K: `bios_update_required` |
-| mb_gigabyte_b760m_ds3h_ddr4 | Gigabyte B760M DS3H DDR4 | Gigabyte | 12 000 | LGA1700 | B760 | DDR4 | Micro-ATX | 12th/13th gen: `supported`; 14700K: `bios_update_required` |
-| mb_asus_tuf_b760_plus_wifi_d4 | ASUS TUF GAMING B760-PLUS WIFI D4 | ASUS | 17 000 | LGA1700 | B760 | DDR4 | ATX | 12th/13th gen: `supported`; 14700K: `bios_update_required` |
-| mb_asus_prime_b760_plus | ASUS PRIME B760-PLUS | ASUS | 16 000 | LGA1700 | B760 | DDR5 | ATX | 12th/13th gen: `supported`; 14700K: `bios_update_required` |
-| mb_msi_pro_z790_p_wifi | MSI PRO Z790-P WIFI | MSI | 22 000 | LGA1700 | Z790 | DDR5 | ATX | 12th/13th gen: `supported`; 14700K: `bios_update_required` |
-| mb_gigabyte_z790_aorus_elite_ax | Gigabyte Z790 AORUS ELITE AX | Gigabyte | 28 000 | LGA1700 | Z790 | DDR5 | ATX | 12th/13th gen: `supported`; 14700K: `bios_update_required` |
+| mb_asrock_b650m_hdv_m2 | ASRock B650M-HDV/M.2 | ASRock | 11 000 | AM5 | B650 | DDR5 | Micro-ATX | Ryzen 7000: `supported`; Ryzen 5 8600G: `bios_update_required` (версия не подтверждена) |
+| mb_msi_pro_b650m_p | MSI PRO B650M-P | MSI | 12 000 | AM5 | B650 | DDR5 | Micro-ATX | Ryzen 7000: `supported`; Ryzen 5 8600G: `bios_update_required` (версия не подтверждена) |
+| mb_asus_prime_b650_plus | ASUS PRIME B650-PLUS | ASUS | 15 500 | AM5 | B650 | DDR5 | ATX | Ryzen 7000: `supported`; Ryzen 5 8600G: `bios_update_required`, подтверждённый минимум BIOS **1807** |
+| mb_gigabyte_b650_eagle_ax | Gigabyte B650 EAGLE AX | Gigabyte | 16 000 | AM5 | B650 | DDR5 | ATX | Ryzen 7000: `supported`; Ryzen 5 8600G: `bios_update_required` (версия не подтверждена) |
+| mb_asus_tuf_b650_plus_wifi | ASUS TUF GAMING B650-PLUS WIFI | ASUS | 18 000 | AM5 | B650 | DDR5 | ATX | Ryzen 7000: `supported`; Ryzen 5 8600G: `bios_update_required` (версия не подтверждена) |
+| mb_asus_rog_strix_b650e_f_gaming_wifi | ASUS ROG STRIX B650E-F GAMING WIFI | ASUS | 26 000 | AM5 | B650E | DDR5 | ATX | Ryzen 7000: `supported`; Ryzen 5 8600G: `bios_update_required` (версия не подтверждена) |
+| mb_msi_mag_x670e_tomahawk_wifi | MSI MAG X670E TOMAHAWK WIFI | MSI | 34 000 | AM5 | X670E | DDR5 | ATX | Ryzen 7000: `supported`; Ryzen 5 8600G: `bios_update_required` (версия не подтверждена) |
+| mb_msi_pro_h610m_e_ddr4 | MSI PRO H610M-E DDR4 | MSI | 7 000 | LGA1700 | H610 | DDR4 | Micro-ATX | 12th gen: `supported`; 13th/14th gen: `bios_update_required` (версия не подтверждена) |
+| mb_asrock_b760m_pro_rs_d4 | ASRock B760M Pro RS/D4 | ASRock | 13 500 | LGA1700 | B760 | DDR4 | Micro-ATX | 12th/13th gen: `supported`; 14700K: `bios_update_required` (версия не подтверждена) |
+| mb_gigabyte_b760m_ds3h_ddr4 | Gigabyte B760M DS3H DDR4 | Gigabyte | 12 000 | LGA1700 | B760 | DDR4 | Micro-ATX | 12th/13th gen: `supported`; 14700K: `bios_update_required` (версия не подтверждена) |
+| mb_asus_tuf_b760_plus_wifi_d4 | ASUS TUF GAMING B760-PLUS WIFI D4 | ASUS | 17 000 | LGA1700 | B760 | DDR4 | ATX | 12th/13th gen: `supported`; 14700K: `bios_update_required` (версия не подтверждена) |
+| mb_asus_prime_b760_plus | ASUS PRIME B760-PLUS | ASUS | 16 000 | LGA1700 | B760 | DDR5 | ATX | 12th/13th gen: `supported`; 14700K: `bios_update_required` (версия не подтверждена) |
+| mb_msi_pro_z790_p_wifi | MSI PRO Z790-P WIFI | MSI | 22 000 | LGA1700 | Z790 | DDR5 | ATX | 12th/13th gen: `supported`; 14700K: `bios_update_required` (версия не подтверждена) |
+| mb_gigabyte_z790_aorus_elite_ax | Gigabyte Z790 AORUS ELITE AX | Gigabyte | 28 000 | LGA1700 | Z790 | DDR5 | ATX | 12th/13th gen: `supported`; 14700K: `bios_update_required` (версия не подтверждена) |
 
-Не подтверждённые по официальным CPU Support List данные явно зафиксированы в каталоге и документации:
+### BIOS: подтверждённые данные, учебные допущения и неизвестные значения
 
-- Точные минимальные версии BIOS для всех записей не подтверждены: `min_bios_version` везде равен `null`. Для статуса `bios_update_required` в `note` указано, что поддержка заявлена при обновлении BIOS, а минимальная версия не подтверждена; программная проверка в этом случае выдаёт `requires_check` и предупреждение `bios_update_required`, а не обещание совместимости.
-- Для статуса `supported` в `note` указано, что поддержка соответствует сокету и серии чипсета, а конкретная версия BIOS не проверялась.
-- Наличие видеовыходов у материнских плат, длина/высота комплектующих, слоты M.2/SATA, разъёмы питания и другие характеристики, не используемые правилами checkpoint-3.1, в каталог не добавлялись.
+Данные о BIOS в каталоге разделены на три категории:
+
+- **Подтверждено официальным CPU Support List:** для пары **ASUS PRIME B650-PLUS + AMD Ryzen 5 8600G** официальная страница ASUS указывает минимальную версию BIOS **1807** — <https://www.asus.com/motherboards-components/motherboards/prime/prime-b650-plus/helpdesk_cpu/>. В каталоге у `mb_asus_prime_b650_plus` для `cpu_amd_ryzen_5_8600g` задано `status="bios_update_required"`, `min_bios_version="1807"`. Программная проверка для этой пары выдаёт `requires_check` и предупреждение `bios_version_required` с версией 1807; это означает «нужна версия не ниже 1807», а не безусловное «обновление обязательно»: установленная версия BIOS неизвестна и не проверялась. Если она уже 1807 или новее, обновление не требуется.
+- **Учебное допущение без подтверждённой версии:** для остальных записей `bios_update_required` (включая B450-платы, остальные AM5-платы с Ryzen 5 8600G, H610 с 13th/14th gen, B760/Z790 с 14700K) минимальная версия BIOS не подтверждена: `min_bios_version = null`, в `note` указано, что поддержка заявлена при обновлении BIOS и установленная версия не проверялась. Проверка выдаёт `requires_check` и предупреждение `bios_version_unknown`; формулировка «обновление BIOS обязательно» без оговорки об установленной версии не используется. Эти статусы — консервативное учебное допущение для демонстрации, а не точные требования производителя.
+- **Неизвестно / не проверялось:** для статуса `supported` в `note` указано, что поддержка заявлена производителем и соответствует сокету и серии чипсета, а конкретная установленная версия BIOS не проверялась. Наличие видеовыходов у материнских плат, длина/высота комплектующих, слоты M.2/SATA, разъёмы питания и другие характеристики, не используемые правилами, в каталог не добавлялись.
+
+Дополнительно:
+
+- Версии BIOS для комбинаций, не указанных выше, не придумывались: если официальная минимальная версия не подтверждена, в каталоге остаётся `null`, а не предполагаемое число.
 - Учебные цены плат (7 000–34 000 ₽) — демонстрационные, не рыночные; они не взяты из CPU Support List и не являются реальными ценами магазина.
 
 ## Полный список соответствия источнику

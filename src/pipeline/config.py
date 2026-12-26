@@ -9,6 +9,7 @@ RESERVE_RUB = 25000 в src/catalog/retrieve.py.
 # Применяется только к бюджету на полный системный блок в новом пайплайне.
 RESERVE_RUB = 15000
 
+PIPELINE_VERSION = "checkpoint-3.2"
 PROFILE_VERSION = "v2"
 MAX_RESULTS = 3
 MAX_BUDGET_RUB = 100_000_000
