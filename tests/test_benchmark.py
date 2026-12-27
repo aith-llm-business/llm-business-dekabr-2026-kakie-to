@@ -1121,20 +1121,21 @@ def test_compute_statistics_includes_failed_runs_and_handles_missing():
     assert m1["duration_ms"]["p95"] == pytest.approx(290.0)
     # total_tokens считается как prompt+completion до квантилей; total_tokens
     # из ответа не подменяет сумму, а при отсутствии completion берётся total.
-    assert m1["total_tokens"]["count"] == 3
-    assert m1["total_tokens"]["missing"] == 1
-    assert m1["total_tokens"]["p50"] == 15.0
-    assert m1["total_tokens"]["p90"] == pytest.approx(27.0)
-    assert m1["total_tokens"]["p95"] == pytest.approx(28.5)
-    assert m1["prompt_tokens"]["count"] == 3
-    assert m1["prompt_tokens"]["missing"] == 1
-    assert m1["prompt_tokens"]["p50"] == 10.0
-    assert m1["prompt_tokens"]["p90"] == pytest.approx(18.0)
-    assert m1["completion_tokens"]["count"] == 2
-    assert m1["completion_tokens"]["missing"] == 2
-    assert m1["completion_tokens"]["p50"] == 7.5
-    assert m1["completion_tokens"]["p90"] == pytest.approx(9.5)
-    assert m1["completion_tokens"]["p95"] == pytest.approx(9.75)
+    # Неполные измерения (usage_complete=False) не попадают в квантили как полные.
+    assert m1["total_tokens"]["count"] == 2
+    assert m1["total_tokens"]["missing"] == 2
+    assert m1["total_tokens"]["p50"] == 11.0
+    assert m1["total_tokens"]["p90"] == pytest.approx(14.2)
+    assert m1["total_tokens"]["p95"] == pytest.approx(14.6)
+    assert m1["prompt_tokens"]["count"] == 2
+    assert m1["prompt_tokens"]["missing"] == 2
+    assert m1["prompt_tokens"]["p50"] == 7.5
+    assert m1["prompt_tokens"]["p90"] == pytest.approx(9.5)
+    assert m1["completion_tokens"]["count"] == 1
+    assert m1["completion_tokens"]["missing"] == 3
+    assert m1["completion_tokens"]["p50"] == 5.0
+    assert m1["completion_tokens"]["p90"] == 5.0
+    assert m1["completion_tokens"]["p95"] == 5.0
     assert m1["usage_complete_runs"] == 2
     assert m1["usage_incomplete_runs"] == 2
     # Неудачные и неполные запуски не исключаются из расходов.

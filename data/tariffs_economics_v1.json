@@ -1,0 +1,53 @@
+{
+  "version": "economics-v1",
+  "effective_date": "2026-12-27",
+  "currency": "USD",
+  "unit_tokens": 1000000,
+  "_note": "Версионированная конфигурация тарифов для экономического пересчёта full-v1. Исходный data/tariffs.json эксперимента не изменяется, чтобы сохранять SHA-256 из manifest.json. Для моделей с фактической стоимостью шлюза публичные ставки не подставляются; null означает неизвестное/неиспользуемое значение. Расчётная стоимость по публичным тарифам не является подтверждённым списанием Disputa.",
+  "gateway_pricing_source": "https://disputa.ru/",
+  "models": {
+    "amazon/nova-micro-v1": {
+      "billing_mode": "gateway_actual",
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cached_tokens": null,
+      "pricing_source": "https://aws.amazon.com/bedrock/pricing/",
+      "note": "Используется фактическая стоимость каждой HTTP-попытки из usage/cost журнала calls.jsonl; маршрутизация через Amazon Bedrock."
+    },
+    "gpt-6-luna": {
+      "billing_mode": "openai_standard_short_context_30m_cache",
+      "prompt_tokens": "0.10",
+      "completion_tokens": "0.50",
+      "cached_tokens": "0.01",
+      "cache_creation_tokens_30m": "0.125",
+      "cache_creation_tokens_12h": "0.25",
+      "cache_ttl_assumption": "30m",
+      "pricing_source": "https://developers.openai.com/api/docs/pricing",
+      "note": "OpenAI Standard для короткого контекста, USD за 1 млн токенов. Основной сценарий — cache creation 30m TTL; TTL шлюза не подтверждён, поэтому это явное допущение."
+    },
+    "deepseek/deepseek-v4.1-flash": {
+      "billing_mode": "gateway_actual",
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cached_tokens": null,
+      "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing",
+      "note": "Используется фактическая стоимость каждой HTTP-попытки из usage/cost журнала calls.jsonl; ставки зависят от фактического провайдера маршрутизации."
+    },
+    "openai/gpt-oss-20b": {
+      "billing_mode": "gateway_actual",
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cached_tokens": null,
+      "pricing_source": "https://openrouter.ai/openai/gpt-oss-20b",
+      "note": "Используется фактическая стоимость каждой HTTP-попытки из usage/cost журнала calls.jsonl; маршрутизация через Groq, PrimeIntellect и Amazon Bedrock."
+    },
+    "claude-sonnet-5-5": {
+      "billing_mode": "anthropic_base_no_cache_discount",
+      "prompt_tokens": "2",
+      "completion_tokens": "10",
+      "cached_tokens": null,
+      "pricing_source": "https://platform.claude.com/docs/en/models/sonnet-5-5/overview",
+      "note": "Базовый тариф 2 USD / 1 млн входных и 10 USD / 1 млн выходных токенов. Отдельная детализация кэша в журнале отсутствует, поэтому используется тариф без скидок; это допущение, а не подтверждённое списание Disputa."
+    }
+  }
+}

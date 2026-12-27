@@ -25,7 +25,7 @@
 
 ## Как процесс будет работать после внедрения (план MVP)
 
-Ниже описан целевой процесс полного MVP. Выполненный **чекпоинт 2** закрывает сборку контекста для LLM: извлечение профиля из текста и поиск вычислительной части ПК (CPU + встроенная графика либо CPU + дискретная видеокарта) по тестовому каталогу. **Чекпоинт 3.1** («Экономика LLM-пайплайна») расширяет профиль до v2, добавляет материнские платы, детерминированную совместимость и бюджет системного блока, второй LLM-вызов для рекомендации и машинные критерии успеха. **Чекпоинт 3.2** пересматривает критерии успеха, уточняет BIOS-данные, добавляет мультимодельный benchmark на 5 моделях, безопасный учёт usage/стоимости, опциональную трассировку Langfuse, локальные JSONL-журналы с manifest и офлайн-статистику. Полная сборка всех компонентов, КП, диалог и UI остаются на следующих этапах.
+Ниже описан целевой процесс полного MVP. Выполненный **чекпоинт 2** закрывает сборку контекста для LLM: извлечение профиля из текста и поиск вычислительной части ПК (CPU + встроенная графика либо CPU + дискретная видеокарта) по тестовому каталогу. **Чекпоинт 3.1** («Экономика LLM-пайплайна») расширяет профиль до v2, добавляет материнские платы, детерминированную совместимость и бюджет системного блока, второй LLM-вызов для рекомендации и машинные критерии успеха. **Чекпоинт 3.2** пересматривает критерии успеха, уточняет BIOS-данные, добавляет мультимодельный benchmark на 5 моделях, безопасный учёт usage/стоимости, опциональную трассировку Langfuse, локальные JSONL-журналы с manifest и офлайн-статистику. **Чекпоинт 3.3** сохраняет обезличенные журналы завершённого прогона `full-v1` в репозитории, офлайн пересчитывает стоимость моделей, сравнивает API и собственный сервер с открытой GPT-OSS-20B, строит графики и итоговый отчёт `docs/economics.md`. Полная сборка всех компонентов, КП, диалог и UI остаются на следующих этапах.
 
 Тот же случай: игровой ПК до 120 000 ₽ для 1440p, тихий, с запасом под апгрейд памяти.
 
@@ -193,9 +193,21 @@ python -m src.pipeline --json "Нужен игровой ПК до 120000 руб
 - Langfuse проверен офлайн двумя способами: unit-тестами с fake-клиентом и интеграционным тестом с настоящим `langfuse==5.3.0` (in-memory экспортер OpenTelemetry-спанов и `httpx.MockTransport` для запросов scores, без выхода в сеть). Отправка в реальный сервер Langfuse не выполнялась.
 - `src/benchmark/stats.py` — офлайн-статистика только по локальным журналам, без сети и API: по каждой модели число запусков, решённых, доля, ошибки по типам, пропуски, p50/p90/p95 длительности и токенов, известная и полная стоимость. Квантили — линейной интерполяцией, как `numpy.quantile(method="linear")`; `total_tokens` запуска считается до квантилей; включаются все запуски с измерением, в том числе ошибочные; показываются `count` и `missing`; неудачные запуски не исключаются из расходов; фиктивные результаты не генерируются. Для команд `smoke`/`full` нужна валидная конфигурация (реальные вызовы выполняет пользователь; агент их не запускает).
 
+## Что уже реализовано (чекпоинт 3.3 «Экономика API и собственного сервера»)
+
+Завершённый прогон `full-v1` (30 сценариев × 5 моделей × 3 повторения = 450 запусков, 894 логических вызова, 895 HTTP-попыток) сохранён в `docs/experiments/full-v1/{runs.jsonl,calls.jsonl,manifest.json}` без изменений и без секретов, персональных данных, URL и абсолютных путей. Исходные `runs/full-v1/` и `data/tariffs.json` не изменялись; хеши manifest сходятся.
+
+- `src/economics/` — офлайн-расчёт без сети, ключей, `.env` и Langfuse, все суммы в USD через `Decimal`: `integrity.py` (проверка структуры, уникальности, токенов, хешей manifest и обезличивания), `costs.py` (стоимость каждой попытки, запуска и модели; приоритет `usage.cost` шлюза → публичный тариф → явный `unknown`; `usage.cost` и `upstream_inference_cost` не складываются, `reasoning_tokens` не добавляются к `completion_tokens`, кэш не учитывается дважды), `server.py` (вычислительное время, мощность, постоянные/переменные расходы, пересечения), `charts.py` (два графика matplotlib: полный масштаб и детализация для дешёвых моделей; PNG и SVG), `report.py` (генерация `docs/economics.md`).
+- `data/tariffs_economics_v1.json` — версионированные тарифы даты 27.12.2026: Nova/DeepSeek/GPT-OSS-20B используют фактическую стоимость попыток шлюза, GPT-6 Luna — OpenAI Standard short context (input 0.10, output 0.50, cached 0.01, cache creation 30m 0.125 / 12h 0.25 USD за 1 млн; основной сценарий 30m TTL как допущение), Claude Sonnet 5.5 — базовый тариф Anthropic 2/10 USD за 1 млн без скидок кэша как допущение. Расчёт по Luna/Sonnet — оценка, а не подтверждённое списание Disputa.
+- `data/economics_config_v1.json` — все параметры бизнеса (100 магазинов × 3 клиента × 30 дней × 3 итерации = 27 000 задач/мес; API fixed=0, локальный JSON-поиск=0, внешние инструменты=0, мониторинг=0) и собственного сервера (та же `openai/gpt-oss-20b`, Apache 2.0, MXFP4, 16 ГБ; RTX 4090 24 ГБ, i9-14900KS, 64 ГБ DDR5, 2 ТБ NVMe, 3000 USD / 36 мес; консервативные 4000 input и 120 output ток/с, 0.2 с overhead, 12 ч/сутки, 30 дней, availability 0.9, peak factor 2; hosting 30, maintenance 40 USD/мес, электроэнергия 0.10 USD/кВт·ч, простой 0.1 кВт, доп. нагрузка 0.45 кВт).
+- `scripts/economics.py` — офлайн-команда `python -m scripts.economics`: печатает сводку, обновляет CSV со стоимостью каждого вызова и запуска (`run_id` сохранён), `economics_summary_v1.json`, `docs/figures/economics_*.{png,svg}` и `docs/economics.md`. Регулярная эксплуатация, hosting/maintenance и электричество не удваиваются; при 0 решённых задач стоимость решения не определена; при неполной стоимости — явный `unknown`.
+- `docs/economics.md` — итоговый отчёт: методика, целостность журналов, квантили, ошибки и их типы, разбор 20 ошибок `recommendation_validation` у Sonnet (сырых ответов нет, причины не выдумываются), неоднозначность `n8`, сравнение расчётной суммы 2.271810869 USD с фактическими расходами Disputa 2.32 USD и возможные причины разницы, экономика API, сервер, пересечения (Sonnet ≈ 5 110 задач/мес достижимо; остальные — теоретические за пределом мощности 46 554 задач/мес), графики, ограничения, источники и команды воспроизведения.
+- `src/benchmark/stats.py` — уточнено: запуски с `usage_complete=false` не попадают в квантили токенов как полные измерения (отражаются в `missing`).
+- `tests/test_economics.py` — тесты формул кэша и отрицательного `ordinary_input`, приоритета стоимости шлюза, `non_billable`/неизвестной стоимости, нулевого числа решённых, квантилей с частичными измерениями, предельной мощности, пересечений, целостности и офлайн-запуска.
+
 ## Локальный запуск (Windows PowerShell, из корня репозитория)
 
-Требования: Python 3.11+ (проверено на 3.12.2), зависимости — `python-dotenv`, `pytest` и `langfuse==5.3.0` по `requirements.txt`. Сеть не нужна для тестов, `--replay`, `dry-run`, `config-check` и `stats` после установки зависимостей.
+Требования: Python 3.11+ (проверено на 3.12.2), зависимости — `python-dotenv`, `pytest`, `langfuse==5.3.0` и `matplotlib==3.11.2` по `requirements.txt`. Сеть не нужна для тестов, `--replay`, `dry-run`, `config-check`, `stats` и `python -m scripts.economics` после установки зависимостей.
 
 ```powershell
 py -3 -m venv .venv
@@ -262,6 +274,8 @@ LANGFUSE_BASE_URL=
 # офлайн-статистика по локальным журналам (без сети)
 .\.venv\Scripts\python.exe -X utf8 -m src.benchmark stats --experiment-id smoke-all
 .\.venv\Scripts\python.exe -X utf8 -m src.benchmark stats --experiment-dir .\runs\smoke-all --json
+# офлайн-экономика full-v1: таблицы, графики и docs/economics.md (без сети, ключей и .env)
+.\.venv\Scripts\python.exe -X utf8 -m scripts.economics
 ```
 
 Команды `smoke` и `full` делают реальные платные вызовы через шлюз Disputa; в офлайн-проверках они не запускались и выполняются только по явному решению пользователя. `runs/` исключена из git, прошлые эксперименты не перезаписываются. Безопасный лимит попыток — `--max-http-attempts`, денежный ориентир — `--max-cost` (остановка только при достоверной стоимости в валюте `--cost-currency`; иначе выводится предупреждение, что денежный лимит не гарантируется).
@@ -279,17 +293,19 @@ python -m scripts.evaluate --replay
 - `--replay` — без ключа и сети перечитывает `data/llm_responses.json`, заново выполняет разбор, валидацию, поиск и оценку, создаёт `docs/results.md`. При неполном наборе отчёт явно помечается как незавершённый и не выдаётся за полный; повторная оценка сохранённого прогона отличается в отчёте от нового вызова модели.
 - `python -m pytest -q` — строго офлайн-тесты (подменённый транспорт HTTP-клиента, ошибки 401/429/таймаут/невалидный JSON, кеширование smoke, возобновление live, replay без сети и ключа, бюджеты, сортировка, отрицания, VRAM, отсутствие iGPU, цены, валидация, метрика и полный путь до отчёта во временной папке). Тестовые моки не записываются как реальные данные.
 
-## Структура репозитория (чекпоинт 3.2)
+## Структура репозитория (чекпоинт 3.3)
 
 - `src/catalog/` — исторический путь checkpoint-2: [`prompt.py`](src/catalog/prompt.py), [`llm_client.py`](src/catalog/llm_client.py) (allowlist из 5 моделей, retries, попытки), [`extract.py`](src/catalog/extract.py), [`retrieve.py`](src/catalog/retrieve.py), [`__init__.py`](src/catalog/__init__.py)
 - `src/pipeline/` — новый пайплайн: `config.py`, `profile.py`, `prompts.py`, `resolver.py`, `retrieval.py`, `recommendation.py`, `offer.py`, `runner.py`, `criteria.py`, `scenarios.py`, `cli.py`, `__main__.py`
 - `src/compatibility/` — детерминированная проверка совместимости (`checker.py`); `src/pricing/` — расчёт бюджета (`budget.py`)
 - `src/benchmark/` — план эксперимента (`plan.py`), конфигурация без сети (`config.py`), JSONL-журналы и manifest (`journal.py`), runner с лимитами и resume (`runner.py`), офлайн-статистика (`stats.py`), CLI (`cli.py`, `__main__.py`)
 - `src/telemetry/` — безопасный usage и Decimal-стоимость (`usage.py`), адаптер Langfuse SDK (`langfuse_adapter.py`)
-- `scripts/evaluate.py` — исторический CLI `--smoke` / `--live` / `--replay` и генерация `docs/results.md`
-- `data/catalog.json` — 56 тестовых позиций; `data/scenarios.json` — 20 исторических сценариев; `data/scenarios_v2.json` — 30 сценариев с `hard_requirements`; `data/tariffs.json` — незаполненные ставки (`null`) для 5 моделей; `data/llm_responses.json` — сохранённый реальный прогон checkpoint-2; `data/LICENSE-pc-part-dataset.txt`
-- `tests/` — офлайн-автотесты: `test_catalog_v2.py`, `test_compatibility_budget_v2.py`, `test_pipeline_v2.py`, `test_scenarios_v2.py`, `test_criteria_regressions.py`, `test_llm_client.py`, `test_telemetry_usage.py`, `test_langfuse_adapter.py`, `test_benchmark.py` и исторические тесты checkpoint-2
+- `src/economics/` — проверка целостности (`integrity.py`), тарификация с кэшем (`costs.py`), серверная экономика и пересечения (`server.py`), графики (`charts.py`), отчёт (`report.py`), загрузка конфигураций (`config.py`)
+- `scripts/evaluate.py` — исторический CLI `--smoke` / `--live` / `--replay` и генерация `docs/results.md`; `scripts/economics.py` — офлайн-пересчёт экономики `full-v1`
+- `data/catalog.json` — 56 тестовых позиций; `data/scenarios.json` — 20 исторических сценариев; `data/scenarios_v2.json` — 30 сценариев с `hard_requirements`; `data/tariffs.json` — незаполненные ставки (`null`) для 5 моделей (хеш сохранён в manifest); `data/tariffs_economics_v1.json` и `data/economics_config_v1.json` — версионированные тарифы и параметры экономики; `data/llm_responses.json` — сохранённый реальный прогон checkpoint-2; `data/LICENSE-pc-part-dataset.txt`
+- `docs/experiments/full-v1/` — обезличенные журналы `full-v1`, производные CSV стоимости и `economics_summary_v1.json`; `docs/economics.md` — итоговый экономический отчёт; `docs/figures/` — графики PNG/SVG
+- `tests/` — офлайн-автотесты: `test_catalog_v2.py`, `test_compatibility_budget_v2.py`, `test_pipeline_v2.py`, `test_scenarios_v2.py`, `test_criteria_regressions.py`, `test_llm_client.py`, `test_telemetry_usage.py`, `test_langfuse_adapter.py`, `test_benchmark.py`, `test_economics.py` и исторические тесты checkpoint-2
 - `docs/catalog_source.md` (включая подтверждённые/учебные/неизвестные данные BIOS), `docs/analysis.md`, `docs/results.md`
-- `requirements.txt` (`langfuse==5.3.0`), `.env.example`, `.gitignore` (`runs/` исключена)
+- `requirements.txt` (`langfuse==5.3.0`, `matplotlib==3.11.2`), `.env.example`, `.gitignore` (`runs/` исключена)
 
-Будущие модули полного MVP (КП, UI, диалог) в этом этапе не создавались; реальные прогоны benchmark не выполнялись, поэтому результаты эксперимента checkpoint-3.2 в репозиторий не добавлены. Устаревшие инструкции запуска несуществующего Streamlit-интерфейса удалены.
+Будущие модули полного MVP (КП, UI, диалог) в этом этапе не создавались. Реальные платные вызовы benchmark и Langfuse агентом не выполнялись; сохранённый прогон `full-v1` и результаты этапа 3.3 перенесены из журналов пользователя без повторного эксперимента. Устаревшие инструкции запуска несуществующего Streamlit-интерфейса удалены.

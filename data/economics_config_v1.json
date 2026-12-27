@@ -1,0 +1,84 @@
+{
+  "version": "economics-v1",
+  "date": "2026-12-27",
+  "experiment": {
+    "experiment_id": "full-v1",
+    "directory": "docs/experiments/full-v1",
+    "expected": {
+      "runs": 450,
+      "models": 5,
+      "runs_per_model": 90,
+      "scenarios": 30,
+      "repetitions": 3,
+      "logical_calls": 894,
+      "http_attempts": 895
+    }
+  },
+  "tariffs_file": "data/tariffs_economics_v1.json",
+  "pricing": {
+    "currency": "USD",
+    "cache_ttl_assumption": "30m",
+    "non_billable_attempt_assumption": "Попытка без ответа с potentially_billable=false (connection_error) считается не создавшей дополнительных расходов; это базовое допущение и источник неопределённости.",
+    "actual_disputa_expense_usd": "2.32",
+    "actual_disputa_scope_note": "Сумма $2,32 по данным Disputa относится ко всему эксперименту full-v1; это не подтверждение расчётной стоимости по публичным тарифам."
+  },
+  "business": {
+    "stores": 100,
+    "clients_per_store_per_day": 3,
+    "days_per_month": 30,
+    "iterations_per_client": 3,
+    "successful_tasks_per_month": 27000,
+    "api_fixed_monthly_usd": "0",
+    "local_search_monthly_usd": "0",
+    "external_tools_monthly_usd": "0",
+    "monitoring_monthly_usd": "0",
+    "note": "Условная федеральная сеть магазинов электроники. Цифры — экспертные допущения для пилота, а не статистика реальной компании. 100 магазинов × 3 клиента × 30 дней × 3 итерации = 27 000 успешно решённых задач в месяц; 3 итерации согласуются с диапазоном 2–4 итерации одной сборки из checkpoint-1."
+  },
+  "server": {
+    "model": "openai/gpt-oss-20b",
+    "weights_url": "https://huggingface.co/openai/gpt-oss-20b",
+    "license": "Apache-2.0",
+    "quantization": "MXFP4",
+    "manufacturer_memory_gb": 16,
+    "hardware": {
+      "gpu": "NVIDIA GeForce RTX 4090 24 ГБ",
+      "cpu": "Intel Core i9-14900KS",
+      "ram": "64 ГБ DDR5",
+      "storage": "2 ТБ NVMe"
+    },
+    "purchase_price_usd": "3000",
+    "purchase_price_reference_usd": "2999.99",
+    "purchase_reference_url": "https://www.newegg.com/p/pl?N=100897449+4016+601409838",
+    "lifetime_months": 36,
+    "performance": {
+      "source_url": "https://ondeviceworks.com/gpt-oss-20b-benchmarks-mac-pc.html",
+      "published": {
+        "input_tokens_per_sec": "8022.33",
+        "output_tokens_per_sec": "221.95",
+        "note": "Опубликованные показатели llama.cpp MXFP4 на RTX 4090."
+      },
+      "conservative": {
+        "input_tokens_per_sec": "4000",
+        "output_tokens_per_sec": "120",
+        "overhead_seconds_per_call": "0.2",
+        "context_tokens": 8192,
+        "hours_per_day": 12,
+        "days_per_month": 30,
+        "availability": "0.9",
+        "peak_factor": "2",
+        "processing_mode": "sequential"
+      }
+    },
+    "costs": {
+      "hosting_monthly_usd": "30",
+      "maintenance_monthly_usd": "40",
+      "electricity_usd_per_kwh": "0.10",
+      "idle_power_kw": "0.1",
+      "incremental_power_kw": "0.45",
+      "hours_per_day": 24,
+      "days_per_month": 30,
+      "external_services_monthly_usd": "0"
+    },
+    "success_rate_assumption": "Успешность локальной модели принимается равной наблюдаемой API-успешности GPT-OSS-20B как допущение."
+  }
+}

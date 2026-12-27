@@ -46,6 +46,23 @@ def _is_nonneg_int(value: Any) -> bool:
     return isinstance(value, int) and not isinstance(value, bool) and value >= 0
 
 
+def _complete_run_tokens(
+    run: Mapping[str, Any], tokens: Mapping[str, Any]
+) -> tuple[int | None, int | None, int | None]:
+    """Возвращает токены запуска для квантилей только при полноте измерения.
+
+    Если ``usage_complete`` явно False, суммы по известным попыткам являются
+    частичными и не должны попадать в квантили как полноценное измерение.
+    """
+    if run.get("usage_complete") is False:
+        return None, None, None
+    prompt = tokens.get("prompt_tokens")
+    completion = tokens.get("completion_tokens")
+    prompt_value = prompt if _is_nonneg_int(prompt) else None
+    completion_value = completion if _is_nonneg_int(completion) else None
+    return prompt_value, completion_value, _run_total_tokens(tokens)
+
+
 def _metric_summary(values: list[float], runs: int) -> dict[str, Any]:
     summary: dict[str, Any] = {
         "count": len(values),
@@ -130,13 +147,11 @@ def compute_statistics(
                 durations.append(float(duration))
             tokens = run.get("tokens")
             if isinstance(tokens, Mapping):
-                prompt = tokens.get("prompt_tokens")
-                completion = tokens.get("completion_tokens")
-                if _is_nonneg_int(prompt):
+                prompt, completion, total = _complete_run_tokens(run, tokens)
+                if prompt is not None:
                     prompt_tokens.append(float(prompt))
-                if _is_nonneg_int(completion):
+                if completion is not None:
                     completion_tokens.append(float(completion))
-                total = _run_total_tokens(tokens)
                 if total is not None:
                     total_tokens.append(float(total))
             if isinstance(run.get("usage_complete"), bool):

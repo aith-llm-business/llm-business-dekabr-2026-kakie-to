@@ -307,6 +307,8 @@ def test_replay_cli_subprocess_offline_in_temp_root(tmp_path):
     env = os.environ.copy()
     for key in ("OPENROUTER_API_KEY", "OPENROUTER_API_URL", "CHAT_MODEL", "EMBEDDING_MODEL"):
         env.pop(key, None)
+    env.pop("PYTHONIOENCODING", None)
+    env["PYTHONIOENCODING"] = "utf-8"
     env["PYTHONPATH"] = str(ROOT)
     result = subprocess.run(
         [sys.executable, "-m", "scripts.evaluate", "--replay"],
@@ -314,6 +316,7 @@ def test_replay_cli_subprocess_offline_in_temp_root(tmp_path):
         env=env,
         capture_output=True,
         text=True,
+        encoding="utf-8",
         timeout=60,
     )
     assert result.returncode == 0, result.stderr

@@ -1,0 +1,575 @@
+{
+  "api_economics": {
+    "fixed_monthly_usd": "0",
+    "models": {
+      "amazon/nova-micro-v1": {
+        "cost_per_solved_usd": "0.0003583682407407407407407407407",
+        "full_cost_per_solved_usd": "0.0003583682407407407407407407407",
+        "monthly_fixed_usd": "0",
+        "monthly_total_usd": "9.675942499999999999999999999",
+        "monthly_variable_usd": "9.675942499999999999999999999",
+        "reason": null
+      },
+      "claude-sonnet-5-5": {
+        "cost_per_solved_usd": "0.0315721875",
+        "full_cost_per_solved_usd": "0.0315721875",
+        "monthly_fixed_usd": "0",
+        "monthly_total_usd": "852.4490625000",
+        "monthly_variable_usd": "852.4490625000",
+        "reason": null
+      },
+      "deepseek/deepseek-v4.1-flash": {
+        "cost_per_solved_usd": "0.001363738192307692307692307692",
+        "full_cost_per_solved_usd": "0.001363738192307692307692307692",
+        "monthly_fixed_usd": "0",
+        "monthly_total_usd": "36.82093119230769230769230768",
+        "monthly_variable_usd": "36.82093119230769230769230768",
+        "reason": null
+      },
+      "gpt-6-luna": {
+        "cost_per_solved_usd": "0.0005159257738095238095238095238",
+        "full_cost_per_solved_usd": "0.0005159257738095238095238095237",
+        "monthly_fixed_usd": "0",
+        "monthly_total_usd": "13.92999589285714285714285714",
+        "monthly_variable_usd": "13.92999589285714285714285714",
+        "reason": null
+      },
+      "openai/gpt-oss-20b": {
+        "cost_per_solved_usd": "0.001066618701298701298701298701",
+        "full_cost_per_solved_usd": "0.001066618701298701298701298701",
+        "monthly_fixed_usd": "0",
+        "monthly_total_usd": "28.79870493506493506493506493",
+        "monthly_variable_usd": "28.79870493506493506493506493",
+        "reason": null
+      }
+    },
+    "tasks_per_month": 27000
+  },
+  "config_version": "economics-v1",
+  "costs": {
+    "models": {
+      "amazon/nova-micro-v1": {
+        "assumption_calls": 0,
+        "calls": 175,
+        "cost_bases": {
+          "gateway_actual": 175
+        },
+        "cost_complete": true,
+        "cost_per_run_usd": "0.0002150209444444444444444444444",
+        "cost_per_solved_reason": null,
+        "cost_per_solved_usd": "0.0003583682407407407407407407407",
+        "cost_usd": "0.019351885",
+        "errors_by_type": {
+          "profile_extraction_error": 5,
+          "recommendation_error": 2
+        },
+        "known_cost_usd": "0.019351885",
+        "runs": 90,
+        "solved": 54,
+        "solved_share": "0.6",
+        "unknown_calls": 0
+      },
+      "claude-sonnet-5-5": {
+        "assumption_calls": 0,
+        "calls": 180,
+        "cost_bases": {
+          "tariff_anthropic_base_no_cache_discount": 180
+        },
+        "cost_complete": true,
+        "cost_per_run_usd": "0.02245133333333333333333333333",
+        "cost_per_solved_reason": null,
+        "cost_per_solved_usd": "0.0315721875",
+        "cost_usd": "2.02062",
+        "errors_by_type": {
+          "recommendation_error": 20
+        },
+        "known_cost_usd": "2.02062",
+        "runs": 90,
+        "solved": 64,
+        "solved_share": "0.7111111111111111111111111111",
+        "unknown_calls": 0
+      },
+      "deepseek/deepseek-v4.1-flash": {
+        "assumption_calls": 1,
+        "calls": 181,
+        "cost_bases": {
+          "gateway_actual": 180,
+          "non_billable_assumption": 1
+        },
+        "cost_complete": true,
+        "cost_per_run_usd": "0.001181906433333333333333333333",
+        "cost_per_solved_reason": null,
+        "cost_per_solved_usd": "0.001363738192307692307692307692",
+        "cost_usd": "0.106371579",
+        "errors_by_type": {
+          "recommendation_error": 8
+        },
+        "known_cost_usd": "0.106371579",
+        "runs": 90,
+        "solved": 78,
+        "solved_share": "0.8666666666666666666666666667",
+        "unknown_calls": 0
+      },
+      "gpt-6-luna": {
+        "assumption_calls": 0,
+        "calls": 180,
+        "cost_bases": {
+          "tariff_openai_standard_30m_cache": 180
+        },
+        "cost_complete": true,
+        "cost_per_run_usd": "0.0004815307222222222222222222222",
+        "cost_per_solved_reason": null,
+        "cost_per_solved_usd": "0.0005159257738095238095238095238",
+        "cost_usd": "0.043337765",
+        "errors_by_type": {},
+        "known_cost_usd": "0.043337765",
+        "runs": 90,
+        "solved": 84,
+        "solved_share": "0.9333333333333333333333333333",
+        "unknown_calls": 0
+      },
+      "openai/gpt-oss-20b": {
+        "assumption_calls": 0,
+        "calls": 179,
+        "cost_bases": {
+          "gateway_actual": 179
+        },
+        "cost_complete": true,
+        "cost_per_run_usd": "0.0009125515555555555555555555556",
+        "cost_per_solved_reason": null,
+        "cost_per_solved_usd": "0.001066618701298701298701298701",
+        "cost_usd": "0.08212964",
+        "errors_by_type": {
+          "profile_extraction_error": 1,
+          "recommendation_error": 6
+        },
+        "known_cost_usd": "0.08212964",
+        "runs": 90,
+        "solved": 77,
+        "solved_share": "0.8555555555555555555555555556",
+        "unknown_calls": 0
+      }
+    }
+  },
+  "date": "2026-12-27",
+  "derived_files": {
+    "calls": "docs/experiments/full-v1/derived_calls_cost_v1.csv",
+    "runs": "docs/experiments/full-v1/derived_runs_cost_v1.csv",
+    "summary": "docs/experiments/full-v1/economics_summary_v1.json"
+  },
+  "experiment_id": "full-v1",
+  "figures": {
+    "achievable_intersections": [
+      {
+        "model": "claude-sonnet-5-5",
+        "monthly_cost_usd": 161.33351300346933,
+        "tasks": 5109.988435342637
+      }
+    ],
+    "cheap_png": "figures/economics_cheap_models.png",
+    "cheap_svg": "figures/economics_cheap_models.svg",
+    "main_png": "figures/economics_api_vs_server.png",
+    "main_svg": "figures/economics_api_vs_server.svg"
+  },
+  "integrity": {
+    "counts": {
+      "duplicate_call_keys": 0,
+      "duplicate_run_ids": 0,
+      "http_attempts": 895,
+      "logical_calls": 894,
+      "model_ids": [
+        "amazon/nova-micro-v1",
+        "claude-sonnet-5-5",
+        "deepseek/deepseek-v4.1-flash",
+        "gpt-6-luna",
+        "openai/gpt-oss-20b"
+      ],
+      "models": 5,
+      "repetition_errors": 0,
+      "repetitions": 3,
+      "runs": 450,
+      "runs_per_model": {
+        "amazon/nova-micro-v1": 90,
+        "claude-sonnet-5-5": 90,
+        "deepseek/deepseek-v4.1-flash": 90,
+        "gpt-6-luna": 90,
+        "openai/gpt-oss-20b": 90
+      },
+      "scenario_ids": [
+        "a1",
+        "a2",
+        "a3",
+        "a4",
+        "a5",
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5",
+        "n1",
+        "n10",
+        "n2",
+        "n3",
+        "n4",
+        "n5",
+        "n6",
+        "n7",
+        "n8",
+        "n9",
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5"
+      ],
+      "scenarios": 30,
+      "token_mismatches": 0,
+      "unique_run_ids": 450
+    },
+    "errors": [],
+    "experiment_dir": "docs/experiments/full-v1",
+    "manifest": {
+      "config_fingerprint": "3464c18dae5c81748857c323538b999fbf86d6a8bdb6ada27dbcd8abb97caa37",
+      "experiment_id": "full-v1",
+      "hashes_checked": true,
+      "hashes_match": true,
+      "schema_version": "checkpoint-3.2"
+    },
+    "ok": true,
+    "privacy": {
+      "checked_files": [
+        "runs.jsonl",
+        "calls.jsonl",
+        "manifest.json"
+      ],
+      "findings": [],
+      "ok": true
+    }
+  },
+  "server_economics": {
+    "calls_with_usage": 179,
+    "calls_without_usage_ignored": 0,
+    "capacity_tasks_per_month": 46554,
+    "compute_time_seconds": "12.52730303030303030303030303",
+    "context_ok": true,
+    "context_tokens": 8192,
+    "cost_at_business_tasks": "164.7612981060606060606060606",
+    "cost_at_capacity": "167.8232841492424242424242424",
+    "cost_per_solved_at_business": "0.0061022703002244668911335578",
+    "cost_per_solved_at_capacity": "0.003604916530249654685793363457",
+    "fixed": {
+      "external_services": "0",
+      "fixed_server": "160.5333333333333333333333333",
+      "hosting": "30",
+      "idle_electricity": "7.200",
+      "maintenance": "40",
+      "purchase_depreciation": "83.33333333333333333333333333"
+    },
+    "intersections": {
+      "amazon/nova-micro-v1": {
+        "status": "theoretical_beyond_capacity",
+        "tasks": "795597.9662511969620754189775"
+      },
+      "claude-sonnet-5-5": {
+        "status": "achievable",
+        "tasks": "5109.988435342636584169120592"
+      },
+      "deepseek/deepseek-v4.1-flash": {
+        "status": "theoretical_beyond_capacity",
+        "tasks": "132985.7474217530340308752676"
+      },
+      "gpt-6-luna": {
+        "status": "theoretical_beyond_capacity",
+        "tasks": "446751.8137523743877589482589"
+      },
+      "openai/gpt-oss-20b": {
+        "status": "theoretical_beyond_capacity",
+        "tasks": "176404.9422753581718014227082"
+      }
+    },
+    "max_completion_tokens": 2267,
+    "max_prompt_tokens": 2936,
+    "max_total_tokens": 4192,
+    "model": "openai/gpt-oss-20b",
+    "solved_tasks_in_experiment": 77,
+    "total_input_tokens": 362876,
+    "total_output_tokens": 100570,
+    "variable_cost_per_task": "0.0001565912878787878787878787879"
+  },
+  "statistics": {
+    "models": {
+      "amazon/nova-micro-v1": {
+        "completion_tokens": {
+          "count": 90,
+          "missing": 0,
+          "p50": 326.0,
+          "p90": 379.40000000000003,
+          "p95": 387.65
+        },
+        "cost": {
+          "amount": "0.019351885",
+          "complete": true,
+          "complete_runs": 90,
+          "currency": "USD",
+          "incomplete_runs": 0,
+          "known_amount": "0.019351885",
+          "missing": 0,
+          "runs": 90,
+          "sources": [
+            "gateway"
+          ]
+        },
+        "duration_ms": {
+          "count": 90,
+          "missing": 0,
+          "p50": 2979.8824999999997,
+          "p90": 3338.7637000000004,
+          "p95": 3458.1219499999997
+        },
+        "errors_by_type": {
+          "profile_extraction_error": 5,
+          "recommendation_error": 2
+        },
+        "errors_total": 7,
+        "prompt_tokens": {
+          "count": 90,
+          "missing": 0,
+          "p50": 5592.0,
+          "p90": 5985.0,
+          "p95": 6018.1
+        },
+        "runs": 90,
+        "solved": 54,
+        "solved_share": 0.6,
+        "total_tokens": {
+          "count": 90,
+          "missing": 0,
+          "p50": 5957.0,
+          "p90": 6319.8,
+          "p95": 6394.9
+        },
+        "usage_complete_runs": 90,
+        "usage_incomplete_runs": 0
+      },
+      "claude-sonnet-5-5": {
+        "completion_tokens": {
+          "count": 90,
+          "missing": 0,
+          "p50": 1158.0,
+          "p90": 1414.5000000000002,
+          "p95": 1461.1499999999999
+        },
+        "cost": {
+          "amount": null,
+          "complete": false,
+          "complete_runs": 0,
+          "currency": "USD",
+          "incomplete_runs": 90,
+          "known_amount": null,
+          "missing": 0,
+          "runs": 90,
+          "sources": [
+            "unknown"
+          ]
+        },
+        "duration_ms": {
+          "count": 90,
+          "missing": 0,
+          "p50": 10086.427,
+          "p90": 12440.669000000002,
+          "p95": 13011.695649999998
+        },
+        "errors_by_type": {
+          "recommendation_error": 20
+        },
+        "errors_total": 20,
+        "prompt_tokens": {
+          "count": 90,
+          "missing": 0,
+          "p50": 6441.0,
+          "p90": 6632.7,
+          "p95": 7102.0
+        },
+        "runs": 90,
+        "solved": 64,
+        "solved_share": 0.7111111111111111,
+        "total_tokens": {
+          "count": 90,
+          "missing": 0,
+          "p50": 7615.5,
+          "p90": 8062.200000000001,
+          "p95": 8412.15
+        },
+        "usage_complete_runs": 90,
+        "usage_incomplete_runs": 0
+      },
+      "deepseek/deepseek-v4.1-flash": {
+        "completion_tokens": {
+          "count": 90,
+          "missing": 0,
+          "p50": 1287.5,
+          "p90": 2980.9000000000015,
+          "p95": 4539.299999999998
+        },
+        "cost": {
+          "amount": "0.1063715790",
+          "complete": true,
+          "complete_runs": 90,
+          "currency": "USD",
+          "incomplete_runs": 0,
+          "known_amount": "0.1063715790",
+          "missing": 0,
+          "runs": 90,
+          "sources": [
+            "gateway"
+          ]
+        },
+        "duration_ms": {
+          "count": 90,
+          "missing": 0,
+          "p50": 7107.554,
+          "p90": 15801.364200000013,
+          "p95": 20349.982799999994
+        },
+        "errors_by_type": {
+          "recommendation_error": 8
+        },
+        "errors_total": 8,
+        "prompt_tokens": {
+          "count": 90,
+          "missing": 0,
+          "p50": 4809.5,
+          "p90": 4960.8,
+          "p95": 5223.1
+        },
+        "runs": 90,
+        "solved": 78,
+        "solved_share": 0.8666666666666667,
+        "total_tokens": {
+          "count": 90,
+          "missing": 0,
+          "p50": 6007.0,
+          "p90": 7496.500000000003,
+          "p95": 8954.849999999999
+        },
+        "usage_complete_runs": 90,
+        "usage_incomplete_runs": 0
+      },
+      "gpt-6-luna": {
+        "completion_tokens": {
+          "count": 90,
+          "missing": 0,
+          "p50": 573.0,
+          "p90": 708.3000000000001,
+          "p95": 736.4499999999999
+        },
+        "cost": {
+          "amount": null,
+          "complete": false,
+          "complete_runs": 0,
+          "currency": "USD",
+          "incomplete_runs": 90,
+          "known_amount": null,
+          "missing": 0,
+          "runs": 90,
+          "sources": [
+            "unknown"
+          ]
+        },
+        "duration_ms": {
+          "count": 90,
+          "missing": 0,
+          "p50": 5881.4490000000005,
+          "p90": 6936.747,
+          "p95": 7490.8823999999995
+        },
+        "errors_by_type": {},
+        "errors_total": 0,
+        "prompt_tokens": {
+          "count": 90,
+          "missing": 0,
+          "p50": 4290.0,
+          "p90": 4414.7,
+          "p95": 4668.0
+        },
+        "runs": 90,
+        "solved": 84,
+        "solved_share": 0.9333333333333333,
+        "total_tokens": {
+          "count": 90,
+          "missing": 0,
+          "p50": 4885.0,
+          "p90": 5122.8,
+          "p95": 5263.9
+        },
+        "usage_complete_runs": 90,
+        "usage_incomplete_runs": 0
+      },
+      "openai/gpt-oss-20b": {
+        "completion_tokens": {
+          "count": 90,
+          "missing": 0,
+          "p50": 1087.0,
+          "p90": 1419.4,
+          "p95": 1558.05
+        },
+        "cost": {
+          "amount": "0.08212964",
+          "complete": true,
+          "complete_runs": 90,
+          "currency": "USD",
+          "incomplete_runs": 0,
+          "known_amount": "0.08212964",
+          "missing": 0,
+          "runs": 90,
+          "sources": [
+            "gateway"
+          ]
+        },
+        "duration_ms": {
+          "count": 90,
+          "missing": 0,
+          "p50": 2854.154,
+          "p90": 3860.904300000003,
+          "p95": 4661.641949999999
+        },
+        "errors_by_type": {
+          "profile_extraction_error": 1,
+          "recommendation_error": 6
+        },
+        "errors_total": 7,
+        "prompt_tokens": {
+          "count": 90,
+          "missing": 0,
+          "p50": 4418.0,
+          "p90": 4541.0,
+          "p95": 4779.0
+        },
+        "runs": 90,
+        "solved": 77,
+        "solved_share": 0.8555555555555555,
+        "total_tokens": {
+          "count": 90,
+          "missing": 0,
+          "p50": 5463.0,
+          "p90": 5872.0,
+          "p95": 6181.65
+        },
+        "usage_complete_runs": 90,
+        "usage_incomplete_runs": 0
+      }
+    },
+    "schema_version": "checkpoint-3.2",
+    "totals": {
+      "runs": 450,
+      "solved": 357,
+      "solved_share": 0.7933333333333333
+    }
+  },
+  "tariffs_version": "economics-v1"
+}

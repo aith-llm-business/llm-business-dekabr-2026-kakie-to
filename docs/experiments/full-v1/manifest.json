@@ -1,0 +1,92 @@
+{
+  "config": {
+    "cost_currency": "USD",
+    "max_cost": null,
+    "max_http_attempts": null,
+    "models": [
+      "amazon/nova-micro-v1",
+      "gpt-6-luna",
+      "deepseek/deepseek-v4.1-flash",
+      "openai/gpt-oss-20b",
+      "claude-sonnet-5-5"
+    ],
+    "pipeline_version": "checkpoint-3.2",
+    "preset": "full",
+    "repetitions": 3,
+    "retry_policy": {
+      "backoff_seconds": [
+        0.5,
+        1.0
+      ],
+      "max_attempts_per_llm_call": 3,
+      "not_retried": [
+        "HTTP 401/403/400/404",
+        "redirects",
+        "invalid JSON"
+      ],
+      "retryable": [
+        "timeout",
+        "connection_error",
+        "HTTP 408",
+        "HTTP 429",
+        "HTTP 5xx"
+      ],
+      "timeout_seconds": 60.0
+    },
+    "scenario_ids": [
+      "t1",
+      "t2",
+      "t3",
+      "t4",
+      "t5",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "b1",
+      "b2",
+      "b3",
+      "b4",
+      "b5",
+      "a1",
+      "a2",
+      "a3",
+      "a4",
+      "a5",
+      "n1",
+      "n2",
+      "n3",
+      "n4",
+      "n5",
+      "n6",
+      "n7",
+      "n8",
+      "n9",
+      "n10"
+    ],
+    "seed": 42
+  },
+  "config_fingerprint": "3464c18dae5c81748857c323538b999fbf86d6a8bdb6ada27dbcd8abb97caa37",
+  "created_at": "2026-12-26T23:27:16Z",
+  "experiment_id": "full-v1",
+  "files": {
+    "calls": "calls.jsonl",
+    "runs": "runs.jsonl"
+  },
+  "hashes": {
+    "catalog_sha256": "902bcfa5df25a072ffbd0c4225992baba3cda5d951bc086d4c96837b332df368",
+    "prompt_versions": {
+      "profile_extraction": "v2",
+      "recommendation": "v1"
+    },
+    "prompts_sha256": {
+      "combined": "8de29e989ce224c335764ad9dbf25369a71dd17837160dbf5903b99bd8df9e72",
+      "profile_extraction": "93c974cefd9ec6d78b3c449d79d8ef2420949d9b268c8e3369af512499a84337",
+      "recommendation": "2877e96f202b0fc8e892c8aefa84d80bee6dde6d7cb4dd4cbc3c6ccb555305fb"
+    },
+    "scenarios_sha256": "ddd96f8ce72caa02f7af6bbca01acd805dd48fc363df25ad8c9f447245b53a84",
+    "tariffs_sha256": "00a6162b32f81d6e13069991c533941008d7af1a07f3fd39441b0c7565aac4b6"
+  },
+  "schema_version": "checkpoint-3.2"
+}
