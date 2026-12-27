@@ -1,0 +1,3 @@
+data/catalog.json text eol=crlf
+data/scenarios_v2.json text eol=crlf
+data/tariffs.json text eol=lf

@@ -1,0 +1,32 @@
+{
+  "currency": "USD",
+  "unit_tokens": 1000000,
+  "_note": "Тарифы не подтверждены. null означает неизвестную ставку; не заменяйте нулём или выдуманной ценой. Заполняйте только по официальному прайсу провайдера/шлюза.",
+  "models": {
+    "amazon/nova-micro-v1": {
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cached_tokens": null
+    },
+    "gpt-6-luna": {
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cached_tokens": null
+    },
+    "deepseek/deepseek-v4.1-flash": {
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cached_tokens": null
+    },
+    "openai/gpt-oss-20b": {
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cached_tokens": null
+    },
+    "claude-sonnet-5-5": {
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cached_tokens": null
+    }
+  }
+}
